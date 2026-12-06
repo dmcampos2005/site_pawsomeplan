@@ -1,0 +1,795 @@
+#!/usr/bin/env python3
+"""Static site generator for PawsomePlan.com.
+
+Usage:  python3 build.py        -> writes the finished site to ./public
+Edit articles in src/content/*.md and plain pages in src/pages/*.md, then run again.
+Requires: pip install markdown
+"""
+import html
+import json
+import math
+import os
+import re
+import shutil
+from datetime import date
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "src"
+OUT = ROOT / "public"
+SITE = "https://pawsomeplan.com"
+NAME = "PawsomePlan"
+TAGLINE = "Dog training guides and tools, built on what vets and shelters recommend."
+EMAIL = os.environ.get("SITE_EMAIL", "hello@pawsomeplan.com")  # set SITE_EMAIL to publish another contact address
+OWNER = "Douglas Maxwell"
+BUILD_DATE = date.today().isoformat()
+GA_ID = "GTM-N27QP5J5"  # Google tag ID from Google Analytics; empty = no analytics
+# ga.js sets up dataLayer and loads the Google tag after the page has loaded,
+# so analytics never blocks rendering (PageSpeed: render-blocking + unused JS).
+GA_HEAD = f'\n<script src="/assets/ga.js?v={BUILD_DATE}" defer></script>' if GA_ID else ""
+# Inline the stylesheet: it is small (~15 KB, ~4 KB compressed) and was the main
+# render-blocking request on every page.
+SITE_CSS = (Path(__file__).resolve().parent / "src" / "static" / "assets" / "site.css").read_text(encoding="utf-8").strip()
+
+AFFILIATES = {
+    "brain": {
+        "url": "https://6c6d46uaj7z9uta6s2kmc9pc1k.hop.clickbank.net",
+        "name": "Brain Training for Dogs",
+        "pitch": "An online course built around 21 games that work on focus, impulse control and basic obedience. It suits owners who want a day-by-day structure instead of piecing together free videos.",
+        "cta": "See the Brain Training for Dogs course",
+    },
+    "quiz": {
+        "url": "https://3fb09yv6qcucvy10r8w7edsofg.hop.clickbank.net",
+        "name": "My Dog Plan Quiz",
+        "pitch": "A short quiz that builds a 21-day plan around one problem, such as barking, leash pulling or anxiety. Useful if you want someone else to set the order of the exercises.",
+        "cta": "Take the My Dog Plan quiz",
+    },
+}
+
+TOPICS = {
+    "aggression": ("Aggression and reactivity", "Why dogs growl, lunge and bite, and how to work on it safely."),
+    "barking": ("Barking", "Find the reason behind the barking and teach your dog something to do instead."),
+    "puppy": ("Puppy training", "Biting, manners and the first months with a new puppy."),
+    "potty": ("Potty training", "Schedules, accidents and realistic timelines for house training."),
+    "crate": ("Crate training", "How to make the crate a place your dog chooses to rest."),
+    "anxiety": ("Anxiety and fear", "Separation anxiety, fear and stress: what the signs mean and how to help your dog feel safe."),
+    "training": ("Obedience and manners", "Recall, leash walking, tricks and everyday manners, taught with rewards."),
+}
+
+NAV = [("/guides/", "Guides"), ("/tools/", "Tools"), ("/about/", "About")]
+
+LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+        '<circle cx="20" cy="20" r="19" fill="#2e6b4e"/>'
+        '<ellipse cx="20" cy="25" rx="7.2" ry="6" fill="#f4f6f5"/>'
+        '<ellipse cx="11.5" cy="17" rx="3" ry="3.8" fill="#f4f6f5"/>'
+        '<ellipse cx="16.5" cy="11.5" rx="3" ry="3.8" fill="#f4f6f5"/>'
+        '<ellipse cx="23.5" cy="11.5" rx="3" ry="3.8" fill="#f4f6f5"/>'
+        '<ellipse cx="28.5" cy="17" rx="3" ry="3.8" fill="#f4f6f5"/>'
+        '<path d="M8 33 C 16 27, 26 38, 33 29" stroke="#d6e85a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>')
+
+esc = html.escape
+
+
+# ---------------------------------------------------------------- helpers
+def page_url(path):
+    return SITE + path
+
+
+def jsonld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
+def human_date(iso):
+    d = date.fromisoformat(iso)
+    return d.strftime("%B %-d, %Y")
+
+
+def write(path, text):
+    target = OUT / path.lstrip("/")
+    if path.endswith("/"):
+        target = target / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
+def parse_front(text):
+    meta, body = {}, text
+    if text.startswith("---"):
+        _, fm, body = text.split("---", 2)
+        for line in fm.strip().splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+    return meta, body.strip()
+
+
+# ---------------------------------------------------------------- layout
+def layout(*, path, title, description, body, schema=None, og_type="website", noindex=False, extra_head=""):
+    canonical = page_url(path)
+    nav_items = "".join(
+        f'<li><a href="{href}"{" aria-current=\"page\"" if path.startswith(href) else ""}>{label}</a></li>' for href, label in NAV)
+    schemas = "".join(jsonld(s) for s in (schema or []))
+    robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
+    year = BUILD_DATE[:4]
+    return f"""<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{canonical}">
+{robots}
+<meta name="theme-color" content="#2e6b4e">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE}/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>{SITE_CSS}</style>{GA_HEAD}
+{extra_head}{schemas}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="{NAME} home">{LOGO}<span>{NAME}</span></a>
+    <nav class="nav" aria-label="Main"><ul>{nav_items}</ul></nav>
+    <details class="menu"><summary>Menu</summary><ul>{nav_items}<li><a href="/contact/">Contact</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">{LOGO}<span>{NAME}</span></a>
+        <p style="margin-top:1rem;max-width:22rem">{TAGLINE}</p>
+      </div>
+      <div><h2>Guides</h2><ul>
+        <li><a href="/topics/aggression/">Aggression and reactivity</a></li>
+        <li><a href="/topics/barking/">Barking</a></li>
+        <li><a href="/topics/puppy/">Puppy training</a></li>
+        <li><a href="/topics/potty/">Potty training</a></li>
+        <li><a href="/topics/crate/">Crate training</a></li>
+      </ul></div>
+      <div><h2>Tools</h2><ul>
+        <li><a href="/tools/dog-age-calculator/">Dog age calculator</a></li>
+        <li><a href="/tools/puppy-food-calculator/">Puppy food calculator</a></li>
+        <li><a href="/tools/puppy-socialization-checklist/">Socialization checklist</a></li>
+      </ul></div>
+      <div><h2>About</h2><ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/editorial-policy/">How we research</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+        <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+      </ul></div>
+    </div>
+    <p class="fine">&copy; {year} {NAME}. Our guides are general education, not veterinary advice. If your dog is in pain, sick or has bitten someone, talk to your veterinarian first. Some links are affiliate links; see our <a href="/affiliate-disclosure/">disclosure</a>.</p>
+  </div>
+</footer>
+<script src="/assets/site.js?v={BUILD_DATE}" defer></script>
+</body>
+</html>
+"""
+
+
+def org_schema():
+    return {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": SITE + "/#org",
+        "name": NAME,
+        "url": SITE + "/",
+        "logo": SITE + "/apple-touch-icon.png",
+        "email": EMAIL,
+        "founder": {"@type": "Person", "name": OWNER},
+    }
+
+
+def crumbs_schema(items):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": page_url(u)} for i, (n, u) in enumerate(items)
+        ],
+    }
+
+
+def crumbs_html(items):
+    lis = "".join(
+        (f'<li><a href="{u}">{esc(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{esc(n)}</li>')
+        for i, (n, u) in enumerate(items))
+    return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
+
+
+# ---------------------------------------------------------------- shortcodes
+FIG_SIZES = {}
+
+
+def render_shortcodes(text):
+    def fig(m):
+        name, alt, cap = [p.strip() for p in m.group(1).split("|")]
+        w, h = FIG_SIZES.get(name, (800, 450))
+        return (f'<figure><img src="/assets/img/{name}.svg" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                f'<figcaption>{cap}</figcaption></figure>')
+
+    def vid(m):
+        vid_id, title = [p.strip() for p in m.group(1).split("|")]
+        return (f'<div class="video" data-yt="{esc(vid_id)}" data-title="{esc(title)}">'
+                f'<button type="button" aria-label="Play video: {esc(title)}">'
+                f'<img src="https://i.ytimg.com/vi/{esc(vid_id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">'
+                f'<span class="play">Play video</span></button></div>'
+                f'<p class="note">Video by a third-party trainer on YouTube. It loads from youtube-nocookie.com only after you press play.</p>')
+
+    def aff(m):
+        a = AFFILIATES[m.group(1).strip()]
+        return (f'<aside class="affiliate" aria-label="Recommended course"><p class="disclose">Affiliate link: we may earn a commission if you buy, at no extra cost to you. '
+                f'<a href="/affiliate-disclosure/">How this works</a>.</p><h3>{a["name"]}</h3><p>{a["pitch"]}</p>'
+                f'<p><a class="btn" href="{a["url"]}" rel="sponsored nofollow noopener" target="_blank">{a["cta"]}</a></p></aside>')
+
+    text = re.sub(r"\{\{figure:(.+?)\}\}", fig, text)
+    text = re.sub(r"\{\{video:(.+?)\}\}", vid, text)
+    text = re.sub(r"\{\{affiliate:(.+?)\}\}", aff, text)
+    return text
+
+
+def md_to_html(text):
+    md = markdown.Markdown(extensions=["tables", "toc", "attr_list", "md_in_html", "sane_lists"],
+                           extension_configs={"toc": {"permalink": False, "toc_depth": "2"}})
+    body = md.convert(render_shortcodes(text))
+    body = body.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    # external links open safely; internal links untouched
+    def ext(m):
+        tag = m.group(0)
+        if 'href="http' in tag and SITE not in tag and "rel=" not in tag:
+            tag = tag.replace("<a ", '<a rel="noopener" ', 1)
+        return tag
+    body = re.sub(r"<a [^>]+>", ext, body)
+    return body, md.toc_tokens
+
+
+def extract_faq(body_html):
+    m = re.search(r'<h2 id="frequently-asked-questions">.*?</h2>(.*?)(?=<h2 |\Z)', body_html, re.S)
+    if not m:
+        return []
+    items = re.findall(r"<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|\Z)", m.group(1), re.S)
+    faq = []
+    for q, a in items:
+        a_txt = re.sub(r"<[^>]+>", "", a).strip()
+        faq.append({"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", q)),
+                    "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a_txt)}})
+    return faq
+
+
+# ---------------------------------------------------------------- figures (original SVG graphics)
+def svg_wrap(w, h, title, inner):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(title)}">'
+            f'<title>{esc(title)}</title><rect width="{w}" height="{h}" fill="#ffffff"/>'
+            f'<style>text{{font-family:Bricolage,Segoe UI,system-ui,sans-serif;fill:#1e2a33}} .q{{fill:#4a5a64;font-size:13px}} .h{{font-size:20px;font-weight:700}}</style>'
+            f'{inner}</svg>')
+
+
+def fig_dog_age():
+    w, h, l, r, t, b = 820, 470, 70, 30, 70, 60
+    per = {"Small": 4, "Medium": 5, "Large": 6, "Giant": 7}
+    colors = {"Small": "#9fb8aa", "Medium": "#2e6b4e", "Large": "#1e2a33", "Giant": "#8a3b12"}
+    xmax, ymax = 16, 120
+    X = lambda v: l + (w - l - r) * v / xmax
+    Y = lambda v: h - b - (h - t - b) * v / ymax
+    def avma(y, p):
+        return 15 * y if y <= 1 else (15 + 9 * (y - 1) if y <= 2 else 24 + p * (y - 2))
+    g = ['<text x="70" y="34" class="h">Dog years to human years, by size</text>',
+         '<text x="70" y="55" class="q">AVMA-style estimate by size, with the UC San Diego DNA formula as a dashed line</text>']
+    for v in range(0, ymax + 1, 20):
+        g.append(f'<line x1="{l}" x2="{w-r}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#e3e9e5"/><text x="{l-10}" y="{Y(v)+4:.1f}" text-anchor="end" class="q">{v}</text>')
+    for v in range(0, xmax + 1, 2):
+        g.append(f'<text x="{X(v):.1f}" y="{h-b+22}" text-anchor="middle" class="q">{v}</text>')
+    g.append(f'<text x="{(l+w-r)/2}" y="{h-12}" text-anchor="middle" class="q">Dog\'s age (years)</text>')
+    g.append(f'<text x="18" y="{(t+h-b)/2}" transform="rotate(-90 18 {(t+h-b)/2})" text-anchor="middle" class="q">Human years</text>')
+    for name, p in per.items():
+        pts = " ".join(f"{X(i/4):.1f},{Y(avma(i/4, p)):.1f}" for i in range(0, xmax * 4 + 1))
+        g.append(f'<polyline points="{pts}" fill="none" stroke="{colors[name]}" stroke-width="3"/>')
+        g.append(f'<text x="{X(16)+4:.1f}" y="{Y(avma(16,p))+4:.1f}" class="q" text-anchor="end" dy="-8" style="fill:{colors[name]};font-weight:700">{name}</text>')
+    pts = " ".join(f"{X(i/4):.1f},{Y(16*math.log(i/4)+31):.1f}" for i in range(1, xmax * 4 + 1))
+    g.append(f'<polyline points="{pts}" fill="none" stroke="#2e6b4e" stroke-width="2" stroke-dasharray="6 6"/>')
+    g.append(f'<text x="{X(5):.1f}" y="{Y(16*math.log(5)+31)-12:.1f}" class="q" style="fill:#2e6b4e">DNA formula</text>')
+    return svg_wrap(w, h, "Line chart of dog age against human age for small, medium, large and giant dogs", "".join(g))
+
+
+def fig_bladder():
+    w, h = 820, 420
+    data = [(2, 3), (3, 4), (4, 5), (5, 6), (6, 7)]
+    g = ['<text x="60" y="34" class="h">How long a puppy can usually wait between potty breaks</text>',
+         '<text x="60" y="55" class="q">Age in months plus one, as an upper limit while awake (AKC guidance). Many puppies need to go sooner.</text>']
+    base, top, left, bw, gap = 360, 90, 90, 110, 30
+    unit = (base - top) / 8
+    for i in range(0, 9, 2):
+        y = base - i * unit
+        g.append(f'<line x1="{left-10}" x2="{w-40}" y1="{y:.1f}" y2="{y:.1f}" stroke="#e3e9e5"/><text x="{left-18}" y="{y+4:.1f}" text-anchor="end" class="q">{i} h</text>')
+    for k, (m, hrs) in enumerate(data):
+        x = left + k * (bw + gap)
+        y = base - hrs * unit
+        g.append(f'<rect x="{x}" y="{y:.1f}" width="{bw}" height="{hrs*unit:.1f}" rx="6" fill="{"#2e6b4e" if k < 3 else "#9fb8aa"}"/>')
+        g.append(f'<text x="{x+bw/2}" y="{y-10:.1f}" text-anchor="middle" style="font-weight:700">{hrs} hours</text>')
+        g.append(f'<text x="{x+bw/2}" y="{base+24}" text-anchor="middle" class="q">{m} months</text>')
+    return svg_wrap(w, h, "Bar chart: a 2-month-old puppy waits about 3 hours, rising to about 7 hours at 6 months", "".join(g))
+
+
+def fig_potty_day():
+    w, h = 820, 300
+    events = [("6:30", "Wake up", 1), ("7:00", "Breakfast", 1), ("8:00", "After play", 1), ("10:00", "After nap", 1),
+              ("12:30", "Lunch", 1), ("14:30", "After nap", 1), ("17:00", "Dinner", 1), ("19:00", "After play", 1),
+              ("22:00", "Last trip", 1), ("2:00", "Night break", 0)]
+    left, right, y = 60, w - 40, 160
+    g = ['<text x="60" y="34" class="h">A sample day of potty breaks for a 3-month-old puppy</text>',
+         '<text x="60" y="55" class="q">Take your puppy out after waking, eating, playing and napping, plus at least every 3 to 4 hours.</text>',
+         f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="#1e2a33" stroke-width="3" stroke-linecap="round"/>']
+    n = len(events)
+    for i, (t, label, day) in enumerate(events):
+        x = left + (right - left) * i / (n - 1)
+        up = i % 2 == 0
+        g.append(f'<circle cx="{x:.1f}" cy="{y}" r="9" fill="{"#d6e85a" if day else "#1e2a33"}" stroke="#1e2a33" stroke-width="2"/>')
+        ty = y - 30 if up else y + 40
+        g.append(f'<text x="{x:.1f}" y="{ty}" text-anchor="middle" style="font-weight:700;font-size:15px">{t}</text>')
+        g.append(f'<text x="{x:.1f}" y="{ty+18}" text-anchor="middle" class="q">{label}</text>')
+    return svg_wrap(w, h, "Timeline of ten potty breaks across one day for a young puppy", "".join(g))
+
+
+def fig_crate():
+    w, h = 820, 430
+    g = ['<text x="60" y="34" class="h">Choosing the right crate size</text>',
+         '<text x="60" y="55" class="q">Your dog should be able to stand up, turn around and lie down stretched out.</text>',
+         '<rect x="150" y="110" width="520" height="270" rx="10" fill="none" stroke="#1e2a33" stroke-width="4"/>']
+    for i in range(1, 13):
+        x = 150 + i * 40
+        g.append(f'<line x1="{x}" x2="{x}" y1="110" y2="380" stroke="#c9d3cd" stroke-width="2"/>')
+    # stylised dog, side view
+    g.append('<g fill="#2e6b4e"><rect x="250" y="235" width="250" height="78" rx="38"/>'
+             '<rect x="262" y="300" width="22" height="72" rx="10"/><rect x="300" y="300" width="22" height="72" rx="10"/>'
+             '<rect x="430" y="300" width="22" height="72" rx="10"/><rect x="468" y="300" width="22" height="72" rx="10"/>'
+             '<rect x="470" y="180" width="40" height="80" rx="18" transform="rotate(18 490 220)"/>'
+             '<ellipse cx="520" cy="182" rx="46" ry="36"/><rect x="540" y="182" width="52" height="30" rx="14"/>'
+             '<ellipse cx="500" cy="160" rx="14" ry="26" transform="rotate(-20 500 160)" fill="#1f4d37"/>'
+             '<path d="M252 262 C 220 250, 205 220, 214 196" stroke="#2e6b4e" stroke-width="14" fill="none" stroke-linecap="round"/></g>')
+    g.append('<line x1="150" x2="150" y1="146" y2="380" stroke="#8a3b12" stroke-width="0"/>')
+    g.append('<path d="M700 146 L700 380" stroke="#8a3b12" stroke-width="2"/><path d="M692 146 L708 146 M692 380 L708 380" stroke="#8a3b12" stroke-width="2"/>')
+    g.append('<text x="716" y="250" class="q" style="fill:#8a3b12;font-weight:700">Head height</text><text x="716" y="268" class="q" style="fill:#8a3b12">+ a few inches</text>')
+    g.append('<path d="M205 398 L600 398" stroke="#8a3b12" stroke-width="2"/><path d="M205 390 L205 406 M600 390 L600 406" stroke="#8a3b12" stroke-width="2"/>')
+    g.append('<text x="402" y="422" text-anchor="middle" class="q" style="fill:#8a3b12;font-weight:700">Nose to base of tail + a few inches</text>')
+    return svg_wrap(w, h, "Diagram of a dog standing inside a crate with height and length measurements", "".join(g))
+
+
+def fig_threshold():
+    w, h = 820, 360
+    g = ['<text x="60" y="34" class="h">Train at a distance where your dog can still think</text>',
+         '<text x="60" y="55" class="q">The trigger (another dog, a person, a bike) sits on the left. Distance grows to the right.</text>']
+    zones = [("Over threshold", "Barking, lunging, can't take food", "#f2d4c3", 60, 270),
+             ("Edge", "Stiff, staring, slow to respond", "#eef4b9", 270, 480),
+             ("Learning zone", "Notices the trigger, still eats and listens", "#cfe3d8", 480, 760)]
+    for name, desc, col, x1, x2 in zones:
+        g.append(f'<rect x="{x1}" y="100" width="{x2-x1}" height="170" fill="{col}"/>')
+        g.append(f'<text x="{(x1+x2)/2}" y="170" text-anchor="middle" style="font-weight:700;font-size:18px">{name}</text>')
+        g.append(f'<text x="{(x1+x2)/2}" y="196" text-anchor="middle" class="q">{desc}</text>')
+    g.append('<circle cx="60" cy="185" r="22" fill="#8a3b12"/><text x="60" y="190" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:12px">Trigger</text>')
+    g.append('<path d="M80 300 L760 300" stroke="#1e2a33" stroke-width="2"/><path d="M748 292 L760 300 L748 308" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+    g.append('<text x="420" y="326" text-anchor="middle" class="q">More distance, calmer dog</text>')
+    return svg_wrap(w, h, "Three zones of distance from a trigger: over threshold, edge and learning zone", "".join(g))
+
+
+def fig_ladder():
+    w, h = 820, 420
+    steps = ["Yawns, licks lips", "Turns head away", "Turns body, walks off", "Freezes, stiff body", "Hard stare", "Growls", "Snaps", "Bites"]
+    g = ['<text x="60" y="34" class="h">Most bites come after quieter warnings</text>',
+         '<text x="60" y="55" class="q">A simplified escalation ladder. Dogs can skip steps, especially if earlier warnings were punished.</text>']
+    n = len(steps)
+    for i, s in enumerate(steps):
+        x = 60 + i * 88
+        y = 360 - (i + 1) * 34
+        col = "#cfe3d8" if i < 3 else ("#eef4b9" if i < 6 else "#f2d4c3")
+        g.append(f'<rect x="{x}" y="{y}" width="84" height="{360-y}" fill="{col}" stroke="#ffffff" stroke-width="2"/>')
+        words = s.split(", ")
+        for j, wd in enumerate(words):
+            g.append(f'<text x="{x+42}" y="{y+22+j*16}" text-anchor="middle" style="font-size:12.5px;font-weight:{700 if j == 0 else 400}">{esc(wd)}</text>')
+    g.append('<text x="60" y="390" class="q">Calm signals</text><text x="760" y="390" text-anchor="end" class="q">Last resort</text>')
+    return svg_wrap(w, h, "Staircase diagram of dog warning signals from yawning up to biting", "".join(g))
+
+
+def fig_biting_loop():
+    w, h = 820, 300
+    boxes = [("Puppy bites skin", "#f2d4c3"), ("Fun stops: go still, hands away", "#eef4b9"),
+             ("Offer a toy or chew", "#cfe3d8"), ("Play with the toy, praise", "#cfe3d8")]
+    g = ['<text x="60" y="34" class="h">The redirect loop for play biting</text>',
+         '<text x="60" y="55" class="q">Repeat calmly, every time. If biting keeps escalating, your puppy may need a nap, not more play.</text>']
+    bw, gap, y = 170, 22, 120
+    for i, (t, col) in enumerate(boxes):
+        x = 40 + i * (bw + gap)
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="90" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        parts = t.split(": ")
+        for j, p in enumerate(parts):
+            g.append(f'<text x="{x+bw/2}" y="{y+42+j*20}" text-anchor="middle" style="font-weight:{700 if j==0 else 400};font-size:15px">{esc(p)}</text>')
+        if i < len(boxes) - 1:
+            ax = x + bw + 2
+            g.append(f'<path d="M{ax} {y+45} L{ax+gap-4} {y+45}" stroke="#1e2a33" stroke-width="2"/><path d="M{ax+gap-10} {y+39} L{ax+gap-4} {y+45} L{ax+gap-10} {y+51}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+    g.append('<path d="M710 215 C 700 270, 140 270, 125 215" fill="none" stroke="#2e6b4e" stroke-width="2" stroke-dasharray="5 5"/>')
+    g.append('<text x="420" y="284" text-anchor="middle" class="q">Bites again? Repeat. Still wild? Calm time in the pen or crate.</text>')
+    return svg_wrap(w, h, "Four-step loop: puppy bites, fun stops, offer a toy, praise play with the toy", "".join(g))
+
+
+FIGURES = {
+    "dog-age-chart": fig_dog_age, "bladder-hours": fig_bladder, "potty-day": fig_potty_day,
+    "crate-size": fig_crate, "threshold-zones": fig_threshold, "warning-ladder": fig_ladder, "biting-loop": fig_biting_loop,
+}
+
+
+def build_figures():
+    d = OUT / "assets" / "img"
+    d.mkdir(parents=True, exist_ok=True)
+    for name, fn in FIGURES.items():
+        svg = fn()
+        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg)
+        FIG_SIZES[name] = (int(m.group(1)), int(m.group(2)))
+        (d / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- articles
+def load_articles():
+    arts = []
+    for f in sorted((SRC / "content").glob("*.md")):
+        meta, body = parse_front(f.read_text(encoding="utf-8"))
+        meta["body"] = body
+        meta["slug"] = meta.get("slug") or f.stem
+        meta["path"] = f"/guides/{meta['slug']}/"
+        meta["words"] = len(re.findall(r"\w+", body))
+        arts.append(meta)
+    arts.sort(key=lambda a: int(a.get("order", 99)))
+    return arts
+
+
+def article_page(a, all_arts):
+    body_html, toc = md_to_html(a["body"])
+    faq = extract_faq(body_html)
+    topic_name = TOPICS[a["topic"]][0]
+    items = [("Home", "/"), ("Guides", "/guides/"), (topic_name, f"/topics/{a['topic']}/"), (a["title"], a["path"])]
+    minutes = max(3, round(a["words"] / 230))
+    toc_html = "".join(f'<li><a href="#{t["id"]}">{esc(html.unescape(t["name"]))}</a></li>' for t in toc if t["id"] not in ("sources",))
+    related_slugs = [s.strip() for s in a.get("related", "").split(",") if s.strip()]
+    rel = [x for x in all_arts if x["slug"] in related_slugs]
+    rel_html = "".join(f'<li><a href="{x["path"]}">{esc(x["title"])}</a></li>' for x in rel)
+    tool = a.get("tool")
+    if tool:
+        rel_html += tool
+    short = a.get("short", "")
+    sources_count = len(re.findall(r'<li><a [^>]*href="http', body_html.split('id="sources"')[-1])) if 'id="sources"' in body_html else 0
+    art_schema = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": a["title"],
+        "description": a["description"],
+        "datePublished": a["published"],
+        "dateModified": a["updated"],
+        "author": {"@type": "Organization", "name": NAME, "url": SITE + "/about/"},
+        "publisher": {"@id": SITE + "/#org"},
+        "mainEntityOfPage": page_url(a["path"]),
+        "image": SITE + "/assets/img/og-default.png",
+        "inLanguage": "en-US",
+        "about": topic_name,
+    }
+    schemas = [org_schema(), crumbs_schema(items), art_schema]
+    if faq:
+        schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
+    body = f"""{crumbs_html(items)}
+<article>
+  <header class="article-head wrap">
+    <h1>{esc(a["title"])}</h1>
+    <p class="lede">{esc(a["description"])}</p>
+    <div class="meta"><span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
+  </header>
+  <div class="wrap article-grid">
+    <div class="prose">
+      <div class="short-answer"><h2>Short answer</h2><p>{short}</p></div>
+      {body_html}
+      <section class="related" aria-label="Related guides"><h2 style="margin-top:0">Keep reading</h2><ul>{rel_html}</ul></section>
+    </div>
+    <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ol>{toc_html}</ol></nav></aside>
+  </div>
+</article>"""
+    return layout(path=a["path"], title=a["seo_title"], description=a["description"], body=body, schema=schemas, og_type="article")
+
+
+# ---------------------------------------------------------------- tools
+SIZE_RADIOS = """<fieldset class="field full"><legend>Size as an adult</legend><div class="sizes">
+<label><input type="radio" name="size" value="small"><span>Small<small>under 20 lb</small></span></label>
+<label><input type="radio" name="size" value="medium" checked><span>Medium<small>20 to 50 lb</small></span></label>
+<label><input type="radio" name="size" value="large"><span>Large<small>50 to 90 lb</small></span></label>
+<label><input type="radio" name="size" value="giant"><span>Giant<small>over 90 lb</small></span></label>
+</div></fieldset>"""
+
+
+def age_calc(heading_tag="h2", default_years="3"):
+    return f"""<div class="calc" id="age-calculator">
+<{heading_tag}>Dog age calculator</{heading_tag}>
+<form data-age-calc novalidate>
+  <div class="field"><label for="years">Years</label><input id="years" name="years" type="number" inputmode="numeric" min="0" max="30" value="{default_years}"></div>
+  <div class="field"><label for="months">Months</label><input id="months" name="months" type="number" inputmode="numeric" min="0" max="11" value="0"></div>
+  {SIZE_RADIOS}
+</form>
+<div class="result" data-age-result aria-live="polite"><noscript><p>Turn on JavaScript to use the calculator, or use the chart below.</p></noscript></div>
+</div>"""
+
+
+def tool_page(path, title, seo_title, description, crumbs, inner, extra_schema):
+    items = [("Home", "/"), ("Tools", "/tools/"), (crumbs, path)]
+    schemas = [org_schema(), crumbs_schema(items), extra_schema]
+    faq = extract_faq(inner)
+    if faq:
+        schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
+    body = f"""{crumbs_html(items)}
+<div class="wrap page">
+<header class="article-head" style="padding-top:.5rem"><h1>{esc(title)}</h1><p class="lede">{esc(description)}</p>
+<div class="meta"><span>Updated <time datetime="{BUILD_DATE}">{human_date(BUILD_DATE)}</time></span><span>Free, no sign-up</span><span>Nothing you enter leaves your browser</span></div></header>
+{inner}
+</div>"""
+    return layout(path=path, title=seo_title, description=description, body=body, schema=schemas)
+
+
+def web_app_schema(name, path, desc):
+    return {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": page_url(path),
+            "description": desc, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": SITE + "/#org"}}
+
+
+def build_tools():
+    # Dog age calculator
+    def chart_rows():
+        rows = []
+        for y in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]:
+            def av(p):
+                return 15 if y == 1 else (24 if y == 2 else 24 + p * (y - 2))
+            rows.append(f"<tr><td>{y}</td><td>{av(4)}</td><td>{av(5)}</td><td>{av(6)}</td><td>{av(7)}</td><td>{round(16*math.log(y)+31)}</td></tr>")
+        return "".join(rows)
+    explain, _ = md_to_html((SRC / "pages" / "tool-dog-age.md").read_text(encoding="utf-8"))
+    inner = f"""<div style="max-width:40rem;margin:2rem 0">{age_calc("h2", "3")}</div>
+<div class="prose">
+<h2 id="chart">Dog years to human years chart</h2>
+<div class="table-scroll"><table><thead><tr><th>Dog's age</th><th>Small</th><th>Medium</th><th>Large</th><th>Giant</th><th>DNA formula</th></tr></thead><tbody>{chart_rows()}</tbody></table></div>
+<p class="note">Size columns follow the AVMA guideline (15 human years for year one, 9 for year two) and then add about 4, 5, 6 or 7 years per dog year. Published charts differ by a year or two; treat every number as an estimate.</p>
+{explain}
+</div>"""
+    write("/tools/dog-age-calculator/", tool_page(
+        "/tools/dog-age-calculator/", "Dog age calculator: your dog's age in human years",
+        "Dog Age Calculator: Dog Years by Size | PawsomePlan",
+        "Convert dog years to human years by size with the AVMA guideline and the UC San Diego DNA formula, plus a full age chart and life stages.",
+        "Dog age calculator", inner,
+        web_app_schema("Dog age calculator", "/tools/dog-age-calculator/", "Convert dog years to human years by size.")))
+
+    # Puppy food calculator
+    explain, _ = md_to_html((SRC / "pages" / "tool-puppy-food.md").read_text(encoding="utf-8"))
+    inner = f"""<div style="max-width:40rem;margin:2rem 0"><div class="calc">
+<h2>Puppy calorie calculator</h2>
+<form data-food-calc novalidate>
+  <div class="field"><label for="weight">Current weight (lb)</label><input id="weight" name="weight" type="number" inputmode="decimal" min="0.5" max="200" step="0.1" value="12"></div>
+  <div class="field"><label for="age">Age (months)</label><input id="age" name="age" type="number" inputmode="decimal" min="1" max="24" step="0.5" value="3"></div>
+  <div class="field full"><label for="kcal">Calories per cup on your food bag (optional)</label><input id="kcal" name="kcal" type="number" inputmode="numeric" min="100" max="700" placeholder="for example 380"><p class="hint">Look for "kcal/cup" in the calorie statement on the bag.</p></div>
+</form>
+<div class="result" data-food-result aria-live="polite"><noscript><p>Turn on JavaScript to use the calculator.</p></noscript></div>
+</div></div>
+<div class="prose">{explain}</div>"""
+    write("/tools/puppy-food-calculator/", tool_page(
+        "/tools/puppy-food-calculator/", "How much to feed a puppy: calorie calculator",
+        "Puppy Food Calculator: How Much to Feed | PawsomePlan",
+        "Estimate your puppy's daily calories from weight and age with the formula vets use, then convert it into cups of your own food.",
+        "Puppy food calculator", inner,
+        web_app_schema("Puppy calorie calculator", "/tools/puppy-food-calculator/", "Estimate daily calories for a growing puppy.")))
+
+    # Socialization checklist
+    groups = {
+        "People": ["Men with beards or hats", "People wearing sunglasses or hoods", "Children playing (calmly, at a distance at first)",
+                   "Someone using a cane, walker or wheelchair", "Visitors coming through the front door", "People in uniforms or high-visibility vests"],
+        "Sounds": ["Vacuum cleaner", "Doorbell and knocking", "Thunder or fireworks (recorded, very low volume first)",
+                   "Traffic and buses", "Hair dryer", "Kitchen noises: pans, blender"],
+        "Handling": ["Touching paws and nails", "Looking in ears and mouth", "Wearing a collar and harness",
+                     "Brushing", "Being lifted and held briefly", "A gentle exam on a table"],
+        "Surfaces and places": ["Grass, gravel and wet ground", "Slippery floors", "Stairs (a few steps)", "Car rides",
+                                "A quiet pet-friendly store", "The vet clinic lobby for a treat-only visit"],
+        "Animals": ["A calm, vaccinated adult dog", "Puppies of a similar size in a class", "Cats (from behind a barrier)", "Birds or squirrels seen from a distance"],
+        "Being alone and calm": ["Resting in a crate or pen with a chew", "Short alone time with you in another room", "Settling on a mat while you eat"],
+    }
+    lis = ""
+    n = 0
+    for gname, items in groups.items():
+        lis += f'<h2 id="{re.sub(r"[^a-z]+", "-", gname.lower()).strip("-")}">{gname}</h2><ul class="checklist" data-checklist="socialization">'
+        for it in items:
+            n += 1
+            lis += f'<li><label><input type="checkbox" id="soc-{n}"><span>{esc(it)}</span></label></li>'
+        lis += "</ul>"
+    explain, _ = md_to_html((SRC / "pages" / "tool-socialization.md").read_text(encoding="utf-8"))
+    inner = f"""<div class="prose" style="margin-top:2rem">
+<div class="progress"><span data-progress-label>0 of {n} experiences done</span><div class="progress-bar" aria-hidden="true"><span data-progress-bar></span></div></div>
+<p><button class="btn ghost" type="button" data-print>Print the checklist</button> <button class="btn ghost" type="button" data-reset>Clear all ticks</button></p>
+<p class="note">Your ticks are saved in this browser only. We never see them.</p>
+{lis}
+{explain}
+</div>"""
+    write("/tools/puppy-socialization-checklist/", tool_page(
+        "/tools/puppy-socialization-checklist/", "Puppy socialization checklist",
+        "Puppy Socialization Checklist (Printable) | PawsomePlan",
+        f"A printable, tick-as-you-go list of {n} people, sounds, places and handling experiences to introduce calmly during your puppy's first months.",
+        "Socialization checklist", inner,
+        web_app_schema("Puppy socialization checklist", "/tools/puppy-socialization-checklist/", "Interactive puppy socialization checklist.")))
+
+    # Tools index
+    body = f"""{crumbs_html([("Home", "/"), ("Tools", "/tools/")])}
+<div class="wrap page"><h1>Free dog tools</h1><p class="lede">Three small tools for questions owners ask us most. They run in your browser and store nothing on our side.</p>
+<div class="tools" style="margin-top:2.5rem">{TOOL_CARDS}</div></div>"""
+    write("/tools/", layout(path="/tools/", title="Free Dog Tools: Age and Puppy Food Calculators | PawsomePlan",
+                            description="Free dog owner tools: dog age calculator, puppy food calculator and an interactive puppy socialization checklist.",
+                            body=body, schema=[org_schema(), crumbs_schema([("Home", "/"), ("Tools", "/tools/")])]))
+
+
+TOOL_ICON_AGE = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12v13l8 5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+TOOL_ICON_FOOD = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26h36c0 9-8 14-18 14S6 35 6 26z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="20" r="3" fill="currentColor"/><circle cx="26" cy="17" r="3" fill="currentColor"/><circle cx="32" cy="21" r="3" fill="currentColor"/></svg>'
+TOOL_ICON_LIST = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 18l3 3 6-6M15 30l3 3 6-6M28 19h6M28 31h6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+TOOL_CARDS = f"""<div class="tool">{TOOL_ICON_AGE}<h3><a href="/tools/dog-age-calculator/">Dog age calculator</a></h3><p>Dog years to human years by size, using the AVMA guideline and a newer DNA-based formula.</p></div>
+<div class="tool">{TOOL_ICON_FOOD}<h3><a href="/tools/puppy-food-calculator/">Puppy food calculator</a></h3><p>A daily calorie starting point from weight and age, converted into cups of your own food.</p></div>
+<div class="tool">{TOOL_ICON_LIST}<h3><a href="/tools/puppy-socialization-checklist/">Socialization checklist</a></h3><p>People, sounds, places and handling to introduce calmly. Tick as you go or print it.</p></div>"""
+
+
+# ---------------------------------------------------------------- hubs, home, plain pages
+def build_hubs(arts):
+    # guides index
+    blocks = ""
+    for key, (name, desc) in TOPICS.items():
+        lis = "".join(f'<li><a href="{a["path"]}"><span class="q">{esc(a["title"])}</span><span class="a">{esc(a["card"])}</span><span class="go">Read guide</span></a></li>'
+                      for a in arts if a["topic"] == key)
+        if lis:
+            blocks += f'<section class="section" style="padding-top:1rem"><div class="section-head"><h2 id="{key}"><a href="/topics/{key}/" style="color:inherit">{name}</a></h2></div><ul class="problems">{lis}</ul></section>'
+    items = [("Home", "/"), ("Guides", "/guides/")]
+    write("/guides/", layout(path="/guides/", title="Dog Training Guides by Problem | PawsomePlan",
+                             description="Step-by-step dog training guides for aggression, reactivity, barking, puppy biting, potty training and crate training.",
+                             body=f'{crumbs_html(items)}<div class="wrap page"><h1>Dog training guides</h1><p class="lede">Start with the problem in front of you. Every guide explains why it happens, what to do this week, and when to call a professional.</p>{blocks}</div>',
+                             schema=[org_schema(), crumbs_schema(items)]))
+    for key, (name, desc) in TOPICS.items():
+        sub = [a for a in arts if a["topic"] == key]
+        if not sub:
+            continue
+        lis = "".join(f'<li><a href="{a["path"]}"><span class="q">{esc(a["title"])}</span><span class="a">{esc(a["card"])}</span><span class="go">Read guide</span></a></li>' for a in sub)
+        items = [("Home", "/"), ("Guides", "/guides/"), (name, f"/topics/{key}/")]
+        coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": page_url(f"/topics/{key}/"),
+                "hasPart": [{"@type": "Article", "headline": a["title"], "url": page_url(a["path"])} for a in sub]}
+        write(f"/topics/{key}/", layout(path=f"/topics/{key}/", title=f"{name}: Dog Training Guides | PawsomePlan", description=desc,
+                                        body=f'{crumbs_html(items)}<div class="wrap page"><h1>{name}</h1><p class="lede">{desc}</p><ul class="problems" style="margin-top:2rem">{lis}</ul></div>',
+                                        schema=[org_schema(), crumbs_schema(items), coll]))
+
+
+def build_home(arts):
+    order = ["how-to-stop-puppy-biting", "how-to-stop-dog-barking", "reactive-dog-training", "aggressive-dog-training",
+             "how-to-potty-train-a-puppy", "crate-training-a-puppy", "how-long-to-potty-train-a-puppy"]
+    by = {a["slug"]: a for a in arts}
+    rows = "".join(f'<li><a href="{by[s]["path"]}"><span class="q">{esc(by[s]["problem"])}</span><span class="a">{esc(by[s]["card"])}</span><span class="go">Read guide</span></a></li>' for s in order if s in by)
+    website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": NAME, "url": SITE + "/",
+               "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-US"}
+    body = f"""<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Calmer dogs start with the right next step.</h1>
+      <p class="lede">Practical training guides and free tools for dog owners, built on what veterinary behaviorists and animal shelters recommend. No shouting, no gadgets that hurt.</p>
+      <p style="margin-top:1.6rem"><a class="btn" href="/guides/">Browse the guides</a> <a class="btn ghost" href="/tools/">See the tools</a></p>
+      <svg class="hero-path" viewBox="0 0 520 70" aria-hidden="true"><path d="M4 50 C 90 10, 160 70, 250 36 S 420 8, 516 40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="516" cy="40" r="7" fill="#d6e85a" stroke="#1e2a33" stroke-width="2"/></svg>
+    </div>
+    {age_calc("h2", "3")}
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><h2>What is going on with your dog?</h2><a href="/guides/">All guides</a></div>
+    <ul class="problems">{rows}</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Free tools</h2></div>
+    <div class="tools">{TOOL_CARDS}</div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="wrap method">
+    <h2 style="margin-top:0">How we write these guides</h2>
+    <div>
+      <p>Every guide starts from published advice by veterinary schools, the AVMA, the ASPCA and humane societies, and we link each source so you can check it. We favor reward-based methods, because punishment tends to hide warning signs rather than fix the cause.</p>
+      <p>We are not your vet. When a problem involves pain, sudden change or a bite, the guide tells you so and points you to a professional. <a href="/editorial-policy/">Read our editorial policy</a>.</p>
+    </div>
+  </div>
+</section>"""
+    write("/", layout(path="/", title="PawsomePlan: Dog Training Guides and Free Dog Tools",
+                      description="Reward-based dog training guides for biting, barking, reactivity, potty and crate training, plus a free dog age calculator and puppy tools.",
+                      body=body, schema=[org_schema(), website]))
+
+
+def build_plain_pages():
+    for f in sorted((SRC / "pages").glob("*.md")):
+        if f.stem.startswith("tool-"):
+            continue
+        meta, body = parse_front(f.read_text(encoding="utf-8"))
+        path = f"/{f.stem}/"
+        body_html, _ = md_to_html(body.replace("{{EMAIL}}", EMAIL).replace("{{OWNER}}", OWNER).replace("{{DATE}}", human_date(BUILD_DATE)))
+        items = [("Home", "/"), (meta["title"], path)]
+        schema_type = {"about": "AboutPage", "contact": "ContactPage"}.get(f.stem, "WebPage")
+        sch = {"@context": "https://schema.org", "@type": schema_type, "name": meta["title"], "url": page_url(path), "publisher": {"@id": SITE + "/#org"}}
+        write(path, layout(path=path, title=f'{meta["title"]} | {NAME}', description=meta["description"],
+                           body=f'{crumbs_html(items)}<div class="wrap page"><h1>{esc(meta["title"])}</h1><div class="prose">{body_html}</div></div>',
+                           schema=[org_schema(), crumbs_schema(items), sch]))
+
+
+def build_404():
+    body = """<div class="wrap page" style="min-height:50vh"><h1>This page wandered off.</h1>
+<p class="lede">The address may be mistyped, or the page has moved. Try one of these instead:</p>
+<ul class="prose"><li><a href="/guides/">All dog training guides</a></li><li><a href="/tools/dog-age-calculator/">Dog age calculator</a></li><li><a href="/">Home page</a></li></ul></div>"""
+    (OUT / "404.html").write_text(layout(path="/404.html", title="Page not found | PawsomePlan", description="Page not found.", body=body, noindex=True), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- technical files
+def build_technical(paths):
+    urls = "".join(f"<url><loc>{page_url(p)}</loc><lastmod>{BUILD_DATE}</lastmod></url>" for p in paths)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "site.webmanifest").write_text(json.dumps({"name": NAME, "short_name": NAME, "start_url": "/", "display": "standalone",
+                                                      "background_color": "#f4f6f5", "theme_color": "#2e6b4e",
+                                                      "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+                                                                {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2), encoding="utf-8")
+    (OUT / "favicon.svg").write_text(LOGO.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
+    if GA_ID:
+        (OUT / "assets" / "ga.js").write_text(
+            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
+            "gtag('js',new Date());\n"
+            "(function(){function l(){var s=document.createElement('script');s.async=true;"
+            f"s.src='https://www.googletagmanager.com/gtm.js?id={GA_ID}';document.head.appendChild(s);}}\n"
+            "if(document.readyState==='complete'){l();}else{window.addEventListener('load',l,{once:true});}})();\n",
+            encoding="utf-8")
+    wk = OUT / ".well-known"
+    wk.mkdir(exist_ok=True)
+    (wk / "security.txt").write_text(f"Contact: mailto:{EMAIL}\nExpires: {int(BUILD_DATE[:4]) + 1}-12-31T00:00:00.000Z\nPreferred-Languages: en, pt\nCanonical: {SITE}/.well-known/security.txt\n", encoding="utf-8")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(SRC / "static", OUT, dirs_exist_ok=True)
+    build_figures()
+    arts = load_articles()
+    for a in arts:
+        write(a["path"], article_page(a, arts))
+    build_tools()
+    build_hubs(arts)
+    build_home(arts)
+    build_plain_pages()
+    build_404()
+    paths = ["/", "/guides/", "/tools/", "/tools/dog-age-calculator/", "/tools/puppy-food-calculator/", "/tools/puppy-socialization-checklist/"]
+    paths += [f"/topics/{k}/" for k in TOPICS if any(a["topic"] == k for a in arts)]
+    paths += [a["path"] for a in arts]
+    paths += [f"/{f.stem}/" for f in sorted((SRC / "pages").glob("*.md")) if not f.stem.startswith("tool-")]
+    build_technical(paths)
+    print(f"Built {len(paths)} pages into {OUT}")
+
+
+if __name__ == "__main__":
+    main()
