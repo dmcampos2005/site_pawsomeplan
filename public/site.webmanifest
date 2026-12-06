@@ -2,7 +2,7 @@
   "name": "PawsomePlan",
   "short_name": "PawsomePlan",
   "start_url": "/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#f4f6f5",
   "theme_color": "#2e6b4e",
   "icons": [

@@ -799,7 +799,7 @@ def build_technical(paths):
     urls = "".join(f"<url><loc>{page_url(p)}</loc><lastmod>{BUILD_DATE}</lastmod></url>" for p in paths)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    (OUT / "site.webmanifest").write_text(json.dumps({"name": NAME, "short_name": NAME, "start_url": "/", "display": "standalone",
+    (OUT / "site.webmanifest").write_text(json.dumps({"name": NAME, "short_name": NAME, "start_url": "/", "display": "browser",
                                                       "background_color": "#f4f6f5", "theme_color": "#2e6b4e",
                                                       "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
                                                                 {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2), encoding="utf-8")
