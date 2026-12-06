@@ -58,6 +58,22 @@ TOPICS = {
     "training": ("Obedience and manners", "Recall, leash walking, tricks and everyday manners, taught with rewards."),
 }
 
+# Meta description (120-155 chars) and intro paragraph for each /topics/ page.
+TOPIC_META = {
+    "puppy": "Puppy training guides for the first months: how to stop puppy biting, start potty training and make the crate a calm place, all with reward-based methods.",
+    "potty": "Potty training guides for puppies: a daily schedule that prevents accidents, what to do when they happen, and how long house training usually takes.",
+    "crate": "Crate training guides: pick the right crate size, build up time inside in small steps, and handle crying at night without punishment or force.",
+    "barking": "Dog barking guides: work out whether your dog barks from alert, boredom, fear or demand, then teach a quieter behavior that gets the same result.",
+    "aggression": "Guides for reactive and aggressive dogs: why dogs growl, lunge and bite, how to keep everyone safe today, and when to bring in a vet or behaviorist.",
+}
+TOPIC_INTRO = {
+    "puppy": "The first months with a puppy are mostly about prevention: managing biting before it becomes a habit, building a routine your puppy can predict, and making new experiences feel safe. These guides cover what to do in the moment and what to practice each day. Start with the problem that is costing you the most sleep, then use the <a href=\"/tools/puppy-socialization-checklist/\">socialization checklist</a> to plan the weeks ahead.",
+    "potty": "House training goes faster when you take your puppy out before it needs to go, reward the right spot, and supervise closely inside. These guides give you a daily schedule, a plan for accidents that doesn't involve scolding, and a realistic idea of how long the whole process takes.",
+    "crate": "A crate works when your dog sees it as a safe place to rest, not a punishment. These guides show how to pick the right size, build up time inside in small steps, and handle whining without forcing the issue.",
+    "barking": "Barking is communication, and the fix depends on what your dog is trying to say. These guides help you sort alert, boredom, fear and demand barking, and teach a quieter behavior that earns the same result.",
+    "aggression": "Growling, lunging and snapping are warnings, and they deserve a careful response. These guides explain the common triggers, how to keep people and dogs safe right now, and when to involve your vet or a qualified behavior professional.",
+}
+
 NAV = [("/guides/", "Guides"), ("/tools/", "Tools"), ("/about/", "About")]
 
 LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
@@ -213,6 +229,8 @@ def person_schema():
         "@id": SITE + "/about/#owner",
         "name": OWNER,
         "url": SITE + "/about/",
+        "description": "Founder and editor of PawsomePlan, an independent publisher of reward-based dog training guides built on veterinary and shelter sources. Not a veterinarian or certified trainer.",
+        "knowsAbout": ["Reward-based dog training", "Puppy training", "Potty training", "Crate training", "Dog barking", "Reactive dogs"],
         "worksFor": {"@id": SITE + "/#org"},
     }
 
@@ -652,7 +670,7 @@ def build_tools():
     # Tools index
     body = f"""{crumbs_html([("Home", "/"), ("Tools", "/tools/")])}
 <div class="wrap page"><h1>Free dog tools</h1><p class="lede">Three small tools for questions owners ask us most. They run in your browser and store nothing on our side.</p>
-<div class="tools" style="margin-top:2.5rem">{TOOL_CARDS}</div></div>"""
+<div class="tools" style="margin-top:2.5rem">{TOOL_CARDS.replace("<h3>", "<h2>").replace("</h3>", "</h2>")}</div></div>"""
     write("/tools/", layout(path="/tools/", title="Free Dog Tools: Age and Puppy Food Calculators | PawsomePlan",
                             description="Free dog owner tools: dog age calculator, puppy food calculator and an interactive puppy socialization checklist.",
                             body=body, schema=[org_schema(), crumbs_schema([("Home", "/"), ("Tools", "/tools/")])]))
@@ -686,10 +704,11 @@ def build_hubs(arts):
             continue
         lis = "".join(f'<li><a href="{a["path"]}"><span class="q">{esc(a["title"])}</span><span class="a">{esc(a["card"])}</span><span class="go">Read guide</span></a></li>' for a in sub)
         items = [("Home", "/"), ("Guides", "/guides/"), (name, f"/topics/{key}/")]
+        intro_html = f'<div class="prose"><p>{TOPIC_INTRO[key]}</p></div>' if key in TOPIC_INTRO else ""
         coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": page_url(f"/topics/{key}/"),
                 "hasPart": [{"@type": "Article", "headline": a["title"], "url": page_url(a["path"])} for a in sub]}
-        write(f"/topics/{key}/", layout(path=f"/topics/{key}/", title=f"{name}: Dog Training Guides | PawsomePlan", description=desc,
-                                        body=f'{crumbs_html(items)}<div class="wrap page"><h1>{name}</h1><p class="lede">{desc}</p><ul class="problems" style="margin-top:2rem">{lis}</ul></div>',
+        write(f"/topics/{key}/", layout(path=f"/topics/{key}/", title=f"{name}: Dog Training Guides | PawsomePlan", description=TOPIC_META.get(key, desc),
+                                        body=f'{crumbs_html(items)}<div class="wrap page"><h1>{name}</h1><p class="lede">{desc}</p>{intro_html}<ul class="problems" style="margin-top:2rem">{lis}</ul></div>',
                                         schema=[org_schema(), crumbs_schema(items), coll]))
 
 
@@ -749,7 +768,7 @@ def build_plain_pages():
         sch = {"@context": "https://schema.org", "@type": schema_type, "name": meta["title"], "url": page_url(path), "publisher": {"@id": SITE + "/#org"}}
         if f.stem == "about":
             sch["mainEntity"] = {"@id": SITE + "/about/#owner"}
-        write(path, layout(path=path, title=f'{meta["title"]} | {NAME}', description=meta["description"],
+        write(path, layout(path=path, title=meta.get("seo_title") or f'{meta["title"]} | {NAME}', description=meta["description"],
                            body=f'{crumbs_html(items)}<div class="wrap page"><h1>{esc(meta["title"])}</h1><div class="prose">{body_html}</div></div>',
                            schema=[org_schema(), crumbs_schema(items), sch] + ([person_schema()] if f.stem == "about" else [])))
 

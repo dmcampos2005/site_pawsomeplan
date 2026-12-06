@@ -1,6 +1,7 @@
 ---
 title: Contact us
-description: How to reach PawsomePlan with questions, corrections, partnership requests or privacy requests.
+seo_title: Contact PawsomePlan: Questions and Corrections
+description: How to reach PawsomePlan with questions about a guide, corrections to something we got wrong, partnership requests or privacy requests.
 ---
 
 The best way to reach us is by email: [{{EMAIL}}](mailto:{{EMAIL}}). We usually reply within a few business days.
