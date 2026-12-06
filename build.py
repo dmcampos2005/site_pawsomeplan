@@ -5,6 +5,7 @@ Usage:  python3 build.py        -> writes the finished site to ./public
 Edit articles in src/content/*.md and plain pages in src/pages/*.md, then run again.
 Requires: pip install markdown
 """
+import hashlib
 import html
 import json
 import math
@@ -28,7 +29,20 @@ BUILD_DATE = date.today().isoformat()
 GA_ID = "GTM-N27QP5J5"  # Google tag ID from Google Analytics; empty = no analytics
 # ga.js sets up dataLayer and loads the Google tag after the page has loaded,
 # so analytics never blocks rendering (PageSpeed: render-blocking + unused JS).
-GA_HEAD = f'\n<script src="/assets/ga.js?v={BUILD_DATE}" defer></script>' if GA_ID else ""
+GA_JS = (
+    "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
+    "gtag('js',new Date());\n"
+    "(function(){function l(){var s=document.createElement('script');s.async=true;"
+    f"s.src='https://www.googletagmanager.com/gtm.js?id={GA_ID}';document.head.appendChild(s);}}\n"
+    "if(document.readyState==='complete'){l();}else{window.addEventListener('load',l,{once:true});}})();\n"
+)
+# /assets/* is served as immutable for a year, so the ?v= must change whenever the
+# file changes: use a hash of the content, not the build date (a stale ga.js without
+# the GTM loader stayed cached under ?v=<date> and analytics stopped recording).
+def _v(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+GA_HEAD = f'\n<script src="/assets/ga.js?v={_v(GA_JS)}" defer></script>' if GA_ID else ""
+SITE_JS_V = _v((Path(__file__).resolve().parent / "src" / "static" / "assets" / "site.js").read_text(encoding="utf-8"))
 # Inline the stylesheet: it is small (~15 KB, ~4 KB compressed) and was the main
 # render-blocking request on every page.
 SITE_CSS = (Path(__file__).resolve().parent / "src" / "static" / "assets" / "site.css").read_text(encoding="utf-8").strip()
@@ -202,7 +216,7 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
     <p class="fine">&copy; {year} {NAME}. Our guides are general education, not veterinary advice. If your dog is in pain, sick or has bitten someone, talk to your veterinarian first. Some links are affiliate links; see our <a href="/affiliate-disclosure/">disclosure</a>.</p>
   </div>
 </footer>
-<script src="/assets/site.js?v={BUILD_DATE}" defer></script>
+<script src="/assets/site.js?v={SITE_JS_V}" defer></script>
 </body>
 </html>
 """
@@ -791,13 +805,7 @@ def build_technical(paths):
                                                                 {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2), encoding="utf-8")
     (OUT / "favicon.svg").write_text(LOGO.replace('aria-hidden="true" focusable="false"', 'xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     if GA_ID:
-        (OUT / "assets" / "ga.js").write_text(
-            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
-            "gtag('js',new Date());\n"
-            "(function(){function l(){var s=document.createElement('script');s.async=true;"
-            f"s.src='https://www.googletagmanager.com/gtm.js?id={GA_ID}';document.head.appendChild(s);}}\n"
-            "if(document.readyState==='complete'){l();}else{window.addEventListener('load',l,{once:true});}})();\n",
-            encoding="utf-8")
+        (OUT / "assets" / "ga.js").write_text(GA_JS, encoding="utf-8")
     wk = OUT / ".well-known"
     wk.mkdir(exist_ok=True)
     (wk / "security.txt").write_text(f"Contact: mailto:{EMAIL}\nExpires: {int(BUILD_DATE[:4]) + 1}-12-31T00:00:00.000Z\nPreferred-Languages: en, pt\nCanonical: {SITE}/.well-known/security.txt\n", encoding="utf-8")
