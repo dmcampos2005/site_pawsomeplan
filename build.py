@@ -200,7 +200,19 @@ def org_schema():
         "url": SITE + "/",
         "logo": SITE + "/apple-touch-icon.png",
         "email": EMAIL,
-        "founder": {"@type": "Person", "name": OWNER},
+        "description": "Independent publisher of reward-based dog training guides and free dog tools for owners in the United States.",
+        "founder": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER},
+    }
+
+
+def person_schema():
+    return {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": SITE + "/about/#owner",
+        "name": OWNER,
+        "url": SITE + "/about/",
+        "worksFor": {"@id": SITE + "/#org"},
     }
 
 
@@ -486,7 +498,7 @@ def article_page(a, all_arts):
         "description": a["description"],
         "datePublished": a["published"],
         "dateModified": a["updated"],
-        "author": {"@type": "Organization", "name": NAME, "url": SITE + "/about/"},
+        "author": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER, "url": SITE + "/about/"},
         "publisher": {"@id": SITE + "/#org"},
         "mainEntityOfPage": page_url(a["path"]),
         "image": SITE + "/assets/img/og-default.png",
@@ -501,7 +513,7 @@ def article_page(a, all_arts):
   <header class="article-head wrap">
     <h1>{esc(a["title"])}</h1>
     <p class="lede">{esc(a["description"])}</p>
-    <div class="meta"><span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
+    <div class="meta"><span>By <a href="/about/" rel="author">{esc(OWNER)}</a></span><span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
   </header>
   <div class="wrap article-grid">
     <div class="prose">
@@ -734,9 +746,11 @@ def build_plain_pages():
         items = [("Home", "/"), (meta["title"], path)]
         schema_type = {"about": "AboutPage", "contact": "ContactPage"}.get(f.stem, "WebPage")
         sch = {"@context": "https://schema.org", "@type": schema_type, "name": meta["title"], "url": page_url(path), "publisher": {"@id": SITE + "/#org"}}
+        if f.stem == "about":
+            sch["mainEntity"] = {"@id": SITE + "/about/#owner"}
         write(path, layout(path=path, title=f'{meta["title"]} | {NAME}', description=meta["description"],
                            body=f'{crumbs_html(items)}<div class="wrap page"><h1>{esc(meta["title"])}</h1><div class="prose">{body_html}</div></div>',
-                           schema=[org_schema(), crumbs_schema(items), sch]))
+                           schema=[org_schema(), crumbs_schema(items), sch] + ([person_schema()] if f.stem == "about" else [])))
 
 
 def build_404():
