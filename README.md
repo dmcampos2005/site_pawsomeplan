@@ -1,2 +1,32 @@
 # site_pawsomeplan
-PawsomePlan.com - dog training guides and tools (US)
+
+Source for **PawsomePlan.com**: reward-based dog training guides and free tools for US dog owners.
+
+## How it works
+
+- `src/content/*.md` – guides (front matter + Markdown). Shortcodes: `{{figure:name|alt|caption}}`, `{{video:YOUTUBE_ID|title}}`, `{{affiliate:brain}}`, `{{affiliate:quiz}}`.
+- `src/pages/*.md` – About, Contact, policies, and the explanation text of each tool (`tool-*.md`).
+- `src/static/` – CSS, JS, self-hosted fonts (SIL OFL), icons, `_headers` (security headers).
+- `build.py` – generates the full site into `public/` (pages, original SVG charts, schema.org, sitemap, robots).
+- `wrangler.jsonc` – Cloudflare Workers static assets config, serving `public/`.
+
+## Build
+
+```bash
+pip install markdown
+python3 build.py
+```
+
+## Deploy (Cloudflare)
+
+Connect this repository in Cloudflare > Workers & Pages > Create > Import a repository.
+Build command: none needed (the built `public/` folder is committed). Deploy command: `npx wrangler deploy`.
+
+## Adding a guide
+
+1. Create `src/content/my-guide.md` copying the front matter of an existing guide.
+2. Run `python3 build.py`, check the page, commit `src/` and `public/`.
+
+## Before turning on AdSense
+
+Add `public/ads.txt` with the line Google gives you, and add the AdSense domains to the Content-Security-Policy in `src/static/_headers`.
