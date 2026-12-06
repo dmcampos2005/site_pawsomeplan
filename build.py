@@ -122,6 +122,7 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
 {robots}
+<meta name="msvalidate.01" content="AD1D5B0EBED015D69D6D0D33F14DFB90">
 <meta name="theme-color" content="#2e6b4e">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:type" content="{og_type}">
