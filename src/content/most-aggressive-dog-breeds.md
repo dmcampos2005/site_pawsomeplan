@@ -34,6 +34,12 @@ A 2022 study in *Science* looked at the question from the genetic side. Research
 
 That does not mean genes are irrelevant. Breeds were selected for jobs, and a terrier bred to chase vermin will often be quick to react. It means that a dog's own history, health and environment shape most of what you see.
 
+{{figure:breed-share|Horizontal bar where breed covers about 9 percent and everything else about 91 percent of behavior differences between dogs|Breed is one input among many. Most of what you see in your dog comes from the individual and its life so far.}}
+
+This short video from *Science* explains how the study was done:
+
+{{video:Ydqt8bz1buY|Your dog's breed doesn't determine its personality, study suggests}}
+
 ## Why "dangerous breed" lists mislead
 
 Lists you find online often mix two different things: behavior surveys like the one above, and bite statistics. Bite statistics have their own problems.

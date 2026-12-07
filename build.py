@@ -283,7 +283,7 @@ def render_shortcodes(text):
                 f'<button type="button" aria-label="Play video: {esc(title)}">'
                 f'<img src="https://i.ytimg.com/vi/{esc(vid_id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">'
                 f'<span class="play">Play video</span></button></div>'
-                f'<p class="note">Video by a third-party trainer on YouTube. It loads from youtube-nocookie.com only after you press play.</p>')
+                f'<p class="note">Video from a third-party channel on YouTube. It loads from youtube-nocookie.com only after you press play.</p>')
 
     def aff(m):
         a = AFFILIATES[m.group(1).strip()]
@@ -479,9 +479,27 @@ def fig_biting_loop():
     return svg_wrap(w, h, "Four-step loop: puppy bites, fun stops, offer a toy, praise play with the toy", "".join(g))
 
 
+def fig_breed_share():
+    w, h = 820, 330
+    x0, x1, y = 60, 760, 110
+    bx = x0 + (x1 - x0) * 0.09
+    g = ['<text x="60" y="34" class="h">How much of a dog\'s behavior does breed explain?</text>',
+         '<text x="60" y="55" class="q">Morrill et al., Science (2022): over 2,000 dog genomes and 18,000+ owner surveys.</text>',
+         f'<rect x="{x0}" y="{y}" width="{bx-x0}" height="90" fill="#8a3b12"/>',
+         f'<rect x="{bx}" y="{y}" width="{x1-bx}" height="90" fill="#cfe3d8"/>',
+         f'<text x="{(x0+bx)/2}" y="{y+52}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:20px">~9%</text>',
+         f'<text x="{(bx+x1)/2}" y="{y+52}" text-anchor="middle" style="font-weight:700;font-size:20px">~91%: everything else</text>',
+         f'<text x="{x0}" y="{y+120}" style="font-weight:700;font-size:15px">Breed</text>',
+         f'<text x="{bx+10}" y="{y+120}" style="font-size:15px">The individual dog\'s own genes, early socialization, health and pain,</text>',
+         f'<text x="{bx+10}" y="{y+142}" style="font-size:15px">training, supervision and daily environment</text>',
+         f'<text x="{x0}" y="{h-20}" class="q">Share of variation in behavior between individual dogs. Breed predicted even less for how easily a dog is provoked.</text>']
+    return svg_wrap(w, h, "Bar showing breed explains about 9 percent of behavior differences between dogs", "".join(g))
+
+
 FIGURES = {
     "dog-age-chart": fig_dog_age, "bladder-hours": fig_bladder, "potty-day": fig_potty_day,
     "crate-size": fig_crate, "threshold-zones": fig_threshold, "warning-ladder": fig_ladder, "biting-loop": fig_biting_loop,
+    "breed-share": fig_breed_share,
 }
 
 
