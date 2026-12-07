@@ -5,7 +5,7 @@ description: What a reactive dog is, why distance matters more than commands, an
 topic: aggression
 order: 2
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 problem: My dog lunges and barks at other dogs on walks
 card: Find the distance where your dog can still think, and train there.
 short: A reactive dog overreacts to everyday things like other dogs, people or bikes, usually out of fear or frustration. Train at a distance where your dog notices the trigger but can still eat and listen, pair the trigger with treats, avoid stacking stressful events, and only move closer as your dog relaxes.
@@ -44,6 +44,10 @@ The [American Kennel Club](https://www.akc.org/expert-advice/training/how-to-avo
 ### Week 2: "see the trigger, get a treat"
 
 At a safe distance, the moment your dog looks at the trigger, mark it ("yes!") and feed a great treat. When the trigger disappears, the treats stop. Your dog learns that other dogs predict chicken, which slowly changes the emotion. Trainers often call a structured version of this the "Look At That" game.
+
+Here is what counterconditioning to triggers looks like with a real reactive dog, from Instinct Dog Behavior & Training:
+
+{{video:Ayl8K5P66ho|Behavior Modification for Reactive Dogs: Counterconditioning to Triggers (7/7)}}
 
 ### Week 3: add a job
 

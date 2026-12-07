@@ -5,7 +5,7 @@ description: A realistic potty training timeline by age, what speeds it up, what
 topic: potty
 order: 5
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 problem: When will my puppy finally stop having accidents?
 card: Many puppies are reliable around six months, with consistent training from day one.
 short: If training starts early and stays consistent, many puppies can be relied on most of the time by around six months old, according to the AKC's chief veterinarian. Expect a few weeks of frequent accidents at first, steady progress as bladder control grows, and the odd setback. Small breeds and puppies with too much freedom often take longer.
@@ -26,6 +26,8 @@ There is no single deadline, but there is a realistic range. The AKC quotes its 
 
 The "age in months plus one" rule for how long a puppy can wait comes from the [AKC](https://www.akc.org/expert-advice/training/potty-training-puppy-tips/). We show it as a chart in our full [potty training guide](/guides/how-to-potty-train-a-puppy/).
 
+{{figure:potty-timeline|Timeline from 8 weeks to 12 months showing what to expect at each age and what to focus on|Every puppy is different. Use the timeline as a rough guide, not a deadline.}}
+
 ## What speeds potty training up
 
 - **A consistent schedule** from the first day home.
@@ -41,6 +43,10 @@ The "age in months plus one" rule for how long a puppy can wait comes from the [
 - **Small breed size.** Smaller bladders need more frequent breaks.
 - **Long gaps without a break**, such as a full workday alone. Arrange a midday visit or a pen with a pad area.
 - **Health problems** like a urinary tract infection.
+
+The AKC's GoodDog Helpline trainers answer common house training questions in this longer webinar:
+
+{{video:NNF0-zqDJ5I|AKC GoodDog Helpline: House Training Webinar}}
 
 ## Is it normal for a potty trained puppy to regress?
 

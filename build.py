@@ -496,10 +496,74 @@ def fig_breed_share():
     return svg_wrap(w, h, "Bar showing breed explains about 9 percent of behavior differences between dogs", "".join(g))
 
 
+def fig_potty_timeline():
+    w, h = 820, 400
+    stages = [("8–10 weeks", "Frequent accidents", "Out every 1–2 hours", "#f2d4c3"),
+              ("3 months", "Fewer accidents", "Stretch the gaps slowly", "#f2d4c3"),
+              ("4–5 months", "Starts asking to go out", "Reward the door signal", "#eef4b9"),
+              ("6 months", "Reliable most of the time", "Keep supervising", "#cfe3d8"),
+              ("6–12 months", "Rare slip-ups", "New places = mini restart", "#cfe3d8")]
+    g = ['<text x="60" y="34" class="h">A realistic potty training timeline</text>',
+         '<text x="60" y="55" class="q">When training starts early and stays consistent (AKC). Small breeds often take longer.</text>',
+         '<path d="M60 130 L760 130" stroke="#1e2a33" stroke-width="3"/><path d="M748 122 L760 130 L748 138" fill="none" stroke="#1e2a33" stroke-width="3"/>']
+    bw = 136
+    for i, (age, state, focus, col) in enumerate(stages):
+        x = 60 + i * (bw + 5)
+        cx = x + bw / 2
+        g.append(f'<circle cx="{cx}" cy="130" r="9" fill="#8a3b12"/>')
+        g.append(f'<text x="{cx}" y="108" text-anchor="middle" style="font-weight:700;font-size:15px">{age}</text>')
+        g.append(f'<rect x="{x}" y="160" width="{bw}" height="170" rx="10" fill="{col}"/>')
+        g.append(f'<text x="{cx}" y="188" text-anchor="middle" class="q">Expect</text>')
+        for j, wd in enumerate(_wrap(state, 18)):
+            g.append(f'<text x="{cx}" y="{210+j*18}" text-anchor="middle" style="font-weight:700;font-size:13.5px">{esc(wd)}</text>')
+        g.append(f'<text x="{cx}" y="262" text-anchor="middle" class="q">Your focus</text>')
+        for j, wd in enumerate(_wrap(focus, 18)):
+            g.append(f'<text x="{cx}" y="{284+j*18}" text-anchor="middle" style="font-size:13.5px">{esc(wd)}</text>')
+    g.append('<text x="60" y="372" class="q">Setbacks during moves or routine changes are normal: go back one step and keep rewarding outdoor potties.</text>')
+    return svg_wrap(w, h, "Timeline of puppy potty training from 8 weeks to 12 months, with what to expect and what to focus on", "".join(g))
+
+
+def _wrap(s, n):
+    words, lines, cur = s.split(), [], ""
+    for wd in words:
+        if cur and len(cur) + 1 + len(wd) > n:
+            lines.append(cur)
+            cur = wd
+        else:
+            cur = f"{cur} {wd}".strip()
+    return lines + [cur]
+
+
+def fig_bark_plan():
+    w, h = 820, 330
+    steps = [("1", "Keep a diary", "When, where, what set it off"),
+             ("2", "Name the type", "Alert, fear, demand, boredom"),
+             ("3", "Stop the payoff", "Block views, don't answer barks"),
+             ("4", "Teach an alternative", "Come to me, go to mat, quiet"),
+             ("5", "Meet the need", "Exercise, chews, puzzles")]
+    g = ['<text x="60" y="34" class="h">Five steps to less barking</text>',
+         '<text x="60" y="55" class="q">Work through them in order. Most dogs have one or two main types of barking.</text>']
+    bw, gap, y = 132, 15, 100
+    for i, (n, t, d) in enumerate(steps):
+        x = 50 + i * (bw + gap)
+        col = ["#f2d4c3", "#eef4b9", "#eef4b9", "#cfe3d8", "#cfe3d8"][i]
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="170" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<circle cx="{x+bw/2}" cy="{y+34}" r="18" fill="#1e2a33"/><text x="{x+bw/2}" y="{y+40}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">{n}</text>')
+        for j, wd in enumerate(_wrap(t, 14)):
+            g.append(f'<text x="{x+bw/2}" y="{y+80+j*19}" text-anchor="middle" style="font-weight:700;font-size:15px">{esc(wd)}</text>')
+        for j, wd in enumerate(_wrap(d, 17)):
+            g.append(f'<text x="{x+bw/2}" y="{y+122+j*17}" text-anchor="middle" style="font-size:13px">{esc(wd)}</text>')
+        if i < len(steps) - 1:
+            ax = x + bw + 1
+            g.append(f'<path d="M{ax+gap-8} {y+79} L{ax+gap-2} {y+85} L{ax+gap-8} {y+91}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+    g.append('<text x="60" y="305" class="q">Barking when left alone with pacing, drooling or destruction needs a separation plan and a vet visit.</text>')
+    return svg_wrap(w, h, "Five-step plan to reduce barking: diary, type, stop the payoff, teach an alternative, meet the need", "".join(g))
+
+
 FIGURES = {
     "dog-age-chart": fig_dog_age, "bladder-hours": fig_bladder, "potty-day": fig_potty_day,
     "crate-size": fig_crate, "threshold-zones": fig_threshold, "warning-ladder": fig_ladder, "biting-loop": fig_biting_loop,
-    "breed-share": fig_breed_share,
+    "breed-share": fig_breed_share, "potty-timeline": fig_potty_timeline, "bark-plan": fig_bark_plan,
 }
 
 

@@ -5,7 +5,7 @@ description: Why dogs growl, snap and bite, how to keep everyone safe this week,
 topic: aggression
 order: 1
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 problem: My dog growls, snaps or has bitten
 card: Safety first, then find the trigger and change how your dog feels about it.
 short: Start with a vet check, because pain is a common hidden cause. Then manage the situations that trigger the aggression so it stops being rehearsed, learn your dog's early warning signs, and use slow, reward-based desensitization with a qualified professional. Never punish growling: it removes the warning, not the fear.
@@ -68,6 +68,10 @@ The core of modern aggression treatment is **desensitization and counterconditio
 5. Only reduce the distance when your dog looks happy and expectant at the current one.
 
 The same distance-based idea is explained with a diagram in our [reactive dog training guide](/guides/reactive-dog-training/).
+
+This webinar from Your Dog's Friend, a nonprofit that teaches reward-based training, walks through how desensitization and counterconditioning work in practice:
+
+{{video:3-S8lUAdQws|Desensitization & Counterconditioning – treating behavior problems in dogs 4-30-2022}}
 
 ## Step 5: teach skills that replace the aggression
 

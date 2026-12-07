@@ -5,7 +5,7 @@ description: Learn the six common reasons dogs bark, how to tell which one you h
 topic: barking
 order: 3
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 problem: My dog barks at everything
 card: Figure out which kind of barking it is, then teach a better way to get the same result.
 short: Barking always has a reason: alerting, fear, boredom, frustration, excitement or asking for attention. Keep a short barking diary to find the pattern, remove what the barking earns (attention, a view of the street), meet your dog's exercise and enrichment needs, and reward a quiet alternative such as going to a mat. Avoid shock and spray collars.
@@ -13,6 +13,8 @@ related: reactive-dog-training, aggressive-dog-training, how-to-stop-puppy-bitin
 ---
 
 Barking is normal dog communication, so the goal is not a silent dog. The goal is a dog that barks less, for shorter periods, and settles when you ask. Cornell's veterinary college puts it simply: you can [decrease barking if you identify the cause](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/excessive-barking) and address the factors behind it.
+
+{{figure:bark-plan|Five steps in a row: keep a diary, name the type of barking, stop the payoff, teach an alternative, meet the need|The plan in this guide at a glance.}}
 
 ## Step 1: keep a barking diary for a week
 
@@ -55,6 +57,10 @@ Dogs learn faster when they know what to do, not only what to stop.
 3. **Quiet on cue.** Wait for a pause in the barking, say "quiet", and reward. With practice, the word predicts the reward for silence.
 
 Cornell also suggests [micro-training sessions and rewarding your dog for resting quietly](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/excessive-barking), which makes calm behavior more likely through the day.
+
+Trainer Emily Larlham (Kikopup) shows the "come to me" approach for dogs that bark at noises, using only rewards:
+
+{{video:CIV2lai2RJ4|STOP Barking at Noises}}
 
 ## Step 5: meet the needs behind the barking
 

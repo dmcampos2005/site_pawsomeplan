@@ -5,7 +5,7 @@ description: A clear potty training plan for puppies: how often to go out, a sam
 topic: potty
 order: 6
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 problem: My puppy keeps peeing in the house
 card: Take your puppy out before it needs to go, reward outside, and supervise inside.
 short: Take your puppy out on a schedule (after waking, eating, playing and napping, and at least every few hours), go to the same spot, and reward the moment they finish. Supervise or confine your puppy indoors so accidents can't happen unseen, clean accidents with an enzyme cleaner, and never punish. A rough guide is that puppies can hold it for their age in months plus one hour.
@@ -35,6 +35,10 @@ Small breeds have smaller bladders and often need more frequent breaks.
 {{figure:potty-day|Timeline of a day with potty breaks after waking, meals, play, naps, before bed and one night break|Adjust times to your household. What matters is the pattern: wake, eat, play, nap, each followed by a trip outside.}}
 
 Write your puppy's real schedule down for the first week: times they peed and pooped, and any accidents. Within days you will see your puppy's pattern, and the gaps between trips can slowly grow.
+
+For a step-by-step demonstration, this reward-based video from trainer Emily Larlham (Kikopup) covers the basics:
+
+{{video:gZ0XEr4DGfs|Housetraining 101}}
 
 ## Spotting the signs your puppy needs to go
 
