@@ -8,7 +8,7 @@ Volumes: Keyword Planner (KP) e Semrush (SR), buscas/mês nos EUA, coletados em 
 
 | # | Tema (pt) | Palavra-chave principal | KP | SR | KD | topic | Status |
 |---|---|---|---|---|---|---|---|
-| 8 | Raças de cães mais agressivas | most aggressive dog breeds | – | 6.600 | 16 | aggression | pendente |
+| 8 | Raças de cães mais agressivas | most aggressive dog breeds | – | 6.600 | 16 | aggression | publicado 2026-12-07 (most-aggressive-dog-breeds) |
 | 9 | Treino de comportamento: quando treinar sozinho e quando buscar ajuda | dog behavior training | 3.600 | – | – | aggression | pendente |
 | 10 | Comportamento canino: o que cada sinal significa | dog behavior | 4.400 | – | – | aggression | pendente |
 | 11 | Dicas de caixa de transporte que funcionam | tips on crate training | – | 3.600 | 18 | crate | pendente |
