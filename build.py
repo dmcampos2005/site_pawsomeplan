@@ -233,7 +233,11 @@ def org_schema():
         "email": EMAIL,
         "description": "Independent publisher of reward-based dog training guides and free dog tools for owners in the United States.",
         "founder": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER},
-        "sameAs": ["https://www.pinterest.com/pawsomeplan/"],
+        "sameAs": [
+            "https://www.pinterest.com/pawsomeplan/",
+            "https://www.instagram.com/pawsomeplan/",
+            "https://www.facebook.com/profile.php?id=61597070471121",
+        ],
     }
 
 
