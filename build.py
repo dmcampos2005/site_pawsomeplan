@@ -565,7 +565,32 @@ def fig_bark_plan():
     return svg_wrap(w, h, "Five-step plan to reduce barking: diary, type, stop the payoff, teach an alternative, meet the need", "".join(g))
 
 
+def fig_who_to_call():
+    w, h = 820, 430
+    cols = [("Train at home", "", "#cfe3d8", ["Leash pulling", "Jumping up", "Puppy mouthing", "House training", "Basic cues"]),
+            ("Certified trainer", "CPDT-KA", "#cfe3d8", ["Manners classes", "Puppy classes", "Leash skills", "Stuck on basics"]),
+            ("Behavior consultant", "CDBC, CBCC-KA", "#eef4b9", ["Mild fears", "Low-level reactivity", "Low-level aggression"]),
+            ("Vet behaviorist", "DACVB or CAAB", "#f2d4c3", ["Aggression, bites", "Separation anxiety", "Phobias", "Compulsive behavior", "Sudden change"])]
+    g = ['<text x="60" y="34" class="h">Who to call for which behavior problem</text>',
+         '<text x="60" y="55" class="q">Based on ASPCA, Purdue Canine Welfare Science and VCA guidance. Only veterinarians can prescribe medication.</text>']
+    bw, gap, y = 172, 14, 80
+    for i, (name, cred, col, items) in enumerate(cols):
+        x = 50 + i * (bw + gap)
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="250" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="{x+bw/2}" y="{y+30}" text-anchor="middle" style="font-weight:700;font-size:16px">{esc(name)}</text>')
+        if cred:
+            g.append(f'<text x="{x+bw/2}" y="{y+50}" text-anchor="middle" class="q" style="fill:#8a3b12;font-weight:700">{esc(cred)}</text>')
+        for j, it in enumerate(items):
+            g.append(f'<text x="{x+bw/2}" y="{y+88+j*26}" text-anchor="middle" style="font-size:14px">{esc(it)}</text>')
+    g.append('<path d="M60 352 L760 352" stroke="#1e2a33" stroke-width="2"/><path d="M748 344 L760 352 L748 360" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+    g.append('<text x="60" y="376" class="q">Skills and manners</text><text x="760" y="376" text-anchor="end" class="q">Fear, anxiety, aggression, safety risk</text>')
+    g.append('<rect x="50" y="390" width="730" height="30" rx="8" fill="#1e2a33"/>')
+    g.append('<text x="415" y="410" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:14px">Any sudden change in behavior? Start with a vet visit to rule out pain or illness.</text>')
+    return svg_wrap(w, h, "Four columns matching dog behavior problems to who can help, from training at home to a veterinary behaviorist", "".join(g))
+
+
 FIGURES = {
+    "who-to-call": fig_who_to_call,
     "dog-age-chart": fig_dog_age, "bladder-hours": fig_bladder, "potty-day": fig_potty_day,
     "crate-size": fig_crate, "threshold-zones": fig_threshold, "warning-ladder": fig_ladder, "biting-loop": fig_biting_loop,
     "breed-share": fig_breed_share, "potty-timeline": fig_potty_timeline, "bark-plan": fig_bark_plan,
