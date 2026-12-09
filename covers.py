@@ -15,7 +15,7 @@ import math
 import re
 from pathlib import Path
 
-VERSION = "1"
+VERSION = "2"
 W, H = 1200, 675
 DEEP, LEASH, BALL, PAPER, INK = (31, 77, 55), (46, 107, 78), (214, 232, 90), (244, 246, 245), (30, 42, 51)
 SOFT = (159, 190, 172)
@@ -37,7 +37,11 @@ def cover_text(a, topic_names):
         lines = [s.strip() for s in a["cover_title"].split("/") if s.strip()]
     else:
         t = a["title"].split(":")[0].split("(")[0].strip()
-        lines = _wrap(t, 15)
+        n = 15
+        lines = _wrap(t, n)
+        while len(lines) > 3:  # never drop words: wrap wider and let the font shrink
+            n += 2
+            lines = _wrap(t, n)
     return label, lines
 
 
@@ -76,7 +80,7 @@ def _wrap(s, n):
         else:
             cur = f"{cur} {w}".strip()
     lines.append(cur)
-    return lines[:3]
+    return lines
 
 
 def _lanczos():
