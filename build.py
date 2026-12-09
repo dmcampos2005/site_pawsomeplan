@@ -589,7 +589,35 @@ def fig_who_to_call():
     return svg_wrap(w, h, "Four columns matching dog behavior problems to who can help, from training at home to a veterinary behaviorist", "".join(g))
 
 
+def fig_body_signals():
+    w, h = 820, 490
+    cols = [("Relaxed", "#cfe3d8"), ("Alert, aroused", "#eef4b9"), ("Stressed, afraid", "#f2d4c3"), ("Warning: give space", "#8a3b12")]
+    rows = [("Ears", ["Natural or slightly back", "Pricked forward", "Pinned back", "Forward or back, tense"]),
+            ("Eyes", ["Soft, may squint", "Wide and focused", "Whale eye, looks away", "Hard, fixed stare"]),
+            ("Mouth", ["Open, loose pant", "Closed or panting", "Lip licks, yawns", "Wrinkled muzzle, teeth"]),
+            ("Tail", ["Neutral, wide wag", "Above the spine", "Low or tucked", "High and stiff, or low"]),
+            ("Body", ["Loose and wiggly", "Weight forward", "Lowered, weight back", "Stiff, still, leaning in"])]
+    g = ['<text x="40" y="34" class="h">Reading your dog from ears to tail</text>',
+         '<text x="40" y="55" class="q">Typical signs in each state, based on ASPCA, AKC and PetMD guides. Always read the whole dog and the situation.</text>']
+    lx, cw, top, rh = 36, 170, 78, 66
+    for i, (name, col) in enumerate(cols):
+        x = lx + 90 + i * cw
+        g.append(f'<rect x="{x}" y="{top}" width="{cw-6}" height="34" rx="8" fill="{col}"/>')
+        tc = "#ffffff" if col == "#8a3b12" else "#1e2a33"
+        g.append(f'<text x="{x+(cw-6)/2}" y="{top+22}" text-anchor="middle" style="font-weight:700;font-size:14.5px;fill:{tc}">{esc(name)}</text>')
+    for r, (part, cells) in enumerate(rows):
+        y = top + 44 + r * rh
+        g.append(f'<text x="{lx}" y="{y+36}" style="font-weight:700;font-size:15px">{esc(part)}</text>')
+        for i, c in enumerate(cells):
+            x = lx + 90 + i * cw
+            g.append(f'<rect x="{x}" y="{y}" width="{cw-6}" height="{rh-8}" rx="8" fill="#ffffff" stroke="{cols[i][1]}" stroke-width="2.5"/>')
+            g.append(f'<text x="{x+(cw-6)/2}" y="{y+34}" text-anchor="middle" style="font-size:13.5px">{esc(c)}</text>')
+    g.append(f'<text x="{lx}" y="{h-14}" class="q">Breed matters: curled or low-carried tails and naturally upright ears change what &#8220;neutral&#8221; looks like.</text>')
+    return svg_wrap(w, h, "Grid of dog body language for ears, eyes, mouth, tail and body in relaxed, alert, stressed and warning states", "".join(g))
+
+
 FIGURES = {
+    "body-signals": fig_body_signals,
     "who-to-call": fig_who_to_call,
     "dog-age-chart": fig_dog_age, "bladder-hours": fig_bladder, "potty-day": fig_potty_day,
     "crate-size": fig_crate, "threshold-zones": fig_threshold, "warning-ladder": fig_ladder, "biting-loop": fig_biting_loop,
