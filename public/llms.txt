@@ -2,13 +2,16 @@
 > Reward-based dog training guides and free dog tools for owners in the United States, built on veterinary school, AVMA, ASPCA, humane society and AKC sources.
 
 ## Guides
-- [How to stop a puppy from biting you](https://pawsomeplan.com/guides/how-to-stop-puppy-biting/)
-- [How to potty train a puppy](https://pawsomeplan.com/guides/how-to-potty-train-a-puppy/)
-- [How long does it take to potty train a puppy](https://pawsomeplan.com/guides/how-long-to-potty-train-a-puppy/)
-- [Crate training a puppy](https://pawsomeplan.com/guides/crate-training-a-puppy/)
-- [How to stop dog barking](https://pawsomeplan.com/guides/how-to-stop-dog-barking/)
-- [Reactive dog training](https://pawsomeplan.com/guides/reactive-dog-training/)
-- [Aggressive dog training](https://pawsomeplan.com/guides/aggressive-dog-training/)
+- [Aggressive dog training: a safe, step-by-step plan](https://pawsomeplan.com/guides/aggressive-dog-training/): Safety first, then find the trigger and change how your dog feels about it.
+- [Reactive dog training: how to calm a dog that lunges and barks on leash](https://pawsomeplan.com/guides/reactive-dog-training/): Find the distance where your dog can still think, and train there.
+- [How to stop a dog from barking: fix the reason, not just the noise](https://pawsomeplan.com/guides/how-to-stop-dog-barking/): Figure out which kind of barking it is, then teach a better way to get the same result.
+- [How to stop a puppy from biting you](https://pawsomeplan.com/guides/how-to-stop-puppy-biting/): Puppy biting is play. Stop the game, redirect to a toy, and protect naps.
+- [How long does it take to potty train a puppy?](https://pawsomeplan.com/guides/how-long-to-potty-train-a-puppy/): Many puppies are reliable around six months, with consistent training from day one.
+- [How to potty train a puppy (or an older dog): a schedule that works](https://pawsomeplan.com/guides/how-to-potty-train-a-puppy/): Take your puppy out before it needs to go, reward outside, and supervise inside.
+- [Crate training a puppy: a step-by-step guide](https://pawsomeplan.com/guides/crate-training-a-puppy/): Make the crate a place your puppy chooses: small steps, good things inside, never punishment.
+- [Most aggressive dog breeds: what the research actually shows](https://pawsomeplan.com/guides/most-aggressive-dog-breeds/): Some breeds score higher in surveys, but breed explains little about any single dog.
+- [Dog behavior training: what you can fix at home and when to get help](https://pawsomeplan.com/guides/dog-behavior-training/): Sort the problem first: manners you can train, fear and aggression need a pro.
+- [Dog behavior: what your dog's body language is telling you](https://pawsomeplan.com/guides/dog-behavior/): Read ears, eyes, mouth, tail and body together, and treat stress signals as a request for space.
 
 ## Tools
 - [Dog age calculator](https://pawsomeplan.com/tools/dog-age-calculator/)

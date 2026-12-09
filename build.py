@@ -1010,7 +1010,29 @@ def build_404():
 
 
 # ---------------------------------------------------------------- technical files
-def build_technical(paths):
+def build_llms(arts):
+    """llms.txt is generated from the guides, so a new guide is listed on the next build."""
+    guides = "\n".join(f'- [{a["title"]}]({page_url(a["path"])})' + (f': {a["card"]}' if a.get("card") else "") for a in arts)
+    txt = f"""# {NAME}
+> Reward-based dog training guides and free dog tools for owners in the United States, built on veterinary school, AVMA, ASPCA, humane society and AKC sources.
+
+## Guides
+{guides}
+
+## Tools
+- [Dog age calculator]({SITE}/tools/dog-age-calculator/)
+- [Puppy food calculator]({SITE}/tools/puppy-food-calculator/)
+- [Puppy socialization checklist]({SITE}/tools/puppy-socialization-checklist/)
+
+## About
+- [About {NAME}]({SITE}/about/)
+- [Editorial policy]({SITE}/editorial-policy/)
+- [Affiliate disclosure]({SITE}/affiliate-disclosure/)
+"""
+    (OUT / "llms.txt").write_text(txt, encoding="utf-8")
+
+
+def build_technical(paths, lastmods):
     def video_tags(p):
         return "".join(
             f'<video:video><video:thumbnail_loc>https://i.ytimg.com/vi/{vid}/hqdefault.jpg</video:thumbnail_loc>'
@@ -1019,7 +1041,8 @@ def build_technical(paths):
             + (f'<video:duration>{int(v["seconds"])}</video:duration>' if v.get("seconds") else "")
             + f'<video:publication_date>{v["uploaded"]}</video:publication_date></video:video>'
             for vid, v in VIDEO_SITEMAP.get(p, []))
-    urls = "".join(f"<url><loc>{page_url(p)}</loc><lastmod>{BUILD_DATE}</lastmod>{video_tags(p)}</url>" for p in paths)
+    # lastmod only where a real content date exists (guide `updated`, or the newest guide on a hub); never the build date
+    urls = "".join(f"<url><loc>{page_url(p)}</loc>" + (f"<lastmod>{lastmods[p]}</lastmod>" if p in lastmods else "") + f"{video_tags(p)}</url>" for p in paths)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                      f'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
@@ -1055,7 +1078,14 @@ def main():
     paths += [f"/topics/{k}/" for k in TOPICS if any(a["topic"] == k for a in arts)]
     paths += [a["path"] for a in arts]
     paths += [f"/{f.stem}/" for f in sorted((SRC / "pages").glob("*.md")) if not f.stem.startswith("tool-")]
-    build_technical(paths)
+    lastmods = {a["path"]: a["updated"] for a in arts}
+    newest = lambda sub: max((a["updated"] for a in sub), default=None)
+    lastmods["/"] = lastmods["/guides/"] = newest(arts)
+    for k in TOPICS:
+        if any(a["topic"] == k for a in arts):
+            lastmods[f"/topics/{k}/"] = newest([a for a in arts if a["topic"] == k])
+    build_llms(arts)
+    build_technical(paths, lastmods)
     print(f"Built {len(paths)} pages into {OUT}")
 
 

@@ -40,6 +40,7 @@ related: (2–3 slugs de guias já existentes, separados por vírgula)
 
 1. `pip install markdown --break-system-packages` (se faltar) e `python3 build.py`. O build tem que terminar sem erro.
 2. Confira: o novo arquivo existe em `public/guides/<slug>/index.html`, a capa aparece no topo (abra `src/static/assets/img/covers/<slug>-*-640.webp` e veja se o título não ficou cortado), a figura existe em `public/assets/img/<nome>.svg` e a página tem o bloco de vídeo (e o `VideoObject` no JSON-LD), o título SEO tem ≤ 60 caracteres, a descrição 120–160, todos os links internos começam com uma página que existe em `public/`.
+   O `llms.txt` e o `sitemap.xml` são gerados pelo build a partir dos guias (o guia novo entra sozinho; o `lastmod` vem do `updated` do front matter). Ao revisar um guia publicado, atualize o `updated`.
 3. Atualize a linha do item em `CONTENT-QUEUE.md` para `publicado AAAA-MM-DD (<slug>)`.
 4. `git add -A && git commit` com mensagem `Artigo: <título>` e `git push origin main`. A Cloudflare publica sozinha a partir do GitHub.
 
