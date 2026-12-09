@@ -26,7 +26,7 @@ Put the crate in a room where the family spends time, not in a garage or basemen
 
 ## Step-by-step introduction
 
-{{video:hesi8WxLWVE|Crate training basics with a puppy}}
+{{video:hesi8WxLWVE|How to Crate Train a Puppy}}
 
 Go at your puppy's pace. Some puppies take a day, others a couple of weeks.
 

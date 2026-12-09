@@ -4,6 +4,7 @@
 Usage:  python3 build.py        -> writes the finished site to ./public
 Edit articles in src/content/*.md and plain pages in src/pages/*.md, then run again.
 Requires: pip install markdown
+(Drawing a new guide cover also needs: pip install pillow fonttools brotli. See covers.py.)
 """
 import hashlib
 import html
@@ -16,6 +17,8 @@ from datetime import date
 from pathlib import Path
 
 import markdown
+
+import covers
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -140,7 +143,7 @@ def parse_front(text):
 
 
 # ---------------------------------------------------------------- layout
-def layout(*, path, title, description, body, schema=None, og_type="website", noindex=False, extra_head=""):
+def layout(*, path, title, description, body, schema=None, og_type="website", noindex=False, extra_head="", og_image=None):
     canonical = page_url(path)
     nav_items = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if path.startswith(href) else ""}>{label}</a></li>' for href, label in NAV)
@@ -163,9 +166,10 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}/assets/img/og-default.png">
+<meta property="og:image" content="{SITE + og_image[0] if og_image else SITE + "/assets/img/og-default.png"}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="{og_image[1] if og_image else 630}">{f"""
+<meta property="og:image:alt" content="{esc(og_image[2])}">""" if og_image else ""}
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -277,6 +281,44 @@ def crumbs_html(items):
 
 # ---------------------------------------------------------------- shortcodes
 FIG_SIZES = {}
+
+# Real data of the YouTube videos used in the guides (title, channel, upload date with
+# time zone, duration), read from the video page. Used for the VideoObject schema and
+# the video sitemap. A video missing here is still shown, but without that markup.
+VIDEOS = json.loads((SRC / "videos.json").read_text(encoding="utf-8")) if (SRC / "videos.json").exists() else {}
+
+
+def iso_duration(sec):
+    sec = int(sec)
+    h, m, s = sec // 3600, sec % 3600 // 60, sec % 60
+    return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m else "") + (f"{s}S" if s or not (h or m) else "")
+
+
+def article_videos(body):
+    out = []
+    for vid in dict.fromkeys(re.findall(r"\{\{video:([\w-]+)\|", body)):
+        v = VIDEOS.get(vid)
+        if not v:
+            print(f"warning: video {vid} has no entry in src/videos.json; the guide is built without VideoObject")
+            continue
+        if not all(v.get(k) for k in ("title", "channel", "uploaded", "description")) or not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$", v["uploaded"]):
+            raise SystemExit(f"src/videos.json: {vid} is incomplete or the date has no time zone")
+        out.append((vid, v))
+    return out
+
+
+def video_object(vid, v, page, n):
+    o = {"@type": "VideoObject", "@id": f"{page_url(page)}#video{'' if n == 0 else n + 1}", "name": v["title"],
+         "description": v["description"], "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
+         "uploadDate": v["uploaded"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}",
+         "contentUrl": f"https://www.youtube.com/watch?v={vid}", "inLanguage": "en",
+         "author": {"@type": "Organization", "name": v["channel"]}}
+    if v.get("seconds"):
+        o["duration"] = iso_duration(v["seconds"])
+    return o
+
+
+VIDEO_SITEMAP = {}  # page path -> [(id, data)]
 
 
 def render_shortcodes(text):
@@ -678,18 +720,30 @@ def article_page(a, all_arts):
         "author": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER, "url": SITE + "/about/"},
         "publisher": {"@id": SITE + "/#org"},
         "mainEntityOfPage": page_url(a["path"]),
-        "image": SITE + "/assets/img/og-default.png",
+        "image": [{"@type": "ImageObject", "url": SITE + a["cover"] + ".jpg", "width": 1200, "height": 675}],
         "inLanguage": "en-US",
         "about": topic_name,
     }
+    vids = article_videos(a["body"])
+    if vids:
+        objs = [video_object(vid, v, a["path"], n) for n, (vid, v) in enumerate(vids)]
+        art_schema["video"] = objs
+        VIDEO_SITEMAP[a["path"]] = vids
     schemas = [org_schema(), crumbs_schema(items), art_schema]
     if faq:
         schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
+    cover_alt = covers.cover_alt(a, {k: v[0] for k, v in TOPICS.items()})
+    srcset = f'{a["cover"]}-640.webp 640w, {a["cover"]}-1200.webp 1200w'
+    sizes = "(max-width: 760px) calc(100vw - 2.5rem), 720px"
+    cover_html = (f'<figure class="cover"><img src="{a["cover"]}-1200.webp" srcset="{srcset}" sizes="{sizes}" '
+                  f'alt="{esc(cover_alt)}" width="1200" height="675" fetchpriority="high" decoding="async"></figure>')
+    preload = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset}" imagesizes="{sizes}" fetchpriority="high">\n'
     body = f"""{crumbs_html(items)}
 <article>
   <header class="article-head wrap">
     <h1>{esc(a["title"])}</h1>
     <p class="lede">{esc(a["description"])}</p>
+    {cover_html}
     <div class="meta"><span>By <a href="/about/" rel="author">{esc(OWNER)}</a></span><span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
   </header>
   <div class="wrap article-grid">
@@ -701,7 +755,8 @@ def article_page(a, all_arts):
     <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ol>{toc_html}</ol></nav></aside>
   </div>
 </article>"""
-    return layout(path=a["path"], title=a["seo_title"], description=a["description"], body=body, schema=schemas, og_type="article")
+    return layout(path=a["path"], title=a["seo_title"], description=a["description"], body=body, schema=schemas, og_type="article",
+                  extra_head=preload, og_image=(a["cover"] + ".jpg", 675, cover_alt))
 
 
 # ---------------------------------------------------------------- tools
@@ -948,8 +1003,17 @@ def build_404():
 
 # ---------------------------------------------------------------- technical files
 def build_technical(paths):
-    urls = "".join(f"<url><loc>{page_url(p)}</loc><lastmod>{BUILD_DATE}</lastmod></url>" for p in paths)
-    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+    def video_tags(p):
+        return "".join(
+            f'<video:video><video:thumbnail_loc>https://i.ytimg.com/vi/{vid}/hqdefault.jpg</video:thumbnail_loc>'
+            f'<video:title>{esc(v["title"])}</video:title><video:description>{esc(v["description"])}</video:description>'
+            f'<video:player_loc>https://www.youtube-nocookie.com/embed/{vid}</video:player_loc>'
+            + (f'<video:duration>{int(v["seconds"])}</video:duration>' if v.get("seconds") else "")
+            + f'<video:publication_date>{v["uploaded"]}</video:publication_date></video:video>'
+            for vid, v in VIDEO_SITEMAP.get(p, []))
+    urls = "".join(f"<url><loc>{page_url(p)}</loc><lastmod>{BUILD_DATE}</lastmod>{video_tags(p)}</url>" for p in paths)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                     f'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "site.webmanifest").write_text(json.dumps({"name": NAME, "short_name": NAME, "start_url": "/", "display": "browser",
                                                       "background_color": "#f4f6f5", "theme_color": "#2e6b4e",
@@ -967,9 +1031,11 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
+    arts = load_articles()
+    for a in arts:  # draws a cover only when it is missing (new guide or new cover text)
+        a["cover"] = covers.ensure_cover(a, {k: v[0] for k, v in TOPICS.items()}, SRC / "static")
     shutil.copytree(SRC / "static", OUT, dirs_exist_ok=True)
     build_figures()
-    arts = load_articles()
     for a in arts:
         write(a["path"], article_page(a, arts))
     build_tools()
