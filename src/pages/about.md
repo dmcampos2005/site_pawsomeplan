@@ -1,5 +1,6 @@
 ---
 title: About PawsomePlan
+seo_title: About PawsomePlan: Who We Are and How We Work
 description: Who runs PawsomePlan, why the site exists, and how our dog training guides and tools are researched, written and checked.
 ---
 

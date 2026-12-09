@@ -1,5 +1,6 @@
 ---
 title: Affiliate disclosure
+seo_title: Affiliate Disclosure: How PawsomePlan Earns Money
 description: How PawsomePlan earns money through affiliate links and advertising, in line with the FTC's Endorsement Guides.
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Editorial policy
+seo_title: Editorial Policy: How We Research Our Guides | PawsomePlan
 description: How PawsomePlan researches, writes, reviews, corrects and updates its dog training guides, and how we use AI tools.
 ---
 
