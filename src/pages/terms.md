@@ -1,5 +1,6 @@
 ---
 title: Terms of use
+seo_title: Terms of Use and Veterinary Disclaimer | PawsomePlan
 description: The terms that apply when you use PawsomePlan's guides and tools, including our veterinary and liability disclaimers.
 ---
 

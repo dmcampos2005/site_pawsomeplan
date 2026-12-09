@@ -1,5 +1,6 @@
 ---
 title: Privacy policy
+seo_title: Privacy Policy: Data, Cookies and Your Rights | PawsomePlan
 description: What information PawsomePlan collects, how it is used, the third parties involved, cookies and advertising, and your privacy rights.
 ---
 

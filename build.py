@@ -120,6 +120,10 @@ def write(path, text):
     target = OUT / path.lstrip("/")
     if path.endswith("/"):
         target = target / "index.html"
+    if target.suffix == ".html":
+        # Cloudflare's Email Obfuscation rewrites mailto: links to /cdn-cgi/l/email-protection, which returns 404
+        # to crawlers (site audits report a broken link and a 4XX page). <!--email_off--> turns it off for these links.
+        text = re.sub(r'(<a [^>]*href="mailto:[^"]*"[^>]*>.*?</a>)', r'<!--email_off-->\1<!--/email_off-->', text)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
 
@@ -824,7 +828,7 @@ def build_tools():
     # Tools index
     body = f"""{crumbs_html([("Home", "/"), ("Tools", "/tools/")])}
 <div class="wrap page"><h1>Free dog tools</h1><p class="lede">Three small tools for questions owners ask us most. They run in your browser and store nothing on our side.</p>
-<div class="tools" style="margin-top:2.5rem">{TOOL_CARDS.replace("<h3>", "<h2>").replace("</h3>", "</h2>")}</div></div>"""
+<div class="tools" style="margin-top:2.5rem">{TOOL_CARDS.replace("<h3>", "<h2>").replace("</h3>", "</h2>")}</div>{hub_text("tools")}</div>"""
     write("/tools/", layout(path="/tools/", title="Free Dog Tools: Age and Puppy Food Calculators | PawsomePlan",
                             description="Free dog owner tools: dog age calculator, puppy food calculator and an interactive puppy socialization checklist.",
                             body=body, schema=[org_schema(), crumbs_schema([("Home", "/"), ("Tools", "/tools/")])]))
@@ -839,6 +843,14 @@ TOOL_CARDS = f"""<div class="tool">{TOOL_ICON_AGE}<h3><a href="/tools/dog-age-ca
 
 
 # ---------------------------------------------------------------- hubs, home, plain pages
+def hub_text(name):
+    f = SRC / "hubs" / f"{name}.md"
+    if not f.exists():
+        return ""
+    body_html, _ = md_to_html(f.read_text(encoding="utf-8"))
+    return f'<div class="prose" style="margin-top:2.5rem">{body_html}</div>'
+
+
 def build_hubs(arts):
     # guides index
     blocks = ""
@@ -850,7 +862,7 @@ def build_hubs(arts):
     items = [("Home", "/"), ("Guides", "/guides/")]
     write("/guides/", layout(path="/guides/", title="Dog Training Guides by Problem | PawsomePlan",
                              description="Step-by-step dog training guides for aggression, reactivity, barking, puppy biting, potty training and crate training.",
-                             body=f'{crumbs_html(items)}<div class="wrap page"><h1>Dog training guides</h1><p class="lede">Start with the problem in front of you. Every guide explains why it happens, what to do this week, and when to call a professional.</p>{blocks}</div>',
+                             body=f'{crumbs_html(items)}<div class="wrap page"><h1>Dog training guides</h1><p class="lede">Start with the problem in front of you. Every guide explains why it happens, what to do this week, and when to call a professional.</p>{blocks}{hub_text("guides")}</div>',
                              schema=[org_schema(), crumbs_schema(items)]))
     for key, (name, desc) in TOPICS.items():
         sub = [a for a in arts if a["topic"] == key]
@@ -862,7 +874,7 @@ def build_hubs(arts):
         coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": page_url(f"/topics/{key}/"),
                 "hasPart": [{"@type": "Article", "headline": a["title"], "url": page_url(a["path"])} for a in sub]}
         write(f"/topics/{key}/", layout(path=f"/topics/{key}/", title=f"{name}: Dog Training Guides | PawsomePlan", description=TOPIC_META.get(key, desc),
-                                        body=f'{crumbs_html(items)}<div class="wrap page"><h1>{name}</h1><p class="lede">{desc}</p>{intro_html}<ul class="problems" style="margin-top:2rem">{lis}</ul></div>',
+                                        body=f'{crumbs_html(items)}<div class="wrap page"><h1>{name}</h1><p class="lede">{desc}</p>{intro_html}<ul class="problems" style="margin-top:2rem">{lis}</ul>{hub_text("topic-" + key)}</div>',
                                         schema=[org_schema(), crumbs_schema(items), coll]))
 
 
