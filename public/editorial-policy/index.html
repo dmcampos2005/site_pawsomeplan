@@ -133,12 +133,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .section-head h2 { margin: 0; }
 .problems { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .problems li { border-bottom: 1px solid var(--line); }
-.problems a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem .25rem; color: var(--ink); text-decoration: none; }
+.problems a { display: grid; grid-template-columns: 9.5rem minmax(12rem, 1fr) 2fr auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem .25rem; color: var(--ink); text-decoration: none; }
 .problems a:hover { background: #fff; }
 .problems .q { font-weight: 650; font-size: 1.15rem; }
 .problems .a { color: var(--ink-2); font-family: var(--serif); }
 .problems .go { font-weight: 600; color: var(--leash-deep); white-space: nowrap; }
-@media (max-width: 760px) { .problems a { grid-template-columns: 1fr; gap: .3rem; } }
+.problems .thumb { display: block; width: 100%; height: auto; border-radius: var(--r-sm); align-self: center; }
+@media (max-width: 760px) { .problems a { grid-template-columns: 7rem 1fr; gap: .3rem .9rem; align-items: start; } .problems .thumb { grid-row: span 3; align-self: start; } }
 
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .tool { border-top: 4px solid var(--leash); padding-top: 1rem; }

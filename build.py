@@ -906,11 +906,19 @@ def hub_text(name):
     return f'<div class="prose" style="margin-top:2.5rem">{body_html}</div>'
 
 
+def card_li(a, label):
+    """Guide row in the lists (guides hub, topics, home) with the cover as thumbnail."""
+    thumb = (f'<img class="thumb" src="{a["cover"]}-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">'
+             if a.get("cover") else "")
+    return (f'<li><a href="{a["path"]}">{thumb}<span class="q">{esc(label)}</span><span class="a">{esc(a["card"])}</span>'
+            f'<span class="go">Read guide</span></a></li>')
+
+
 def build_hubs(arts):
     # guides index
     blocks = ""
     for key, (name, desc) in TOPICS.items():
-        lis = "".join(f'<li><a href="{a["path"]}"><span class="q">{esc(a["title"])}</span><span class="a">{esc(a["card"])}</span><span class="go">Read guide</span></a></li>'
+        lis = "".join(card_li(a, a["title"])
                       for a in arts if a["topic"] == key)
         if lis:
             blocks += f'<section class="section" style="padding-top:1rem"><div class="section-head"><h2 id="{key}"><a href="/topics/{key}/" style="color:inherit">{name}</a></h2></div><ul class="problems">{lis}</ul></section>'
@@ -923,7 +931,7 @@ def build_hubs(arts):
         sub = [a for a in arts if a["topic"] == key]
         if not sub:
             continue
-        lis = "".join(f'<li><a href="{a["path"]}"><span class="q">{esc(a["title"])}</span><span class="a">{esc(a["card"])}</span><span class="go">Read guide</span></a></li>' for a in sub)
+        lis = "".join(card_li(a, a["title"]) for a in sub)
         items = [("Home", "/"), ("Guides", "/guides/"), (name, f"/topics/{key}/")]
         intro_html = f'<div class="prose"><p>{TOPIC_INTRO[key]}</p></div>' if key in TOPIC_INTRO else ""
         coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": page_url(f"/topics/{key}/"),
@@ -937,7 +945,7 @@ def build_home(arts):
     order = ["how-to-stop-puppy-biting", "how-to-stop-dog-barking", "reactive-dog-training", "aggressive-dog-training",
              "how-to-potty-train-a-puppy", "crate-training-a-puppy", "how-long-to-potty-train-a-puppy"]
     by = {a["slug"]: a for a in arts}
-    rows = "".join(f'<li><a href="{by[s]["path"]}"><span class="q">{esc(by[s]["problem"])}</span><span class="a">{esc(by[s]["card"])}</span><span class="go">Read guide</span></a></li>' for s in order if s in by)
+    rows = "".join(card_li(by[s], by[s]["problem"]) for s in order if s in by)
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": NAME, "url": SITE + "/",
                "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-US"}
     body = f"""<section class="hero">

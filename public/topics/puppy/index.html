@@ -133,12 +133,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .section-head h2 { margin: 0; }
 .problems { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .problems li { border-bottom: 1px solid var(--line); }
-.problems a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem .25rem; color: var(--ink); text-decoration: none; }
+.problems a { display: grid; grid-template-columns: 9.5rem minmax(12rem, 1fr) 2fr auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem .25rem; color: var(--ink); text-decoration: none; }
 .problems a:hover { background: #fff; }
 .problems .q { font-weight: 650; font-size: 1.15rem; }
 .problems .a { color: var(--ink-2); font-family: var(--serif); }
 .problems .go { font-weight: 600; color: var(--leash-deep); white-space: nowrap; }
-@media (max-width: 760px) { .problems a { grid-template-columns: 1fr; gap: .3rem; } }
+.problems .thumb { display: block; width: 100%; height: auto; border-radius: var(--r-sm); align-self: center; }
+@media (max-width: 760px) { .problems a { grid-template-columns: 7rem 1fr; gap: .3rem .9rem; align-items: start; } .problems .thumb { grid-row: span 3; align-self: start; } }
 
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .tool { border-top: 4px solid var(--leash); padding-top: 1rem; }
@@ -248,7 +249,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   </div>
 </header>
 <main id="main">
-<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Puppy training</li></ol></nav><div class="wrap page"><h1>Puppy training</h1><p class="lede">Biting, manners and the first months with a new puppy.</p><div class="prose"><p>The first months with a puppy are mostly about prevention: managing biting before it becomes a habit, building a routine your puppy can predict, and making new experiences feel safe. These guides cover what to do in the moment and what to practice each day. Start with the problem that is costing you the most sleep, then use the <a href="/tools/puppy-socialization-checklist/">socialization checklist</a> to plan the weeks ahead.</p></div><ul class="problems" style="margin-top:2rem"><li><a href="/guides/how-to-stop-puppy-biting/"><span class="q">How to stop a puppy from biting you</span><span class="a">Puppy biting is play. Stop the game, redirect to a toy, and protect naps.</span><span class="go">Read guide</span></a></li></ul><div class="prose" style="margin-top:2.5rem"><h2 id="what-to-focus-on-in-the-first-months">What to focus on in the first months</h2>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Puppy training</li></ol></nav><div class="wrap page"><h1>Puppy training</h1><p class="lede">Biting, manners and the first months with a new puppy.</p><div class="prose"><p>The first months with a puppy are mostly about prevention: managing biting before it becomes a habit, building a routine your puppy can predict, and making new experiences feel safe. These guides cover what to do in the moment and what to practice each day. Start with the problem that is costing you the most sleep, then use the <a href="/tools/puppy-socialization-checklist/">socialization checklist</a> to plan the weeks ahead.</p></div><ul class="problems" style="margin-top:2rem"><li><a href="/guides/how-to-stop-puppy-biting/"><img class="thumb" src="/assets/img/covers/how-to-stop-puppy-biting-aa5c1596-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="q">How to stop a puppy from biting you</span><span class="a">Puppy biting is play. Stop the game, redirect to a toy, and protect naps.</span><span class="go">Read guide</span></a></li></ul><div class="prose" style="margin-top:2.5rem"><h2 id="what-to-focus-on-in-the-first-months">What to focus on in the first months</h2>
 <p>Most puppy problems are normal puppy behavior happening at the wrong time or in the wrong place. Biting, chewing, crying in the crate and accidents indoors are how young dogs explore, teethe and communicate. The goal is not to stop a puppy from being a puppy, but to show it what to do instead and to set up the home so the right choice is the easy one.</p>
 <p>Three habits make almost every other part of puppy training easier:</p>
 <ul>

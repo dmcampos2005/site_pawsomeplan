@@ -133,12 +133,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .section-head h2 { margin: 0; }
 .problems { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .problems li { border-bottom: 1px solid var(--line); }
-.problems a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem .25rem; color: var(--ink); text-decoration: none; }
+.problems a { display: grid; grid-template-columns: 9.5rem minmax(12rem, 1fr) 2fr auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem .25rem; color: var(--ink); text-decoration: none; }
 .problems a:hover { background: #fff; }
 .problems .q { font-weight: 650; font-size: 1.15rem; }
 .problems .a { color: var(--ink-2); font-family: var(--serif); }
 .problems .go { font-weight: 600; color: var(--leash-deep); white-space: nowrap; }
-@media (max-width: 760px) { .problems a { grid-template-columns: 1fr; gap: .3rem; } }
+.problems .thumb { display: block; width: 100%; height: auto; border-radius: var(--r-sm); align-self: center; }
+@media (max-width: 760px) { .problems a { grid-template-columns: 7rem 1fr; gap: .3rem .9rem; align-items: start; } .problems .thumb { grid-row: span 3; align-self: start; } }
 
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .tool { border-top: 4px solid var(--leash); padding-top: 1rem; }
@@ -248,7 +249,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   </div>
 </header>
 <main id="main">
-<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Barking</li></ol></nav><div class="wrap page"><h1>Barking</h1><p class="lede">Find the reason behind the barking and teach your dog something to do instead.</p><div class="prose"><p>Barking is communication, and the fix depends on what your dog is trying to say. These guides help you sort alert, boredom, fear and demand barking, and teach a quieter behavior that earns the same result.</p></div><ul class="problems" style="margin-top:2rem"><li><a href="/guides/how-to-stop-dog-barking/"><span class="q">How to stop a dog from barking: fix the reason, not just the noise</span><span class="a">Figure out which kind of barking it is, then teach a better way to get the same result.</span><span class="go">Read guide</span></a></li></ul><div class="prose" style="margin-top:2.5rem"><h2 id="start-by-finding-the-reason">Start by finding the reason</h2>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Barking</li></ol></nav><div class="wrap page"><h1>Barking</h1><p class="lede">Find the reason behind the barking and teach your dog something to do instead.</p><div class="prose"><p>Barking is communication, and the fix depends on what your dog is trying to say. These guides help you sort alert, boredom, fear and demand barking, and teach a quieter behavior that earns the same result.</p></div><ul class="problems" style="margin-top:2rem"><li><a href="/guides/how-to-stop-dog-barking/"><img class="thumb" src="/assets/img/covers/how-to-stop-dog-barking-5f8912ca-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="q">How to stop a dog from barking: fix the reason, not just the noise</span><span class="a">Figure out which kind of barking it is, then teach a better way to get the same result.</span><span class="go">Read guide</span></a></li></ul><div class="prose" style="margin-top:2.5rem"><h2 id="start-by-finding-the-reason">Start by finding the reason</h2>
 <p>Barking is normal dog communication, and no plan should aim for a dog that never barks. The goal is barking that stops when it should. To get there, you first need to know why your dog barks, because each reason has a different fix. Spend a few days noting when the barking happens, what your dog is looking at and what happens right after it stops.</p>
 <ul>
 <li><strong>Alert barking</strong> happens at sounds and movement: the doorbell, people passing the window, a delivery truck.</li>
