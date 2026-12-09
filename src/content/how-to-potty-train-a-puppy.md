@@ -1,11 +1,11 @@
 ---
-title: How to potty train a puppy: a schedule that actually works
-seo_title: How to Potty Train a Puppy: Schedule and Steps | PawsomePlan
-description: A clear potty training plan for puppies: how often to go out, a sample daily schedule, how to handle accidents and nights, and when to call your vet.
+title: How to potty train a puppy (or an older dog): a schedule that works
+seo_title: How to Potty Train a Puppy or Dog: Schedule | PawsomePlan
+description: How to potty train (house train) a puppy or dog: how often to go out, a sample daily schedule, accidents, nights and when to call your vet.
 topic: potty
 order: 6
 published: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 problem: My puppy keeps peeing in the house
 card: Take your puppy out before it needs to go, reward outside, and supervise inside.
 short: Take your puppy out on a schedule (after waking, eating, playing and napping, and at least every few hours), go to the same spot, and reward the moment they finish. Supervise or confine your puppy indoors so accidents can't happen unseen, clean accidents with an enzyme cleaner, and never punish. A rough guide is that puppies can hold it for their age in months plus one hour.
@@ -13,6 +13,8 @@ related: how-long-to-potty-train-a-puppy, crate-training-a-puppy, how-to-stop-pu
 ---
 
 Potty training is mostly about timing. Puppies do not know that the rug is different from the grass. They learn by going in the right place many times, getting rewarded, and having very few chances to get it wrong.
+
+Potty training, house training and toilet training all mean the same thing, and the steps below work whether you are asking "how do I potty train my puppy?" or "how do you potty train a dog that's already grown?" The only real difference with an adult dog is timing, which we cover [further down](#potty-training-an-adult-dog).
 
 ## How long can a puppy hold it?
 
@@ -64,6 +66,12 @@ A crate helps because most puppies avoid soiling where they sleep. It must be th
 
 If you live in an apartment or can't get outside every few hours, a pad area inside a pen can work. Keep the pad in one fixed spot, far from the bed and food. If you plan to move to outdoor-only later, start taking your puppy outside as often as you can from the beginning.
 
+## Potty training an adult dog {#potty-training-an-adult-dog}
+
+To potty train your dog as an adult, use the same plan as with a puppy: a schedule, one spot outside, an instant reward and supervision or a crate when you can't watch. San Diego Humane Society notes that [both young puppies and adult dogs can struggle with potty training](https://sdhumane.org/resources/potty-training-for-puppies-and-adult-dogs/), and that small dogs and older dogs need to go out more often. Its advice for any age is to take your dog out more often than you think you need to until you have a routine that works.
+
+A grown dog has more bladder control than a puppy, so the gaps between breaks can be longer from the start. A dog that lived outdoors or in a shelter may simply never have learned that the house is off-limits. Our [potty training timeline](/guides/how-long-to-potty-train-a-puppy/) covers what to expect with adult and rescue dogs.
+
 ## When to call your vet
 
 Call your vet if your puppy pees very often, strains, has accidents right after going outside, drinks much more than usual, or was doing well and suddenly regresses. A urinary tract infection or another medical issue can look like a training problem.
@@ -81,6 +89,14 @@ For very young puppies, setting an alarm for one quiet night trip can prevent ac
 ### Why does my puppy pee right after coming inside?
 
 Usually because they were busy exploring outside and didn't finish. Wait a few more minutes outside in a boring spot, and reward as soon as they go.
+
+### Is house training the same as potty training?
+
+Yes. House training, housebreaking, toilet training and potty training all describe the same thing: teaching your dog to go outside (or on a pad) instead of in the house. The steps in this guide apply to all of them.
+
+### How do I potty train my puppy if I work all day?
+
+A young puppy can't hold it for a full workday. Arrange a midday visit from a family member, neighbor or dog walker, or use a pen with a pee pad area instead of a closed crate. Our [crate training guide](/guides/crate-training-a-puppy/) explains how long a puppy can safely stay in a crate.
 
 ## Sources
 

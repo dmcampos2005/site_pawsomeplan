@@ -1,5 +1,7 @@
 ## How the calculator works {#how-it-works}
 
+This age in dog years calculator turns your dog's real age into human years. Enter your dog's age and size and the age of dog calculator above shows two estimates: one from the veterinary guideline and one from a newer DNA study.
+
 The old "multiply by seven" rule doesn't match how dogs actually age. Dogs grow up very quickly in their first two years and then age more steadily. Size matters too: large and giant breeds tend to age faster and become seniors earlier than small dogs.
 
 The main number uses the guideline from the American Veterinary Medical Association, as reported by the [American Kennel Club](https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/): the first year of a medium-sized dog equals about 15 human years, and the second year adds about 9 more. After that, we add roughly 4 to 7 human years per year depending on size.
@@ -25,6 +27,10 @@ About 15 human years by the AVMA guideline. The DNA-based formula puts it closer
 ### How old is a 7-year-old dog in human years?
 
 Between about 44 and 59 depending on size: around 44 for a small dog, 49 for a medium dog and 54 for a large dog using our size-adjusted method.
+
+### How do I calculate my dog's age in dog years?
+
+Enter your dog's age and size in the calculator. By hand: count 15 human years for the first year, add 9 for the second, then add about 4 (small dog) to 7 (giant dog) human years for each year after that. The chart above already does this for ages 1 to 16.
 
 ### Is one dog year really seven human years?
 

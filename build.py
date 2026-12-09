@@ -765,8 +765,8 @@ def build_tools():
 </div>"""
     write("/tools/dog-age-calculator/", tool_page(
         "/tools/dog-age-calculator/", "Dog age calculator: your dog's age in human years",
-        "Dog Age Calculator: Dog Years by Size | PawsomePlan",
-        "Convert dog years to human years by size with the AVMA guideline and the UC San Diego DNA formula, plus a full age chart and life stages.",
+        "Dog Age Calculator: Age in Dog Years by Size | PawsomePlan",
+        "Age in dog years calculator: convert your dog's age to human years by size with the AVMA guideline and a DNA formula, plus a full age chart.",
         "Dog age calculator", inner,
         web_app_schema("Dog age calculator", "/tools/dog-age-calculator/", "Convert dog years to human years by size.")))
 

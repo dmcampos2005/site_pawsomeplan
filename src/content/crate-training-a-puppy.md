@@ -5,7 +5,7 @@ description: How to pick the right crate size, introduce it in small steps, hand
 topic: crate
 order: 7
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 problem: My puppy cries in the crate
 card: Make the crate a place your puppy chooses: small steps, good things inside, never punishment.
 short: Pick a crate your dog can stand up, turn around and lie down in, put it where the family spends time, and introduce it with treats and meals so your puppy goes in by choice. Close the door for seconds, then minutes, while you stay nearby. Never use it as punishment, and keep crate time short: puppies under four months can't hold their urine for long.
@@ -66,6 +66,10 @@ For adult dogs, the Edmonton Humane Society suggests that a dog ideally isn't cr
 - Forcing a panicking dog into the crate. If your dog drools, pants hard, or tries to escape, stop and talk to your vet or a behavior professional: that may be separation distress, not a crate problem.
 
 ## Frequently asked questions
+
+### Is crate training good for puppies?
+
+Yes, when it's done gradually and the crate is never a punishment. The Humane Society of the United States describes it as using a dog's instinct to seek a quiet, comfortable spot. For puppies it also helps with potty training, because most puppies avoid soiling the place they sleep. It stops being good when a puppy spends most of the day in it.
 
 ### Should I cover the crate?
 
