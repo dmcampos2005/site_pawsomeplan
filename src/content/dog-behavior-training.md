@@ -2,6 +2,7 @@
 title: Dog behavior training: what you can fix at home and when to get help
 seo_title: Dog Behavior Training: DIY or Get Help? | PawsomePlan
 description: Which dog behavior problems you can train at home, which need a trainer or a veterinary behaviorist, and how to pick a qualified, reward-based pro.
+cover_icon: clipboard
 topic: aggression
 order: 9
 published: 2026-12-08

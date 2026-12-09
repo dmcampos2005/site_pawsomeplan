@@ -28,20 +28,22 @@ related: (2–3 slugs de guias já existentes, separados por vírgula)
 5. Métodos sempre baseados em recompensa. Nunca recomende choque, enforcador, coleira de pinos, punição física ou intimidação. Em agressão, mordida ou problema de saúde, mande ao veterinário/profissional.
 6. Links internos: pelo menos 2 links no texto para guias ou ferramentas existentes (`/guides/<slug>/`, `/tools/dog-age-calculator/`, `/tools/puppy-food-calculator/`, `/tools/puppy-socialization-checklist/`).
 7. Afiliados: no máximo um bloco por artigo, só quando o curso combina com o problema: `{{affiliate:brain}}` (Brain Training for Dogs: obediência, comportamento, filhotes, ansiedade) ou `{{affiliate:quiz}}` (My Dog Plan Quiz: latido, plano geral). Nada de afiliado em artigos de saúde/alimentação ou de pergunta simples.
-8. Imagem e vídeo: todo artigo novo leva **pelo menos uma imagem e um vídeo**.
+8. Capa, imagem e vídeo: todo artigo novo leva **capa, pelo menos uma imagem no corpo e um vídeo**.
+   - Capa: o `build.py` desenha sozinho (via `covers.py`) quando ela ainda não existe: `src/static/assets/img/covers/<slug>-<hash>` em WebP (640 e 1200) e JPG (OG e schema). Precisa de `pip install pillow fonttools brotli --break-system-packages` só nesse caso. Opcionais no front matter: `cover_title: linha 1 / linha 2` (quando o título automático ficar ruim), `cover_label` e `cover_icon` (potty, crate, barking, aggression, puppy, anxiety, training, ladder, face, clipboard, chart). Commite os arquivos novos da capa.
    - Imagem: um gráfico ou diagrama original em SVG que explique um ponto do texto (dados com fonte, passos, escala, linha do tempo). Crie uma função `fig_<nome>()` em `build.py` no mesmo estilo das existentes (usa `svg_wrap`, cores `#cfe3d8`, `#eef4b9`, `#f2d4c3`, `#8a3b12`, `#1e2a33`), registre em `FIGURES` e use `{{figure:<nome>|<alt descritivo>|<legenda>}}` no texto. Números na imagem precisam vir das fontes do artigo. Não use fotos da web nem imagens de terceiros.
    - Vídeo: `{{video:<ID do YouTube>|<título exato do vídeo>}}`, perto da seção que ele ilustra. Só canais confiáveis (escolas de veterinária, AVMA, ASPCA, AKC, revistas científicas, veterinários ou adestradores certificados que usam reforço positivo). Confirme que o vídeo existe, o título e o canal pelo oEmbed (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json`) e não use vídeos que mostrem enforcador, choque, punição ou intimidação.
+   - Dados do vídeo para o Google: acrescente o ID em `src/videos.json` no mesmo formato das outras entradas (`title` exato, `channel`, `uploaded` com fuso, ex. `2019-10-11T07:35:00-07:00`, `seconds`, `description` = uma frase nossa e factual). Data e duração só da página real do vídeo: no navegador do app, em `https://www.youtube.com/`, rode `fetch('/watch?v=<ID>').then(r=>r.text()).then(t=>[t.match(/itemprop="uploadDate" content="([^"]+)"/)?.[1], t.match(/"lengthSeconds":"(\d+)"/)?.[1]])`. Sem dados reais, não invente: deixe fora do `videos.json` (o build avisa e o guia sai sem VideoObject).
 9. Negrito dentro de HTML cru (`<p class="note">`) usa `<strong>`, não `**`.
 10. Escreva como um editor humano: frases variadas, exemplos concretos, nada de "In today's world", "delve", "furthermore", listas de três forçadas ou frases de efeito no fim dos parágrafos.
 
 ## Conferir e publicar
 
 1. `pip install markdown --break-system-packages` (se faltar) e `python3 build.py`. O build tem que terminar sem erro.
-2. Confira: o novo arquivo existe em `public/guides/<slug>/index.html`, a figura existe em `public/assets/img/<nome>.svg` e a página tem o bloco de vídeo, o título SEO tem ≤ 60 caracteres, a descrição 120–160, todos os links internos começam com uma página que existe em `public/`.
+2. Confira: o novo arquivo existe em `public/guides/<slug>/index.html`, a capa aparece no topo (abra `src/static/assets/img/covers/<slug>-*-640.webp` e veja se o título não ficou cortado), a figura existe em `public/assets/img/<nome>.svg` e a página tem o bloco de vídeo (e o `VideoObject` no JSON-LD), o título SEO tem ≤ 60 caracteres, a descrição 120–160, todos os links internos começam com uma página que existe em `public/`.
 3. Atualize a linha do item em `CONTENT-QUEUE.md` para `publicado AAAA-MM-DD (<slug>)`.
 4. `git add -A && git commit` com mensagem `Artigo: <título>` e `git push origin main`. A Cloudflare publica sozinha a partir do GitHub.
 
 ## Não fazer
 
-- Não altere `build.py` (exceto para adicionar a figura SVG do artigo, item 8), o CSS, os cabeçalhos de segurança, as páginas institucionais nem artigos já publicados, a não ser que o Douglas peça.
+- Não altere `build.py` (exceto para adicionar a figura SVG do artigo, item 8) nem `covers.py`, o CSS, os cabeçalhos de segurança, as páginas institucionais nem artigos já publicados, a não ser que o Douglas peça.
 - Não publique dois artigos sobre a mesma intenção de busca de um guia existente; se o item da fila canibalizar um guia, escreva o ângulo diferente que está no tema (pt) e linke o guia existente.

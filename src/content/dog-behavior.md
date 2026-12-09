@@ -2,6 +2,7 @@
 title: Dog behavior: what your dog's body language is telling you
 seo_title: Dog Behavior: Read Your Dog's Body Language | PawsomePlan
 description: What common dog behaviors mean, from tail wags and yawns to whale eye and raised hackles, and how to tell when your dog is asking for space.
+cover_icon: face
 topic: aggression
 order: 10
 published: 2026-12-09

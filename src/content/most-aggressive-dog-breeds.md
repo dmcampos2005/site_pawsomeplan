@@ -2,6 +2,7 @@
 title: Most aggressive dog breeds: what the research actually shows
 seo_title: Most Aggressive Dog Breeds: What Studies Show | PawsomePlan
 description: Which breeds score highest for aggression in owner surveys, why breed predicts so little about one dog, and what really drives biting and growling.
+cover_icon: chart
 topic: aggression
 order: 8
 published: 2026-12-07

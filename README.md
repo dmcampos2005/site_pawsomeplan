@@ -4,7 +4,7 @@ Source for **PawsomePlan.com**: reward-based dog training guides and free tools 
 
 ## How it works
 
-- `src/content/*.md` – guides (front matter + Markdown). Shortcodes: `{{figure:name|alt|caption}}`, `{{video:YOUTUBE_ID|title}}`, `{{affiliate:brain}}`, `{{affiliate:quiz}}`.
+- `src/content/*.md` – guides (front matter + Markdown). Optional cover fields: `cover_title`, `cover_label`, `cover_icon` (covers are drawn by `covers.py`). Shortcodes: `{{figure:name|alt|caption}}`, `{{video:YOUTUBE_ID|title}}`, `{{affiliate:brain}}`, `{{affiliate:quiz}}`.
 - `src/pages/*.md` – About, Contact, policies, and the explanation text of each tool (`tool-*.md`).
 - `src/static/` – CSS, JS, self-hosted fonts (SIL OFL), icons, `_headers` (security headers).
 - `build.py` – generates the full site into `public/` (pages, original SVG charts, schema.org, sitemap, robots).
@@ -14,6 +14,8 @@ Source for **PawsomePlan.com**: reward-based dog training guides and free tools 
 
 ```bash
 pip install markdown
+# only when a new guide cover has to be drawn:
+pip install pillow fonttools brotli
 python3 build.py
 ```
 

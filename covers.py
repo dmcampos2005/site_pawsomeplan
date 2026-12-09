@@ -28,6 +28,10 @@ ICONS = {  # topic -> what the drawing shows (used in the alt text)
     "puppy": "a chew toy bone",
     "anxiety": "a dog bed with a heart",
     "training": "a treat target",
+    "ladder": "a staircase of warning signals",
+    "face": "a dog face with alert ears",
+    "clipboard": "a checklist on a clipboard",
+    "chart": "a bar chart",
 }
 
 
@@ -45,15 +49,19 @@ def cover_text(a, topic_names):
     return label, lines
 
 
+def cover_icon(a):
+    return a.get("cover_icon") or a["topic"]
+
+
 def cover_alt(a, topic_names):
     label, lines = cover_text(a, topic_names)
-    return f"{label} guide cover with the title {' '.join(lines)} and an illustration of {ICONS.get(a['topic'], 'a paw print')}"
+    return f"{label} guide cover with the title {' '.join(lines)} and an illustration of {ICONS.get(cover_icon(a), 'a paw print')}"
 
 
 def ensure_cover(a, topic_names, src_dir):
     """Returns the base URL (/assets/img/covers/<slug>-<hash>) and draws the files if needed."""
     label, lines = cover_text(a, topic_names)
-    key = hashlib.sha256("|".join([VERSION, a["topic"], label] + lines).encode()).hexdigest()[:8]
+    key = hashlib.sha256("|".join([VERSION, cover_icon(a), label] + lines).encode()).hexdigest()[:8]
     d = Path(src_dir) / "assets" / "img" / "covers"
     base = f"{a['slug']}-{key}"
     files = [d / f"{base}-1200.webp", d / f"{base}-640.webp", d / f"{base}.jpg"]
@@ -63,7 +71,7 @@ def ensure_cover(a, topic_names, src_dir):
             m = re.match(re.escape(a["slug"]) + r"-([0-9a-f]{8})(?:-\d+)?\.(?:webp|jpg)$", old.name)
             if m and m.group(1) != key:
                 old.unlink()
-        img = _draw(label, lines, a["topic"], Path(src_dir) / "assets" / "fonts")
+        img = _draw(label, lines, cover_icon(a), Path(src_dir) / "assets" / "fonts")
         img.save(files[0], "WEBP", quality=82, method=6)
         img.resize((640, 360), _lanczos()).save(files[1], "WEBP", quality=80, method=6)
         img.save(files[2], "JPEG", quality=84, optimize=True, progressive=True)
@@ -230,5 +238,42 @@ def _icon_training(d, cx, cy, S):
         d.ellipse([cx - rr * S, cy - rr * S, cx + rr * S, cy + rr * S], fill=col)
 
 
-ICON_DRAW = {"potty": _icon_potty, "crate": _icon_crate, "barking": _icon_barking, "aggression": _icon_aggression,
+def _icon_ladder(d, cx, cy, S):
+    cols = [LEASH, LEASH, (232, 198, 92), (232, 198, 92), (205, 120, 80)]
+    for i, c in enumerate(cols):
+        x0 = cx - 160 * S + i * 64 * S
+        d.rounded_rectangle([x0, cy + 120 * S - (i + 1) * 44 * S, x0 + 58 * S, cy + 120 * S], radius=8 * S, fill=c)
+    d.line([cx - 170 * S, cy + 126 * S, cx + 170 * S, cy + 126 * S], fill=DEEP, width=10 * S)
+
+
+def _icon_face(d, cx, cy, S):
+    ox, oy = cx, cy + 15 * S
+    d.polygon([(ox - 95 * S, oy - 20 * S), (ox - 110 * S, oy - 150 * S), (ox - 25 * S, oy - 90 * S)], fill=DEEP)
+    d.polygon([(ox + 95 * S, oy - 20 * S), (ox + 110 * S, oy - 150 * S), (ox + 25 * S, oy - 90 * S)], fill=DEEP)
+    d.ellipse([ox - 100 * S, oy - 100 * S, ox + 100 * S, oy + 100 * S], fill=PAPER, outline=DEEP, width=10 * S)
+    for ex in (-36, 36):
+        d.ellipse([ox + (ex - 12) * S, oy - 30 * S, ox + (ex + 12) * S, oy - 6 * S], fill=DEEP)
+    d.ellipse([ox - 20 * S, oy + 14 * S, ox + 20 * S, oy + 38 * S], fill=DEEP)
+    d.arc([ox - 40 * S, oy + 20 * S, ox, oy + 60 * S], 20, 160, fill=DEEP, width=8 * S)
+    d.arc([ox, oy + 20 * S, ox + 40 * S, oy + 60 * S], 20, 160, fill=DEEP, width=8 * S)
+
+
+def _icon_clipboard(d, cx, cy, S):
+    d.rounded_rectangle([cx - 110 * S, cy - 140 * S, cx + 110 * S, cy + 140 * S], radius=18 * S, fill=PAPER, outline=DEEP, width=10 * S)
+    d.rounded_rectangle([cx - 45 * S, cy - 160 * S, cx + 45 * S, cy - 120 * S], radius=10 * S, fill=DEEP)
+    for i in range(4):
+        y = cy - 75 * S + i * 55 * S
+        d.line([cx - 75 * S, y, cx - 60 * S, y + 15 * S, cx - 35 * S, y - 15 * S], fill=LEASH, width=9 * S)
+        d.line([cx - 15 * S, y, cx + 80 * S, y], fill=DEEP, width=10 * S)
+
+
+def _icon_chart(d, cx, cy, S):
+    for i, h in enumerate((90, 150, 60, 200, 120)):
+        x0 = cx - 150 * S + i * 62 * S
+        d.rounded_rectangle([x0, cy + 120 * S - h * S, x0 + 46 * S, cy + 120 * S], radius=8 * S, fill=DEEP if i != 3 else LEASH)
+    d.line([cx - 165 * S, cy + 126 * S, cx + 165 * S, cy + 126 * S], fill=DEEP, width=10 * S)
+
+
+ICON_DRAW = {"ladder": _icon_ladder, "face": _icon_face, "clipboard": _icon_clipboard, "chart": _icon_chart,
+             "potty": _icon_potty, "crate": _icon_crate, "barking": _icon_barking, "aggression": _icon_aggression,
              "puppy": _icon_puppy, "anxiety": _icon_anxiety, "training": _icon_training}

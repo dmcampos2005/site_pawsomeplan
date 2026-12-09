@@ -2,6 +2,7 @@
 title: Aggressive dog training: a safe, step-by-step plan
 seo_title: Aggressive Dog Training: A Safe Plan | PawsomePlan
 description: Why dogs growl, snap and bite, how to keep everyone safe this week, and how reward-based training changes the emotion behind aggression.
+cover_icon: ladder
 topic: aggression
 order: 1
 published: 2026-12-06
