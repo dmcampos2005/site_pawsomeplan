@@ -6,7 +6,7 @@ cover_icon: ladder
 topic: aggression
 order: 1
 published: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 problem: My dog growls, snaps or has bitten
 card: Safety first, then find the trigger and change how your dog feels about it.
 short: Start with a vet check, because pain is a common hidden cause. Then manage the situations that trigger the aggression so it stops being rehearsed, learn your dog's early warning signs, and use slow, reward-based desensitization with a qualified professional. Never punish growling: it removes the warning, not the fear.
@@ -15,7 +15,7 @@ related: reactive-dog-training, how-to-stop-dog-barking, how-to-stop-puppy-bitin
 
 Aggression is the most common serious behavior problem in dogs and the main reason owners look for professional help, according to the [ASPCA](https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/aggression). It is also very treatable when you work on the cause instead of the symptom.
 
-This guide gives you a plan for the first weeks. It does not replace a professional when someone has been bitten, but it will help you stop making things worse and know who to call.
+If you are training an aggressive dog at home, this guide gives you a plan for the first weeks. It does not replace a professional when someone has been bitten, but it will help you stop making things worse and know who to call.
 
 <p class="note warn"><strong>If your dog has bitten someone or you feel unsafe:</strong> separate the dog from the trigger, keep visitors and children away from the situation, and book a veterinary appointment before any training. A veterinary behaviorist or a certified behavior consultant should guide the next steps.</p>
 
@@ -98,6 +98,10 @@ Call a professional right away if your dog has bitten and broken skin, targets c
 ### Can an aggressive dog be trained?
 
 Many can improve a lot, especially when the cause is fear, pain or guarding. The goal is safety and a calmer dog. A professional can tell you what is realistic for your situation.
+
+### Can I train an aggressive dog myself?
+
+You can do a lot of the daily work yourself: managing triggers, reading warning signs and running short counterconditioning sessions. What you shouldn't do alone is the diagnosis and the plan when someone has been bitten or the aggression is getting worse. A veterinarian rules out pain first, and a veterinary behaviorist or certified behavior consultant sets the pace. Our guide to [dog behavior training](/guides/dog-behavior-training/) explains which problems are reasonable to handle at home.
 
 ### How long does aggressive dog training take?
 

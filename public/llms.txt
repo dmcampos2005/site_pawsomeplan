@@ -1,5 +1,5 @@
 # PawsomePlan
-> Reward-based dog training guides and free dog tools for owners in the United States, built on veterinary school, AVMA, ASPCA, humane society and AKC sources.
+> Reward-based dog training guides and free dog tools for owners in the United States and Canada, built on veterinary school, AVMA, ASPCA, humane society and AKC sources.
 
 ## Guides
 - [Aggressive dog training: a safe, step-by-step plan](https://pawsomeplan.com/guides/aggressive-dog-training/): Safety first, then find the trigger and change how your dog feels about it.

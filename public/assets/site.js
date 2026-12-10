@@ -66,14 +66,15 @@
   $all("[data-food-calc]").forEach(function (form) {
     var out = $("[data-food-result]", form.parentNode);
     function run() {
-      var lb = parseFloat(form.weight.value);
+      var w = parseFloat(form.weight.value);
+      var isKg = form.unit && form.unit.value === "kg";
       var months = parseFloat(form.age.value);
       var kcalCup = parseFloat(form.kcal.value);
-      if (!(lb > 0) || !(months > 0)) {
+      if (!(w > 0) || !(months > 0)) {
         out.innerHTML = "<p>Enter your puppy's current weight and age.</p>";
         return;
       }
-      var kg = lb * 0.453592;
+      var kg = isKg ? w : w * 0.453592;
       var rer = 70 * Math.pow(kg, 0.75);
       var factor = months < 4 ? 3 : 2;
       var kcal = Math.round(rer * factor / 5) * 5;

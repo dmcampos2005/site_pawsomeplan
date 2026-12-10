@@ -239,8 +239,9 @@ def org_schema():
         "url": SITE + "/",
         "logo": SITE + "/apple-touch-icon.png",
         "email": EMAIL,
-        "description": "Independent publisher of reward-based dog training guides and free dog tools for owners in the United States.",
+        "description": "Independent publisher of reward-based dog training guides and free dog tools for owners in the United States and Canada.",
         "founder": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER},
+        "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}],
         "sameAs": [
             "https://www.pinterest.com/pawsomeplan/",
             "https://www.instagram.com/pawsomeplan/",
@@ -813,7 +814,7 @@ def build_tools():
     explain, _ = md_to_html((SRC / "pages" / "tool-dog-age.md").read_text(encoding="utf-8"))
     inner = f"""<div style="max-width:40rem;margin:2rem 0">{age_calc("h2", "3")}</div>
 <div class="prose">
-<h2 id="chart">Dog years to human years chart</h2>
+<h2 id="chart">Dog years to human years chart for small, medium, large and giant dogs</h2>
 <div class="table-scroll"><table><thead><tr><th>Dog's age</th><th>Small</th><th>Medium</th><th>Large</th><th>Giant</th><th>DNA formula</th></tr></thead><tbody>{chart_rows()}</tbody></table></div>
 <p class="note">Size columns follow the AVMA guideline (15 human years for year one, 9 for year two) and then add about 4, 5, 6 or 7 years per dog year. Published charts differ by a year or two; treat every number as an estimate.</p>
 {explain}
@@ -830,7 +831,8 @@ def build_tools():
     inner = f"""<div style="max-width:40rem;margin:2rem 0"><div class="calc">
 <h2>Puppy calorie calculator</h2>
 <form data-food-calc novalidate>
-  <div class="field"><label for="weight">Current weight (lb)</label><input id="weight" name="weight" type="number" inputmode="decimal" min="0.5" max="200" step="0.1" value="12"></div>
+  <div class="field"><label for="weight">Current weight</label><input id="weight" name="weight" type="number" inputmode="decimal" min="0.2" max="200" step="0.1" value="12"></div>
+  <div class="field"><label for="unit">Weight unit</label><select id="unit" name="unit"><option value="lb" selected>lb (pounds)</option><option value="kg">kg (kilograms)</option></select></div>
   <div class="field"><label for="age">Age (months)</label><input id="age" name="age" type="number" inputmode="decimal" min="1" max="24" step="0.5" value="3"></div>
   <div class="field full"><label for="kcal">Calories per cup on your food bag (optional)</label><input id="kcal" name="kcal" type="number" inputmode="numeric" min="100" max="700" placeholder="for example 380"><p class="hint">Look for "kcal/cup" in the calorie statement on the bag.</p></div>
 </form>
@@ -952,7 +954,7 @@ def build_home(arts):
   <div class="wrap">
     <div>
       <h1>Calmer dogs start with the right next step.</h1>
-      <p class="lede">Practical training guides and free tools for dog owners, built on what veterinary behaviorists and animal shelters recommend. No shouting, no gadgets that hurt.</p>
+      <p class="lede">Practical training guides and free tools for dog owners in the US and Canada, built on what veterinary behaviorists and animal shelters recommend. No shouting, no gadgets that hurt.</p>
       <p style="margin-top:1.6rem"><a class="btn" href="/guides/">Browse the guides</a> <a class="btn ghost" href="/tools/">See the tools</a></p>
       <svg class="hero-path" viewBox="0 0 520 70" aria-hidden="true"><path d="M4 50 C 90 10, 160 70, 250 36 S 420 8, 516 40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="516" cy="40" r="7" fill="#d6e85a" stroke="#1e2a33" stroke-width="2"/></svg>
     </div>
@@ -1014,7 +1016,7 @@ def build_llms(arts):
     """llms.txt is generated from the guides, so a new guide is listed on the next build."""
     guides = "\n".join(f'- [{a["title"]}]({page_url(a["path"])})' + (f': {a["card"]}' if a.get("card") else "") for a in arts)
     txt = f"""# {NAME}
-> Reward-based dog training guides and free dog tools for owners in the United States, built on veterinary school, AVMA, ASPCA, humane society and AKC sources.
+> Reward-based dog training guides and free dog tools for owners in the United States and Canada, built on veterinary school, AVMA, ASPCA, humane society and AKC sources.
 
 ## Guides
 {guides}

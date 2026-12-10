@@ -5,14 +5,14 @@ description: What a reactive dog is, why distance matters more than commands, an
 topic: aggression
 order: 2
 published: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 problem: My dog lunges and barks at other dogs on walks
 card: Find the distance where your dog can still think, and train there.
 short: A reactive dog overreacts to everyday things like other dogs, people or bikes, usually out of fear or frustration. Train at a distance where your dog notices the trigger but can still eat and listen, pair the trigger with treats, avoid stacking stressful events, and only move closer as your dog relaxes.
 related: aggressive-dog-training, how-to-stop-dog-barking, how-to-stop-puppy-biting
 ---
 
-If walks feel like a battle every time another dog appears, you are not alone, and your dog is not "bad". Reactivity is one of the most common reasons owners look for training help, and it usually improves with the right setup.
+If walks feel like a battle every time another dog appears, you are not alone, and your dog is not "bad". Reactivity is one of the most common reasons owners look for training help, and reactivity training usually works well once you get the setup right: enough distance, good treats and short sessions.
 
 ## What is a reactive dog?
 
@@ -26,7 +26,7 @@ Every reactive dog has a point where it stops being able to think. Trainers call
 
 {{figure:threshold-zones|Three colored zones by distance from a trigger: over threshold, edge, and a calm learning zone further away|Distance is your main training tool. Work in the green zone.}}
 
-Distance, duration and intensity all change how your dog copes. [Battersea](https://www.battersea.org.uk/pet-advice/dog-advice/trigger-stacking-dogs) gives the example of a dog that reacts to another dog five meters away but stays calm further back.
+Distance, duration and intensity all change how your dog copes. [Battersea](https://www.battersea.org.uk/pet-advice/dog-advice/trigger-stacking-dogs) gives the example of a dog that reacts to another dog five meters (about 16 feet) away but stays calm further back.
 
 ## Watch out for trigger stacking
 
@@ -72,6 +72,10 @@ It varies a lot. Some dogs improve within weeks; others need months, and a few w
 Get help from a veterinary behaviorist or a certified behavior consultant if your dog has bitten, if reactions are getting more intense, or if your dog cannot settle even at a distance. Severe fear can respond well to a combination of training and medication prescribed by a vet. Our [aggressive dog training guide](/guides/aggressive-dog-training/) covers safety steps and warning signs.
 
 ## Frequently asked questions
+
+### Why does my dog lunge at other dogs on walks?
+
+Most dogs that lunge on leash are scared, frustrated or both. The leash takes away the option to move away or to go say hello, so the dog makes itself big and loud instead. [Cornell](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/managing-reactive-behavior) calls this leash reactivity. Pulling back hard or scolding usually adds to the stress, while more distance and treats work on the cause.
 
 ### Will my reactive dog ever be normal?
 

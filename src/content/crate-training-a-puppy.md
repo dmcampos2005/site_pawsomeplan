@@ -1,18 +1,18 @@
 ---
 title: Crate training a puppy: a step-by-step guide
 seo_title: Crate Training a Puppy: Step-by-Step Guide | PawsomePlan
-description: How to pick the right crate size, introduce it in small steps, handle crying at night, and how long a puppy can safely stay in a crate.
+description: How long crate training a puppy takes, how to pick the right crate size, introduce it in small steps and handle crying at night.
 topic: crate
 order: 7
 published: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 problem: My puppy cries in the crate
 card: Make the crate a place your puppy chooses: small steps, good things inside, never punishment.
 short: Pick a crate your dog can stand up, turn around and lie down in, put it where the family spends time, and introduce it with treats and meals so your puppy goes in by choice. Close the door for seconds, then minutes, while you stay nearby. Never use it as punishment, and keep crate time short: puppies under four months can't hold their urine for long.
 related: how-to-potty-train-a-puppy, how-to-stop-puppy-biting, how-long-to-potty-train-a-puppy
 ---
 
-A crate can be your puppy's safe bedroom, a potty training tool and a way to travel safely. It only works if your puppy likes it. The [Humane Society of the United States](https://humanesociety.org/resources/crate-training-101) describes crate training as using a dog's instinct to seek a quiet, comfortable place, while warning that a dog should not spend most of its time in a crate.
+A crate can be your puppy's safe bedroom, a potty training tool and a way to travel safely. It only works if your puppy likes it. [Humane World for Animals](https://www.humaneworld.org/en/resources/crate-training-101) (formerly the Humane Society of the United States) describes crate training as using a dog's instinct to seek a quiet, comfortable place, while warning that a dog should not spend most of its time in a crate.
 
 ## Choose the right size
 
@@ -39,6 +39,12 @@ Go at your puppy's pace. Some puppies take a day, others a couple of weeks.
 7. **Practice while you're home too,** so the crate doesn't only predict being left alone.
 
 The ASPCA advises against letting your dog out while they are whining or scratching, because that teaches that fussing opens the door. Wait for a moment of quiet, then open.
+
+## How long does it take to crate train a puppy?
+
+Usually a few days to a few weeks. [Humane World for Animals](https://www.humaneworld.org/en/resources/crate-training-101) says crate training a puppy "can take anywhere from a few days to several weeks," depending mostly on how consistent you are, and that age, temperament and past experiences also play a part. A young puppy with no bad crate memories often walks in happily within a week; a rescue dog that was confined for long hours before may need much longer.
+
+Being comfortable with the door closed while you are home comes first. Staying calm while you leave the house, and sleeping through the night, come later, because they depend on bladder control too (see the table below).
 
 ## Crying at night
 
@@ -85,7 +91,7 @@ Something unpleasant may have happened in or near it, or crate time got longer t
 
 ## Sources
 
-- [Crate training 101, Humane Society of the United States](https://humanesociety.org/resources/crate-training-101)
+- [Crate training 101, Humane World for Animals](https://www.humaneworld.org/en/resources/crate-training-101)
 - [How to crate train your dog, PAWS](https://paws.org/resources/how-to-crate-train-your-dog/)
 - [How to crate train your dog, Michigan Humane](https://michiganhumane.org/how-to-crate-train-your-dog/)
 - [Introducing your dog to a crate, ASPCA](https://aspca.org/node/66489)

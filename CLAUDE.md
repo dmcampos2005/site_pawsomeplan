@@ -1,11 +1,11 @@
 # PawsomePlan — regras para escrever e publicar artigos
 
-Site estático (pawsomeplan.com) gerado por `build.py` a partir de `src/`. Público: donos de cães nos EUA. Texto do site em inglês americano; conversa com o Douglas em português.
+Site estático (pawsomeplan.com) gerado por `build.py` a partir de `src/`. Público: donos de cães nos EUA e no Canadá. Texto do site em inglês americano (um site só, `en-US`, sem hreflang); conversa com o Douglas em português.
 
 ## Escrever um artigo da fila
 
 1. Pegue o primeiro item `pendente` de `CONTENT-QUEUE.md`. Antes de escrever, leia 2 ou 3 guias de `src/content/` para copiar o tom, a estrutura e o formato.
-2. Pesquise o tema na web (WebSearch/WebFetch) e use **somente fontes confiáveis**: escolas de veterinária (Cornell, UC Davis, Penn Vet, Tufts), AVMA, AAHA, ACVB, ASPCA, Humane Society, sociedades protetoras locais, AKC, VCA, PetMD e estudos revisados por pares. Cada afirmação importante precisa de uma fonte linkada no texto. Nunca invente números, estudos, citações ou credenciais.
+2. Pesquise o tema na web (WebSearch/WebFetch) e use **somente fontes confiáveis**: escolas de veterinária (Cornell, UC Davis, Penn Vet, Tufts, OVC/Guelph), AVMA, AAHA, ACVB, ASPCA, Humane World for Animals (ex-HSUS), CVMA (Canadian Veterinary Medical Association), BC SPCA, Ontario SPCA, sociedades protetoras locais, AKC, VCA, PetMD e estudos revisados por pares. Quando houver boa fonte canadense sobre o tema, cite pelo menos uma. Medidas sempre nos dois sistemas (ex.: 20 lb (9 kg), 70 °F (21 °C)). Cada afirmação importante precisa de uma fonte linkada no texto. Nunca invente números, estudos, citações ou credenciais.
 3. Crie `src/content/<slug>.md`. O slug é a palavra-chave em kebab-case, curta (ex.: `most-aggressive-dog-breeds`). Front matter obrigatório:
 
 ```
@@ -34,7 +34,9 @@ related: (2–3 slugs de guias já existentes, separados por vírgula)
    - Vídeo: `{{video:<ID do YouTube>|<título exato do vídeo>}}`, perto da seção que ele ilustra. Só canais confiáveis (escolas de veterinária, AVMA, ASPCA, AKC, revistas científicas, veterinários ou adestradores certificados que usam reforço positivo). Confirme que o vídeo existe, o título e o canal pelo oEmbed (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json`) e não use vídeos que mostrem enforcador, choque, punição ou intimidação.
    - Dados do vídeo para o Google: acrescente o ID em `src/videos.json` no mesmo formato das outras entradas (`title` exato, `channel`, `uploaded` com fuso, ex. `2019-10-11T07:35:00-07:00`, `seconds`, `description` = uma frase nossa e factual). Data e duração só da página real do vídeo: no navegador do app, em `https://www.youtube.com/`, rode `fetch('/watch?v=<ID>').then(r=>r.text()).then(t=>[t.match(/itemprop="uploadDate" content="([^"]+)"/)?.[1], t.match(/"lengthSeconds":"(\d+)"/)?.[1]])`. Sem dados reais, não invente: deixe fora do `videos.json` (o build avisa e o guia sai sem VideoObject).
 9. Negrito dentro de HTML cru (`<p class="note">`) usa `<strong>`, não `**`.
-10. Escreva como um editor humano: frases variadas, exemplos concretos, nada de "In today's world", "delve", "furthermore", listas de três forçadas ou frases de efeito no fim dos parágrafos.
+10. Palavra-chave: escreva para a palavra-chave de cauda longa da fila e responda a pergunta dela logo no `short` e no primeiro parágrafo; use as variações da coluna UB em subtítulos `##`/`###` ou no FAQ quando fizer sentido, sem repetir à força.
+11. Item 25 (puppy crying in crate at night): ao publicar, reduza a seção `## Crying at night` de `crate-training-a-puppy.md` a 2–3 frases com link para o guia novo (evita canibalizar) e atualize o `updated` dele.
+12. Escreva como um editor humano: frases variadas, exemplos concretos, nada de "In today's world", "delve", "furthermore", listas de três forçadas ou frases de efeito no fim dos parágrafos.
 
 ## Conferir e publicar
 

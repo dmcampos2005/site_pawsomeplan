@@ -4,7 +4,7 @@ seo_title: About PawsomePlan: Who We Are and How We Work
 description: Who runs PawsomePlan, why the site exists, and how our dog training guides and tools are researched, written and checked.
 ---
 
-PawsomePlan helps dog owners in the United States solve everyday training problems with methods that are kind to dogs and backed by veterinary and shelter guidance.
+PawsomePlan helps dog owners in the United States and Canada solve everyday training problems with methods that are kind to dogs and backed by veterinary and shelter guidance.
 
 ## Why this site exists
 
