@@ -663,7 +663,28 @@ def fig_body_signals():
     return svg_wrap(w, h, "Grid of dog body language for ears, eyes, mouth, tail and body in relaxed, alert, stressed and warning states", "".join(g))
 
 
+def fig_alone_ladder():
+    w, h = 820, 420
+    steps = [("1–2 sec", "Inside door"), ("5–10 sec", "Stuffed toy first"), ("A few min", "Exit door"),
+             ("40 min", "Most panic starts before this"), ("+5 min", "Small steps"), ("+15 min", "Bigger steps"),
+             ("90 min", "Usually copes 4–8 h"), ("4 hours", "First long test")]
+    g = ['<text x="60" y="34" class="h">Building alone time, one small step at a time</text>',
+         '<text x="60" y="55" class="q">Graduated departures as suggested by the ASPCA. If your dog shows stress, go back a step.</text>']
+    for i, (t, d) in enumerate(steps):
+        x = 60 + i * 88
+        y = 365 - (i + 2) * 28
+        col = "#cfe3d8" if i < 3 else ("#eef4b9" if i < 6 else "#f2d4c3")
+        g.append(f'<rect x="{x}" y="{y}" width="84" height="{365-y}" fill="{col}" stroke="#ffffff" stroke-width="2"/>')
+        g.append(f'<text x="{x+42}" y="{y+22}" text-anchor="middle" style="font-size:14px;font-weight:700">{esc(t)}</text>')
+        for j, wd in enumerate(_wrap(d, 11)):
+            g.append(f'<text x="{x+42}" y="{y+42+j*15}" text-anchor="middle" style="font-size:11.5px">{esc(wd)}</text>')
+    g.append('<text x="60" y="390" class="q">Seconds, in the house</text><text x="760" y="390" text-anchor="end" class="q">Hours, out of the house</text>')
+    g.append('<text x="60" y="412" class="q" style="fill:#8a3b12">Wait a few minutes between practice absences so your dog is fully relaxed each time.</text>')
+    return svg_wrap(w, h, "Staircase of practice absences from 1 to 2 seconds up to 90 minutes and a first four-hour test", "".join(g))
+
+
 FIGURES = {
+    "alone-time-ladder": fig_alone_ladder,
     "body-signals": fig_body_signals,
     "who-to-call": fig_who_to_call,
     "dog-age-chart": fig_dog_age, "bladder-hours": fig_bladder, "potty-day": fig_potty_day,
