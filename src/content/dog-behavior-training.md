@@ -6,7 +6,7 @@ cover_icon: clipboard
 topic: aggression
 order: 9
 published: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-10
 problem: I don't know if I can fix my dog's behavior myself
 card: Sort the problem first: manners you can train, fear and aggression need a pro.
 short: Everyday manners like pulling, jumping, mouthing and basic house training are usually fine to work on yourself with rewards and consistency. Aggression, bites, separation anxiety, phobias, compulsive behavior or any sudden change need a vet check and a qualified behavior professional. Dog training is unregulated, so check credentials and methods before you hire anyone.
@@ -23,7 +23,7 @@ Before you decide anything, rule out a medical cause. Purdue University's Canine
 
 The [ASPCA](https://www.aspca.org/pet-care/general-pet-care/behavioral-help-your-pet) also notes that only licensed veterinarians can diagnose medical conditions. That matters because no trainer, however skilled, can treat a bladder infection or a sore hip.
 
-## Problems you can usually train yourself
+## Which dog behavior problems can you train yourself?
 
 If your dog is healthy and the behavior is about missing skills or excess energy, you can make real progress at home with short daily sessions and plenty of rewards. Typical examples:
 
@@ -38,7 +38,7 @@ Reward-based methods are the standard here. The American Veterinary Society of A
 
 {{affiliate:brain}}
 
-## Problems that need a professional
+## Which problems need a professional?
 
 The ASPCA lists resource guarding, handling issues, separation anxiety and aggression toward people or other animals as problems that require custom treatment plans and individual attention from a qualified behaviorist. Call for help when you see any of these:
 
@@ -51,9 +51,16 @@ The ASPCA lists resource guarding, handling issues, separation anxiety and aggre
 
 Some of these problems may need medication alongside training. The ASPCA names separation anxiety, phobias, compulsive behaviors and fear of people, objects or other animals as examples, and only a veterinarian can prescribe.
 
-## Who does what
+## Who does what: trainer, behavior consultant or veterinary behaviorist?
 
 The titles in this field are confusing, and anyone can call themselves a "dog trainer" or a "behaviorist". The American Animal Hospital Association warns that [training is an unregulated field](https://www.aaha.org/resources/2015-aaha-canine-and-feline-behavior-management-guidelines/finding-trainers/) and that poorly schooled trainers may cause harm. Credentials help you tell people apart.
+
+| Problem | Who to start with |
+|---|---|
+| Leash pulling, jumping up, puppy mouthing, house training, basic cues | Train at home |
+| Stuck on the basics, or want a manners or puppy class | Certified trainer (CPDT-KA) |
+| Mild fears, low-level reactivity or low-level aggression | Certified behavior consultant (CDBC, CBCC-KA) |
+| Aggression or bites, separation anxiety, phobias, compulsive behavior, any sudden change | Your vet first, then a veterinary behaviorist (DACVB) or CAAB |
 
 {{figure:who-to-call|Four columns matching dog behavior problems to who can help: train at home, certified trainer, behavior consultant, and veterinary behaviorist or CAAB|Match the problem to the professional. Any sudden change in behavior starts with a vet visit. Based on ASPCA, Purdue and VCA guidance.}}
 

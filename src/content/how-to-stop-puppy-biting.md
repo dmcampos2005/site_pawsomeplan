@@ -5,7 +5,7 @@ description: Why puppies bite hands, feet and clothes, what to do in the moment,
 topic: puppy
 order: 4
 published: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 problem: My puppy bites my hands and feet
 card: Puppy biting is play. Stop the game, redirect to a toy, and protect naps.
 short: Play biting is normal puppy behavior, not aggression. The moment teeth touch skin, stop the game and go still, then redirect to a toy and praise. Prevent the "wild" moments with enough sleep, chew toys and short play sessions. Most puppies mouth much less by eight to ten months old if biting never earns attention.
@@ -14,7 +14,7 @@ related: crate-training-a-puppy, how-to-potty-train-a-puppy, reactive-dog-traini
 
 If your arms look like you lost a fight with a rosebush, you have a normal puppy. Puppies explore the world with their mouths, and the [ASPCA](https://www.aspca.org/pet-care/virtual-pet-behaviorist/dog-behavior/puppy-mouthing) notes that most mouthing is normal behavior. Your job is to teach two things: human skin is fragile, and biting people makes the fun stop.
 
-## Why puppies bite
+## Why do puppies bite so much?
 
 Veterinary behaviorists at [VCA Hospitals](https://vcahospitals.com/orange/know-your-pet/play-biting-in-puppies) explain that nipping and biting in young dogs is generally a form of social play, while teething shows up more as gnawing on objects. Puppies learn how hard they can bite from their littermates: a yelp and a pause in play teaches them to soften.
 

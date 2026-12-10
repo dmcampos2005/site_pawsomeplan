@@ -6,7 +6,7 @@ cover_icon: face
 topic: aggression
 order: 10
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 problem: I can't tell what my dog is trying to tell me
 card: Read ears, eyes, mouth, tail and body together, and treat stress signals as a request for space.
 short: Dogs talk mostly with their bodies. A loose, wiggly dog with soft eyes is relaxed, while a lowered body, tucked tail, lip licking, yawning or whale eye usually means stress. A stiff, still body with a hard stare is a warning. No single signal tells the whole story, so read the whole dog and the situation.
@@ -23,11 +23,21 @@ Context matters too. Panting after a run is normal; panting in a cool room while
 
 {{figure:body-signals|Grid showing typical dog body language for ears, eyes, mouth, tail and body when a dog is relaxed, alert, stressed or giving a warning|A quick reference for the four states you'll see most. Based on ASPCA, AKC and PetMD guidance.}}
 
-## Ears
+The same quick reference as a table:
+
+| Body part | Relaxed | Alert, aroused | Stressed, afraid | Warning: give space |
+|---|---|---|---|---|
+| Ears | Natural or slightly back | Pricked forward | Pinned back | Forward or back, tense |
+| Eyes | Soft, may squint | Wide and focused | Whale eye, looks away | Hard, fixed stare |
+| Mouth | Open, loose pant | Closed or panting | Lip licks, yawns | Wrinkled muzzle, teeth |
+| Tail | Neutral, wide wag | Above the spine | Low or tucked | High and stiff, or low |
+| Body | Loose and wiggly | Weight forward | Lowered, weight back | Stiff, still, leaning in |
+
+## What do your dog's ears tell you?
 
 Relaxed ears sit in their natural position, slightly back or out to the sides. When something grabs your dog's attention, the ears move forward. Ears pinned tightly back with tension in the face signal stress or fear, according to the ASPCA. Dogs with floppy ears are harder to read, so watch the base of the ear, which still moves. Happy, wiggly dogs often fold their ears back during greetings, too, according to [Texas A&M's veterinary college](https://vetmed.tamu.edu/news/pet-talk/understanding-canine-body-language/).
 
-## Eyes
+## What do your dog's eyes tell you?
 
 A relaxed dog has soft eyes, sometimes squinted into an almond shape. Two eye signals are worth memorizing:
 
@@ -36,7 +46,7 @@ A relaxed dog has soft eyes, sometimes squinted into an almond shape. Two eye si
 
 Looking away is the opposite: many dogs avert their gaze to defuse tension.
 
-## Mouth
+## What do yawning and lip licking mean?
 
 An open mouth with a loose pant and relaxed lips usually means a comfortable dog. A closed mouth with the corners pulled back, sometimes called a "long lip," leans toward fear.
 
@@ -44,7 +54,7 @@ The small signals are the ones owners miss. The ASPCA says yawning and lip licki
 
 Teeth don't always mean a threat. Some dogs show a "submissive grin," with front teeth visible but a loose, wiggly body, lowered head and squinty eyes. A snarl looks different: wrinkled muzzle, lip lifted over the front teeth, tense face, and usually a growl.
 
-## Tail
+## What does your dog's tail tell you?
 
 This is where most misunderstandings happen. The AKC explains that "a wagging tail simply indicates that the dog is emotionally aroused," and that arousal can be happy or stressed. Some useful patterns:
 
