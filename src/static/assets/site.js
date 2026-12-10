@@ -89,6 +89,7 @@
       out.innerHTML = html;
     }
     form.addEventListener("input", run);
+    form.addEventListener("change", run);
     form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
     run();
   });
