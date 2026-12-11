@@ -1,15 +1,146 @@
 {
-  "_readme": "Real dog photos (Unsplash License: free for commercial use, credit given anyway). One per guide. cdn = images.unsplash.com id; focus = crop center (0-1). photos.py downloads/crops only when files are missing.",
-  "aggressive-dog-training": {"id": "oldJej0OJh0", "cdn": "1649320346463-0ba78772a9b2", "author": "Alexey Kolbekhin", "user": "kolbekhin", "alt": "Close-up of a husky showing its teeth", "focus": [0.62, 0.5]},
-  "how-to-stop-dog-barking": {"id": "N6YQfPn_9N4", "cdn": "1515532389667-6373451c5053", "author": "Robert Gramner", "user": "robert_gramner", "alt": "A tan dog barking with its mouth wide open", "focus": [0.5, 0.45]},
-  "dog-behavior-training": {"id": "dv7P6xHocKo", "cdn": "1778703939325-333519519bd4", "author": "Charlie Harland", "user": "mountaincharlie", "alt": "A black dog looking up at a treat in a person's hand", "focus": [0.5, 0.4]},
-  "dog-behavior": {"id": "fzmZhmzpTpw", "cdn": "1764306735780-8500f228cdde", "author": "Amit Rai", "user": "amitrai10", "alt": "Close-up of a brown and white dog's face and ears", "focus": [0.6, 0.45]},
-  "how-to-stop-puppy-biting": {"id": "agM0Zmn5Ys4", "cdn": "1583885627072-4823ed115094", "author": "Helena Lopes", "user": "helenalopesph", "alt": "A white puppy mouthing a person's hand", "focus": [0.5, 0.5]},
-  "most-aggressive-dog-breeds": {"id": "M_6O3jJ-alk", "cdn": "1665333354010-050f08f35907", "author": "Kevin Seibel", "user": "kvnsbl", "alt": "A Rottweiler sitting in an autumn field", "focus": [0.5, 0.5]},
-  "crate-training-a-puppy": {"id": "N8WseB4lGqo", "cdn": "1611003229235-fb5748510459", "author": "Nick van der Vegt", "user": "nick_vandervegt", "alt": "A golden retriever puppy sitting in front of a wire crate", "focus": [0.5, 0.5]},
-  "dog-separation-anxiety-crate": {"id": "TPbqNoEZdT4", "cdn": "1618307987789-79e5930f902e", "author": "Ayla Verschueren", "user": "moob", "alt": "A border collie lying inside a wire crate", "focus": [0.5, 0.5]},
-  "dog-separation-anxiety-training": {"id": "4e10Camdm-0", "cdn": "1546029519-385c21c9f683", "author": "Per Lööv", "user": "perloov", "alt": "A dog alone at home looking out of a window", "focus": [0.72, 0.5]},
-  "how-to-potty-train-a-puppy": {"id": "4sWN932hiy4", "cdn": "1596928224632-d70a30394954", "author": "Akhila Katuri", "user": "katuriakhila", "alt": "A golden puppy sitting on a green lawn", "focus": [0.5, 0.45]},
-  "how-long-to-potty-train-a-puppy": {"id": "M-svG1XYiHs", "cdn": "1594149929911-78975a43d4f5", "author": "Tim Umphreys", "user": "timumphreys", "alt": "A golden retriever puppy lying on the grass", "focus": [0.5, 0.5]},
-  "reactive-dog-training": {"id": "kqLl6Ao7V4k", "cdn": "1636998094055-ec16a40164f5", "author": "Christian Testa", "user": "ctesta", "alt": "A white dog walking on a leash next to its owner", "focus": [0.5, 0.5]}
+  "_readme": "Real dog photos (Unsplash License: free for commercial use, credit given anyway). One per guide. cdn = images.unsplash.com id; focus = crop center (0-1). photos.py downloads/crops only when files are missing. 'site-default' is the share image of pages that are not guides (home, tools, institutional).",
+  "aggressive-dog-training": {
+    "id": "oldJej0OJh0",
+    "cdn": "1649320346463-0ba78772a9b2",
+    "author": "Alexey Kolbekhin",
+    "user": "kolbekhin",
+    "alt": "Close-up of a husky showing its teeth",
+    "focus": [
+      0.62,
+      0.5
+    ]
+  },
+  "how-to-stop-dog-barking": {
+    "id": "N6YQfPn_9N4",
+    "cdn": "1515532389667-6373451c5053",
+    "author": "Robert Gramner",
+    "user": "robert_gramner",
+    "alt": "A tan dog barking with its mouth wide open",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "dog-behavior-training": {
+    "id": "dv7P6xHocKo",
+    "cdn": "1778703939325-333519519bd4",
+    "author": "Charlie Harland",
+    "user": "mountaincharlie",
+    "alt": "A black dog looking up at a treat in a person's hand",
+    "focus": [
+      0.5,
+      0.4
+    ]
+  },
+  "dog-behavior": {
+    "id": "fzmZhmzpTpw",
+    "cdn": "1764306735780-8500f228cdde",
+    "author": "Amit Rai",
+    "user": "amitrai10",
+    "alt": "Close-up of a brown and white dog's face and ears",
+    "focus": [
+      0.6,
+      0.45
+    ]
+  },
+  "how-to-stop-puppy-biting": {
+    "id": "agM0Zmn5Ys4",
+    "cdn": "1583885627072-4823ed115094",
+    "author": "Helena Lopes",
+    "user": "helenalopesph",
+    "alt": "A white puppy mouthing a person's hand",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "most-aggressive-dog-breeds": {
+    "id": "M_6O3jJ-alk",
+    "cdn": "1665333354010-050f08f35907",
+    "author": "Kevin Seibel",
+    "user": "kvnsbl",
+    "alt": "A Rottweiler sitting in an autumn field",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "crate-training-a-puppy": {
+    "id": "N8WseB4lGqo",
+    "cdn": "1611003229235-fb5748510459",
+    "author": "Nick van der Vegt",
+    "user": "nick_vandervegt",
+    "alt": "A golden retriever puppy sitting in front of a wire crate",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "dog-separation-anxiety-crate": {
+    "id": "TPbqNoEZdT4",
+    "cdn": "1618307987789-79e5930f902e",
+    "author": "Ayla Verschueren",
+    "user": "moob",
+    "alt": "A border collie lying inside a wire crate",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "dog-separation-anxiety-training": {
+    "id": "4e10Camdm-0",
+    "cdn": "1546029519-385c21c9f683",
+    "author": "Per Lööv",
+    "user": "perloov",
+    "alt": "A dog alone at home looking out of a window",
+    "focus": [
+      0.72,
+      0.5
+    ]
+  },
+  "how-to-potty-train-a-puppy": {
+    "id": "4sWN932hiy4",
+    "cdn": "1596928224632-d70a30394954",
+    "author": "Akhila Katuri",
+    "user": "katuriakhila",
+    "alt": "A golden puppy sitting on a green lawn",
+    "focus": [
+      0.5,
+      0.45
+    ]
+  },
+  "how-long-to-potty-train-a-puppy": {
+    "id": "M-svG1XYiHs",
+    "cdn": "1594149929911-78975a43d4f5",
+    "author": "Tim Umphreys",
+    "user": "timumphreys",
+    "alt": "A golden retriever puppy lying on the grass",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "reactive-dog-training": {
+    "id": "kqLl6Ao7V4k",
+    "cdn": "1636998094055-ec16a40164f5",
+    "author": "Christian Testa",
+    "user": "ctesta",
+    "alt": "A white dog walking on a leash next to its owner",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  },
+  "site-default": {
+    "id": "OPAUTV_6n10",
+    "cdn": "1484190929067-65e7edd5a22f",
+    "author": "Marvin Meyer",
+    "user": "marvelous",
+    "alt": "A man crouching on the grass holding the front paws of a white puppy",
+    "focus": [
+      0.5,
+      0.5
+    ]
+  }
 }

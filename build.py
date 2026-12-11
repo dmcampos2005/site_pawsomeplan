@@ -169,13 +169,13 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE + og_image[0] if og_image else SITE + "/assets/img/og-default.png"}">
+<meta property="og:image" content="{SITE + (og_image or DEFAULT_OG)[0]}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="{og_image[1] if og_image else 630}">{f"""
-<meta property="og:image:alt" content="{esc(og_image[2])}">""" if og_image else ""}
+<meta property="og:image:height" content="{(og_image or DEFAULT_OG)[1]}">
+<meta property="og:image:alt" content="{esc((og_image or DEFAULT_OG)[2])}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE + og_image[0] if og_image else SITE + "/assets/img/og-default.png"}">
+<meta name="twitter:image" content="{SITE + (og_image or DEFAULT_OG)[0]}">
 <link rel="alternate" type="application/rss+xml" title="{NAME}: new dog training guides" href="{SITE}/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -1003,7 +1003,8 @@ def build_hubs(arts):
                 "hasPart": [{"@type": "Article", "headline": a["title"], "url": page_url(a["path"])} for a in sub]}
         write(f"/topics/{key}/", layout(path=f"/topics/{key}/", title=f"{name}: Dog Training Guides | PawsomePlan", description=TOPIC_META.get(key, desc),
                                         body=f'{crumbs_html(items)}<div class="wrap page"><h1>{name}</h1><p class="lede">{desc}</p>{intro_html}<ul class="problems" style="margin-top:2rem">{lis}</ul>{hub_text("topic-" + key)}</div>',
-                                        schema=[org_schema(), crumbs_schema(items), coll]))
+                                        schema=[org_schema(), crumbs_schema(items), coll],
+                                        og_image=next(((a["cover"] + "-16x9.jpg", 675, a["photo"]["alt"]) for a in sorted(sub, key=lambda x: x["updated"], reverse=True) if a.get("photo")), None)))
 
 
 def build_home(arts):
@@ -1098,6 +1099,8 @@ def build_llms(arts):
 
 
 PHOTOS = photos.load(SRC)
+# share image (og:image/twitter:image) of every page that is not a guide: a real photo, no text or logo (Google Discover)
+DEFAULT_OG = ("/assets/img/og-default.png", 630, NAME)
 
 
 def image_obj(a, url, w, h):
@@ -1195,6 +1198,10 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     arts = load_articles()
+    global DEFAULT_OG
+    if "site-default" in PHOTOS:
+        p = PHOTOS["site-default"]
+        DEFAULT_OG = (photos.ensure_photo("site-default", p, SRC / "static") + "-16x9.jpg", 675, p["alt"])
     for a in arts:  # draws a cover only when it is missing (new guide or new cover text)
         a["cover"] = covers.ensure_cover(a, {k: v[0] for k, v in TOPICS.items()}, SRC / "static")
         if a["slug"] in PHOTOS:  # a real photo replaces the drawn cover on the site (the drawing stays for social posts)
