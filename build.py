@@ -172,6 +172,8 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
 <meta property="og:image:alt" content="{esc(og_image[2])}">""" if og_image else ""}
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE + og_image[0] if og_image else SITE + "/assets/img/og-default.png"}">
+<link rel="alternate" type="application/rss+xml" title="{NAME}: new dog training guides" href="{SITE}/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -763,8 +765,11 @@ def article_page(a, all_arts):
         "dateModified": a["updated"],
         "author": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER, "url": SITE + "/about/"},
         "publisher": {"@id": SITE + "/#org"},
-        "mainEntityOfPage": page_url(a["path"]),
-        "image": [{"@type": "ImageObject", "url": SITE + a["cover"] + ".jpg", "width": 1200, "height": 675}],
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url(a["path"]),
+                             "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + a["cover"] + "-16x9.jpg", "width": 1200, "height": 675}},
+        # text-free images (Google: no text in schema/og:image; Discover: 16:9, >= 1200 px wide)
+        "image": [{"@type": "ImageObject", "url": f"{SITE}{a['cover']}-{n}.jpg", "width": w, "height": h}
+                  for n, (w, h) in covers.SHARE_SIZES.items()],
         "inLanguage": "en-US",
         "about": topic_name,
     }
@@ -782,13 +787,18 @@ def article_page(a, all_arts):
     cover_html = (f'<figure class="cover"><img src="{a["cover"]}-1200.webp" srcset="{srcset}" sizes="{sizes}" '
                   f'alt="{esc(cover_alt)}" width="1200" height="675" fetchpriority="high" decoding="async"></figure>')
     preload = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset}" imagesizes="{sizes}" fetchpriority="high">\n'
+    preload += (f'<meta property="article:published_time" content="{a["published"]}">\n'
+                f'<meta property="article:modified_time" content="{a["updated"]}">\n'
+                f'<meta property="article:section" content="{esc(topic_name)}">\n')
+    published_html = (f'<span>Published <time datetime="{a["published"]}">{human_date(a["published"])}</time></span>'
+                      if a["published"] != a["updated"] else "")
     body = f"""{crumbs_html(items)}
 <article>
   <header class="article-head wrap">
     <h1>{esc(a["title"])}</h1>
     <p class="lede">{esc(a["description"])}</p>
     {cover_html}
-    <div class="meta"><span>By <a href="/about/" rel="author">{esc(OWNER)}</a></span><span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
+    <div class="meta"><span>By <a href="/about/" rel="author">{esc(OWNER)}</a></span>{published_html}<span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
   </header>
   <div class="wrap article-grid">
     <div class="prose">
@@ -800,7 +810,7 @@ def article_page(a, all_arts):
   </div>
 </article>"""
     return layout(path=a["path"], title=a["seo_title"], description=a["description"], body=body, schema=schemas, og_type="article",
-                  extra_head=preload, og_image=(a["cover"] + ".jpg", 675, cover_alt))
+                  extra_head=preload, og_image=(a["cover"] + "-16x9.jpg", 675, covers.share_alt(a)))
 
 
 # ---------------------------------------------------------------- tools
@@ -1077,6 +1087,33 @@ def build_llms(arts):
     (OUT / "llms.txt").write_text(txt, encoding="utf-8")
 
 
+def build_feed(arts):
+    """RSS 2.0 feed of the guides (newest first). Linked from every page head; used by feed readers
+    and by Google's follow feature. One feed for the whole site, as Google recommends."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    def rfc(iso):
+        return format_datetime(datetime.fromisoformat(iso).replace(hour=12, tzinfo=timezone.utc))
+    order = sorted(arts, key=lambda a: (a["published"], a["updated"]), reverse=True)
+    items = "".join(
+        f"<item><title>{esc(a['title'])}</title><link>{page_url(a['path'])}</link>"
+        f"<guid isPermaLink=\"true\">{page_url(a['path'])}</guid><pubDate>{rfc(a['published'])}</pubDate>"
+        f"<dc:creator>{esc(OWNER)}</dc:creator><category>{esc(TOPICS[a['topic']][0])}</category>"
+        f"<description>{esc(a['description'])}</description>"
+        f"<media:content url=\"{SITE}{a['cover']}-16x9.jpg\" medium=\"image\" type=\"image/jpeg\" width=\"1200\" height=\"675\"/>"
+        f"<enclosure url=\"{SITE}{a['cover']}-16x9.jpg\" type=\"image/jpeg\" length=\"{(OUT / (a['cover'][1:] + '-16x9.jpg')).stat().st_size}\"/></item>"
+        for a in order)
+    last = max(a["updated"] for a in arts)
+    (OUT / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+        f"<title>{NAME}: new dog training guides</title><link>{SITE}/</link><description>{esc(TAGLINE)}</description>"
+        f"<language>en-us</language><lastBuildDate>{rfc(last)}</lastBuildDate>"
+        f"<atom:link href=\"{SITE}/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>"
+        f"<image><url>{SITE}/icon-512.png</url><title>{NAME}: new dog training guides</title><link>{SITE}/</link></image>"
+        f"{items}</channel></rss>\n", encoding="utf-8")
+
+
 def build_technical(paths, lastmods):
     def video_tags(p):
         return "".join(
@@ -1130,6 +1167,7 @@ def main():
         if any(a["topic"] == k for a in arts):
             lastmods[f"/topics/{k}/"] = newest([a for a in arts if a["topic"] == k])
     build_llms(arts)
+    build_feed(arts)
     build_technical(paths, lastmods)
     print(f"Built {len(paths)} pages into {OUT}")
 

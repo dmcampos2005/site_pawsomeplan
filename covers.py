@@ -7,7 +7,11 @@ new file is drawn, the old one is deleted, and browsers never see a stale cached
 
 Output per guide, in src/static/assets/img/covers/:
   <slug>-<hash>-1200.webp, <slug>-<hash>-640.webp  (shown on the page, srcset)
-  <slug>-<hash>.jpg                                (1200x675, og:image and schema)
+  <slug>-<hash>.jpg                                (1200x675 with the title, Pinterest/social posts)
+  <slug>-<hash>-16x9.jpg, -4x3.jpg, -1x1.jpg       (same drawing WITHOUT text or logo: og:image,
+                                                    twitter:image and Article schema. Google Search and
+                                                    Discover ask for no text in these images, 16:9 and
+                                                    >= 1200 px wide; Article schema wants 16:9, 4:3 and 1:1)
 Needs (only when drawing): pip install pillow fonttools brotli
 """
 import hashlib
@@ -68,14 +72,50 @@ def ensure_cover(a, topic_names, src_dir):
     if not all(f.exists() for f in files):
         d.mkdir(parents=True, exist_ok=True)
         for old in d.iterdir():
-            m = re.match(re.escape(a["slug"]) + r"-([0-9a-f]{8})(?:-\d+)?\.(?:webp|jpg)$", old.name)
+            m = re.match(re.escape(a["slug"]) + r"-([0-9a-f]{8})(?:-[0-9x]+)?\.(?:webp|jpg)$", old.name)
             if m and m.group(1) != key:
                 old.unlink()
         img = _draw(label, lines, cover_icon(a), Path(src_dir) / "assets" / "fonts")
         img.save(files[0], "WEBP", quality=82, method=6)
         img.resize((640, 360), _lanczos()).save(files[1], "WEBP", quality=80, method=6)
         img.save(files[2], "JPEG", quality=84, optimize=True, progressive=True)
+    for name, (w, h) in SHARE_SIZES.items():  # text-free versions, drawn only when missing
+        f = d / f"{base}-{name}.jpg"
+        if not f.exists():
+            _draw_art(w, h, cover_icon(a)).save(f, "JPEG", quality=86, optimize=True, progressive=True)
     return f"/assets/img/covers/{base}"
+
+
+SHARE_SIZES = {"16x9": (1200, 675), "4x3": (1200, 900), "1x1": (1200, 1200)}
+
+
+def share_alt(a):
+    return f"Illustration of {ICONS.get(cover_icon(a), 'a paw print')}"
+
+
+def _draw_art(w, h, topic):
+    """The cover illustration alone, centered: no title, label or logo (for og:image and schema)."""
+    from PIL import Image, ImageDraw
+    S = 2
+    img = Image.new("RGB", (w * S, h * S), DEEP)
+    d = ImageDraw.Draw(img)
+    # faint paw prints scattered around the edges
+    for fx, fy, k in ((0.10, 0.18, 2.4), (0.88, 0.16, 1.8), (0.08, 0.84, 1.6), (0.90, 0.82, 2.6), (0.22, 0.52, 1.2), (0.78, 0.50, 1.1)):
+        _paw(d, fx * w * S, fy * h * S, k * S, (40, 92, 67))
+    # the disc + icon is drawn at the original cover scale (integer line widths) and then resized
+    T = 4
+    R = (215 + 34) * T
+    tile = Image.new("RGB", (2 * R, 2 * R), DEEP)
+    td = ImageDraw.Draw(tile)
+    td.ellipse([0, 0, 2 * R, 2 * R], fill=LEASH)
+    td.ellipse([34 * T, 34 * T, 2 * R - 34 * T, 2 * R - 34 * T], fill=BALL)
+    ICON_DRAW.get(topic, _icon_paw)(td, R, R, T)
+    mask = Image.new("L", tile.size, 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, 2 * R, 2 * R], fill=255)
+    size = int(min(w, h) * 0.86 * S)
+    tile, mask = tile.resize((size, size), _lanczos()), mask.resize((size, size), _lanczos())
+    img.paste(tile, ((w * S - size) // 2, (h * S - size) // 2), mask)
+    return img.resize((w, h), _lanczos())
 
 
 # ---------------------------------------------------------------- drawing
