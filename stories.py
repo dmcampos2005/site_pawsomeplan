@@ -109,7 +109,7 @@ def build_story(a, *, site, name, owner, topic_name, fig_sizes, ga_id=None):
     """Returns the AMP HTML of the guide's Web Story. a['cover'] must be the photo base (photos.ensure_portrait)."""
     p = a["photo"]
     base = site + a["cover"]
-    poster, bg = base + "-3x4.jpg", base + "-9x16.jpg"
+    poster, bg = base + "-3x4.jpg", a["cover"] + "-9x16.jpg"  # bg relative: works on previews too
     guide = site + a["path"]
     canonical = site + story_path(a)
     logo = site + "/icon-512.png"
@@ -130,7 +130,7 @@ def build_story(a, *, site, name, owner, topic_name, fig_sizes, ga_id=None):
 
     # 1. cover: real photo, no text burned in (the text is HTML)
     page("cover",
-         f'<div class="brand"><amp-img src="{logo}" width="36" height="36" layout="fixed" alt=""></amp-img><span>{esc(name)}</span></div>'
+         f'<div class="brand"><amp-img src="/icon-512.png" width="36" height="36" layout="fixed" alt=""></amp-img><span>{esc(name)}</span></div>'
          f'<div animate-in="fade-in"><span class="kicker">{esc(topic_name)}</span><h1>{esc(title)}</h1>'
          f'<p class="credit">Photo: {esc(p["author"])} on Unsplash</p></div>',
          bg_img=bg, alt=p["alt"], cls="cover")
@@ -143,7 +143,7 @@ def build_story(a, *, site, name, owner, topic_name, fig_sizes, ga_id=None):
     if fig:
         fname, falt, fcap = fig
         w, h = fig_sizes.get(fname, (800, 450))
-        page("figure", f'<amp-img src="{site}/assets/img/{fname}.svg" width="{w}" height="{h}" layout="responsive" alt="{esc(falt)}"></amp-img>'
+        page("figure", f'<amp-img src="/assets/img/{fname}.svg" width="{w}" height="{h}" layout="responsive" alt="{esc(falt)}"></amp-img>'
                        f'<p>{esc(first_sentences(fcap, LIMIT))}</p>', cls="fig")
     # 4. FAQ from the guide
     for i, (q, ans) in enumerate(faq(a["body"])[:4]):
