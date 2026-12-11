@@ -19,6 +19,7 @@ from pathlib import Path
 import markdown
 
 import covers
+import photos
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -766,10 +767,9 @@ def article_page(a, all_arts):
         "author": {"@type": "Person", "@id": SITE + "/about/#owner", "name": OWNER, "url": SITE + "/about/"},
         "publisher": {"@id": SITE + "/#org"},
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url(a["path"]),
-                             "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + a["cover"] + "-16x9.jpg", "width": 1200, "height": 675}},
+                             "primaryImageOfPage": image_obj(a, SITE + a["cover"] + "-16x9.jpg", 1200, 675)},
         # text-free images (Google: no text in schema/og:image; Discover: 16:9, >= 1200 px wide)
-        "image": [{"@type": "ImageObject", "url": f"{SITE}{a['cover']}-{n}.jpg", "width": w, "height": h}
-                  for n, (w, h) in covers.SHARE_SIZES.items()],
+        "image": [image_obj(a, f"{SITE}{a['cover']}-{n}.jpg", w, h) for n, (w, h) in covers.SHARE_SIZES.items()],
         "inLanguage": "en-US",
         "about": topic_name,
     }
@@ -781,11 +781,16 @@ def article_page(a, all_arts):
     schemas = [org_schema(), crumbs_schema(items), art_schema]
     if faq:
         schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
-    cover_alt = covers.cover_alt(a, {k: v[0] for k, v in TOPICS.items()})
+    cover_alt = a["photo"]["alt"] if a.get("photo") else covers.cover_alt(a, {k: v[0] for k, v in TOPICS.items()})
+    caption = ""
+    if a.get("photo"):
+        page, user = photos.credit(a["photo"])
+        caption = (f'<figcaption>Photo: <a href="{user}?utm_source=pawsomeplan&amp;utm_medium=referral" rel="noopener">{esc(a["photo"]["author"])}</a>'
+                   f' on <a href="{page}?utm_source=pawsomeplan&amp;utm_medium=referral" rel="noopener">Unsplash</a></figcaption>')
     srcset = f'{a["cover"]}-640.webp 640w, {a["cover"]}-1200.webp 1200w'
     sizes = "(max-width: 760px) calc(100vw - 2.5rem), 720px"
     cover_html = (f'<figure class="cover"><img src="{a["cover"]}-1200.webp" srcset="{srcset}" sizes="{sizes}" '
-                  f'alt="{esc(cover_alt)}" width="1200" height="675" fetchpriority="high" decoding="async"></figure>')
+                  f'alt="{esc(cover_alt)}" width="1200" height="675" fetchpriority="high" decoding="async">{caption}</figure>')
     preload = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset}" imagesizes="{sizes}" fetchpriority="high">\n'
     preload += (f'<meta property="article:published_time" content="{a["published"]}">\n'
                 f'<meta property="article:modified_time" content="{a["updated"]}">\n'
@@ -810,7 +815,7 @@ def article_page(a, all_arts):
   </div>
 </article>"""
     return layout(path=a["path"], title=a["seo_title"], description=a["description"], body=body, schema=schemas, og_type="article",
-                  extra_head=preload, og_image=(a["cover"] + "-16x9.jpg", 675, covers.share_alt(a)))
+                  extra_head=preload, og_image=(a["cover"] + "-16x9.jpg", 675, a["photo"]["alt"] if a.get("photo") else covers.share_alt(a)))
 
 
 # ---------------------------------------------------------------- tools
@@ -1087,6 +1092,19 @@ def build_llms(arts):
     (OUT / "llms.txt").write_text(txt, encoding="utf-8")
 
 
+PHOTOS = photos.load(SRC)
+
+
+def image_obj(a, url, w, h):
+    o = {"@type": "ImageObject", "url": url, "width": w, "height": h}
+    p = a.get("photo")
+    if p:
+        page, user = photos.credit(p)
+        o.update({"creditText": f"{p['author']} / Unsplash", "creator": {"@type": "Person", "name": p["author"], "url": user},
+                  "license": photos.LICENSE, "acquireLicensePage": page, "copyrightNotice": p["author"]})
+    return o
+
+
 def build_feed(arts):
     """RSS 2.0 feed of the guides (newest first). Linked from every page head; used by feed readers
     and by Google's follow feature. One feed for the whole site, as Google recommends."""
@@ -1147,6 +1165,9 @@ def main():
     arts = load_articles()
     for a in arts:  # draws a cover only when it is missing (new guide or new cover text)
         a["cover"] = covers.ensure_cover(a, {k: v[0] for k, v in TOPICS.items()}, SRC / "static")
+        if a["slug"] in PHOTOS:  # a real photo replaces the drawn cover on the site (the drawing stays for social posts)
+            a["photo"] = PHOTOS[a["slug"]]
+            a["cover"] = photos.ensure_photo(a["slug"], a["photo"], SRC / "static")
     shutil.copytree(SRC / "static", OUT, dirs_exist_ok=True)
     build_figures()
     for a in arts:
