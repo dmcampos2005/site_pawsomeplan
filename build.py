@@ -20,6 +20,7 @@ import markdown
 
 import covers
 import photos
+import stories
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -30,6 +31,7 @@ TAGLINE = "Dog training guides and tools, built on what vets and shelters recomm
 EMAIL = os.environ.get("SITE_EMAIL", "hello@pawsomeplan.com")  # set SITE_EMAIL to publish another contact address
 OWNER = "Douglas Maxwell"
 BUILD_DATE = date.today().isoformat()
+GA_ID_GA4 = "G-YSD6NS7D6J"  # GA4 measurement ID, used by amp-analytics in the Web Stories (AMP cannot load GTM)
 GA_ID = "GTM-N27QP5J5"  # Google tag ID from Google Analytics; empty = no analytics
 # ga.js sets up dataLayer and loads the Google tag after the page has loaded,
 # so analytics never blocks rendering (PageSpeed: render-blocking + unused JS).
@@ -218,6 +220,7 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
       <div><h2>About</h2><ul>
         <li><a href="/about/">About us</a></li>
         <li><a href="/editorial-policy/">How we research</a></li>
+        <li><a href="/stories/">Web Stories</a></li>
         <li><a href="/contact/">Contact</a></li>
         <li><a href="/privacy-policy/">Privacy policy</a></li>
         <li><a href="/terms/">Terms of use</a></li>
@@ -795,6 +798,8 @@ def article_page(a, all_arts):
     preload += (f'<meta property="article:published_time" content="{a["published"]}">\n'
                 f'<meta property="article:modified_time" content="{a["updated"]}">\n'
                 f'<meta property="article:section" content="{esc(topic_name)}">\n')
+    story_link = (f'<p class="story-link"><a href="{stories.story_path(a)}">See this guide as a Web Story</a> (1-minute swipe-through)</p>'
+                  if a.get("photo") else "")
     published_html = (f'<span>Published <time datetime="{a["published"]}">{human_date(a["published"])}</time></span>'
                       if a["published"] != a["updated"] else "")
     body = f"""{crumbs_html(items)}
@@ -807,7 +812,7 @@ def article_page(a, all_arts):
   </header>
   <div class="wrap article-grid">
     <div class="prose">
-      <div class="short-answer"><h2>Short answer</h2><p>{short}</p></div>
+      <div class="short-answer"><h2>Short answer</h2><p>{short}</p>{story_link}</div>
       {body_html}
       <section class="related" aria-label="Related guides"><h2 style="margin-top:0">Keep reading</h2><ul>{rel_html}</ul></section>
     </div>
@@ -1132,6 +1137,33 @@ def build_feed(arts):
         f"{items}</channel></rss>\n", encoding="utf-8")
 
 
+def build_stories(arts):
+    """One AMP Web Story per guide that has a real photo (/stories/<slug>/) plus the /stories/ landing page.
+    Returns the paths for the sitemap. A guide without a photo gets no story (the build warns)."""
+    done = []
+    for a in arts:
+        if not a.get("photo"):
+            print(f"WARNING: {a['slug']} has no photo in src/photos.json, so it has no Web Story")
+            continue
+        write(stories.story_path(a), stories.build_story(a, site=SITE, name=NAME, owner=OWNER, topic_name=TOPICS[a["topic"]][0],
+                                                         fig_sizes=FIG_SIZES, ga_id=GA_ID_GA4))
+        done.append(a)
+    if not done:
+        return []
+    order = sorted(done, key=lambda a: (a["published"], a["updated"]), reverse=True)
+    lis = "".join(
+        f'<li><a href="{stories.story_path(a)}"><img src="{a["cover"]}-3x4.jpg" alt="" width="960" height="1280" loading="lazy" decoding="async">'
+        f'<span>{esc(a["title"])}</span></a></li>' for a in order)
+    items = [("Home", "/"), ("Web Stories", "/stories/")]
+    coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "PawsomePlan Web Stories", "url": page_url("/stories/"),
+            "hasPart": [{"@type": "Article", "headline": a["title"], "url": page_url(stories.story_path(a))} for a in order]}
+    write("/stories/", layout(path="/stories/", title="Dog Training Web Stories | PawsomePlan",
+                              description="Quick, swipeable versions of our dog training guides: the short answer, one chart and the common questions, with a link to each full guide.",
+                              body=f'{crumbs_html(items)}<div class="wrap page"><h1>Web Stories</h1><p class="lede">Each story is a one-minute summary of a guide: the short answer, one chart and the most common questions. The full guide has the steps and sources.</p><ul class="stories">{lis}</ul></div>',
+                              schema=[org_schema(), crumbs_schema(items), coll]))
+    return ["/stories/"] + [stories.story_path(a) for a in done]
+
+
 def build_technical(paths, lastmods):
     def video_tags(p):
         return "".join(
@@ -1167,7 +1199,7 @@ def main():
         a["cover"] = covers.ensure_cover(a, {k: v[0] for k, v in TOPICS.items()}, SRC / "static")
         if a["slug"] in PHOTOS:  # a real photo replaces the drawn cover on the site (the drawing stays for social posts)
             a["photo"] = PHOTOS[a["slug"]]
-            a["cover"] = photos.ensure_photo(a["slug"], a["photo"], SRC / "static")
+            a["cover"] = photos.ensure_portrait(a["slug"], a["photo"], SRC / "static")  # also the Web Story crops
     shutil.copytree(SRC / "static", OUT, dirs_exist_ok=True)
     build_figures()
     for a in arts:
@@ -1187,6 +1219,13 @@ def main():
     for k in TOPICS:
         if any(a["topic"] == k for a in arts):
             lastmods[f"/topics/{k}/"] = newest([a for a in arts if a["topic"] == k])
+    story_paths = build_stories(arts)
+    paths += story_paths
+    for a in arts:
+        if stories.story_path(a) in story_paths:
+            lastmods[stories.story_path(a)] = a["updated"]
+    if story_paths:
+        lastmods["/stories/"] = newest([a for a in arts if a.get("photo")])
     build_llms(arts)
     build_feed(arts)
     build_technical(paths, lastmods)

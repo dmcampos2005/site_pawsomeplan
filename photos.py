@@ -62,3 +62,22 @@ def ensure_photo(slug, p, static_dir):
         for n, (w, h) in SIZES.items():
             _crop(img, w, h, p["focus"]).save(d / f"{base}-{n}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
     return f"/assets/img/photos/{base}"
+
+
+PORTRAIT = {"3x4": (960, 1280), "9x16": (720, 1280)}  # Web Story poster (3:4, >= 640x853) and full-bleed page background
+
+
+def ensure_portrait(slug, p, static_dir):
+    """Portrait crops for the guide's Web Story, made only when missing (same <slug>-<hash> base as ensure_photo)."""
+    base = ensure_photo(slug, p, static_dir)
+    d = Path(static_dir) / base.lstrip("/").rsplit("/", 1)[0]
+    name = base.rsplit("/", 1)[1]
+    files = {n: d / f"{name}-{n}.jpg" for n in PORTRAIT}
+    if not all(f.exists() for f in files.values()):
+        from PIL import Image
+        url = f"https://images.unsplash.com/photo-{p['cdn']}?w=2400&fm=jpg&q=90"
+        with urllib.request.urlopen(url, timeout=60) as r:
+            img = Image.open(io.BytesIO(r.read())).convert("RGB")
+        for n, (w, h) in PORTRAIT.items():
+            _crop(img, w, h, p["focus"]).save(files[n], "JPEG", quality=84, optimize=True, progressive=True)
+    return base

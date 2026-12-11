@@ -211,3 +211,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .cover img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
 .cover figcaption { margin-top: .4rem; font-size: .8rem; color: var(--ink-2); }
 .cover figcaption a { color: inherit; }
+.story-link { margin: .75rem 0 0; font-size: .95rem; }
+.stories { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem; }
+.stories a { display: block; text-decoration: none; color: inherit; font-weight: 600; line-height: 1.25; }
+.stories img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; margin-bottom: .5rem; }
