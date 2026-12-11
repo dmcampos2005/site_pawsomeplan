@@ -1,5 +1,5 @@
 """Web Stories (AMP) for the guides: one story per guide at /stories/<slug>/, built from text the guide
-already has (title, `short`, its first figure and the FAQ). Nothing is written by hand, so every new guide
+already has (title, card, problem, `short`, its first table and the FAQ). Nothing is written by hand, so every new guide
 gets its story on the next build. Google's rules followed here (Search Central, Web Stories best practices):
 valid AMP, self-canonical, indexable and in the sitemap, ~280 characters max per page, no text in the
 poster, poster-portrait-src 3:4 >= 640x853, publisher-logo-src square >= 96x96, title < 90 characters,
@@ -149,7 +149,7 @@ def first_table(body, limit=LIMIT):
 
 def accent(text):
     """Escape a heading and set its last word in the accent style (italic serif, brand color)."""
-    m = re.match(r"^(.*?)(\S+?)([?!.:]?)$", text.strip())
+    m = re.match(r"^(.*?)([^\s”\"]+?)([?!.:]?[”\"]?)$", text.strip())
     if not m:
         return esc(text)
     return f"{esc(m.group(1))}<em>{esc(m.group(2))}</em>{esc(m.group(3))}"
@@ -213,13 +213,7 @@ def build_story(a, *, site, name, owner, topic_name, fig_sizes, logo_svg, ga_id=
         dl = f'<div class="hd"><span>{esc(h_a)}</span><span>{esc(h_b)}</span></div>' + "".join(
             f'<div animate-in="fade-in" animate-in-delay="{0.3 + 0.15 * i:.2f}s"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for i, (k, v) in enumerate(rows))
         page("table", lbl("Quick guide") + (h2(th) if th else "") + f"<dl>{dl}</dl>", paper=True)
-    # 5. the guide's own figure (original SVG) with its caption
-    fig = first_figure(a["body"])
-    if fig:
-        fname, falt, fcap = fig
-        w, h = fig_sizes.get(fname, (800, 450))
-        page("figure", lbl("At a glance") + f'<div class="figcard" animate-in="fade-in"><amp-img src="/assets/img/{fname}.svg" width="{w}" height="{h}" '
-                       f'layout="responsive" alt="{esc(falt)}"></amp-img></div>' + txt(first_sentences(fcap, 200)))
+    # (the guide's SVG figures are landscape with small labels: unreadable on a phone story, so they stay in the guide)
     # 6. FAQ from the guide (3 at most), alternating paper and dark
     for i, (q, ans) in enumerate(faq(a["body"])[:3]):
         page(f"faq-{i + 1}", lbl("Q&A") + h2(q) + txt(ans), paper=(i % 2 == 1))
