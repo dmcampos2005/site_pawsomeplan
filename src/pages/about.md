@@ -12,11 +12,11 @@ Most owners searching for help are tired and short on time: a puppy that bites, 
 
 ## Who we are
 
-PawsomePlan is an independent publisher run by {{OWNER}}. We are not veterinarians or certified trainers, and we don't pretend to be. That is why every guide is built on published sources from veterinary schools, the American Veterinary Medical Association, the ASPCA, humane societies and the American Kennel Club, and links to them so you can check the original.
+PawsomePlan is an independent publisher run by {{OWNER}}. We are not veterinarians. Our guides are reviewed by a professional dog trainer with 20 years of experience in California, who prefers not to be named. Every guide is built on published sources from veterinary schools, the American Veterinary Medical Association, the ASPCA, humane societies and the American Kennel Club, and links to them so you can check the original.
 
 ## How the guides are made
 
-We research each topic from those sources, draft the guide with the help of AI writing tools, and then a person reviews every page for accuracy, clarity and safety before it goes live. We update guides when sources change. You can read the full process in our [editorial policy](/editorial-policy/).
+We research each topic from those sources, draft the guide with the help of AI writing tools, and then every page is reviewed for accuracy, clarity and safety before it goes live, including a check by our dog trainer that the training steps match how they work with real dogs. We update guides when sources change. You can read the full process in our [editorial policy](/editorial-policy/).
 
 ## Our tools
 

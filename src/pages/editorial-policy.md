@@ -23,7 +23,7 @@ We recommend reward-based methods. We don't recommend shock, prong or choke coll
 
 ## How we use AI
 
-We use AI writing tools to help with research summaries and first drafts. A person reviews every page before publication: checking claims against the cited sources, removing anything unsupported, and making sure safety advice is clear. AI never publishes on its own.
+We use AI writing tools to help with research summaries and first drafts. A person reviews every page before publication: checking claims against the cited sources, removing anything unsupported, and making sure safety advice is clear. A professional dog trainer with 20 years of experience in California, who prefers not to be named, also reviews the training steps in each guide. AI never publishes on its own.
 
 ## Health and safety
 
