@@ -16,6 +16,7 @@ https://:version.pawsomeplan.pages.dev/*
 /stories/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src https://cdn.ampproject.org; style-src 'self' 'unsafe-inline' https://cdn.ampproject.org; img-src 'self' data: https://pawsomeplan.com https://cdn.ampproject.org; font-src 'self' https://pawsomeplan.com; connect-src 'self' https://cdn.ampproject.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://cdn.ampproject.org; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Access-Control-Allow-Origin: *
 
 /assets/fonts/*
   Access-Control-Allow-Origin: *
