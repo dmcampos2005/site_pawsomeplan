@@ -26,7 +26,7 @@ BOILER = ('<style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,e
 CSS = """@font-face{font-family:"Bricolage";src:url("SITE/assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
 amp-story{font-family:"Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1e2a33}
 .shade{background:linear-gradient(180deg,rgba(14,28,22,.55) 0%,rgba(14,28,22,0) 28%,rgba(14,28,22,0) 45%,rgba(14,28,22,.9) 100%)}
-.cover{padding:8% 7% 12%;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.cover{padding:8% 7% 12%;align-content:space-between;color:#fff}
 .brand{display:flex;align-items:center;gap:.5em;font-weight:700;font-size:1.05em;letter-spacing:.01em}
 .brand amp-img{border-radius:8px}
 .kicker{display:inline-block;background:#d6e85a;color:#1e2a33;font-weight:700;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;padding:.35em .7em;border-radius:6px;margin:0 0 .8em}
@@ -34,16 +34,16 @@ h1{font-size:2.1em;line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01
 h2{font-size:1.55em;line-height:1.15;margin:0 0 .6em;font-weight:800}
 p{font-size:1.18em;line-height:1.42;margin:0}
 .credit{font-size:.7em;opacity:.85;margin-top:1.2em}
-.text{padding:14% 8% 14%;display:flex;flex-direction:column;justify-content:center}
+.text{padding:14% 8% 14%;align-content:center}
 .green{background:#2e6b4e;color:#fff}
 .paper{background:#f4f6f5;color:#1e2a33}
 .lime{background:#eef4b9;color:#1e2a33}
 .paper .kicker,.lime .kicker{background:#2e6b4e;color:#fff}
-.fig{padding:12% 6%;display:flex;flex-direction:column;justify-content:center;background:#fff}
+.fig{padding:12% 6%;align-content:center;background:#fff}
 .fig p{font-size:1em;margin-top:1em}
-.card{background:#fff;color:#1e2a33;border-radius:16px;padding:7%;margin:0 6% 30%;align-self:end}
+.card{background:#fff;color:#1e2a33;border-radius:16px;padding:7%;margin:0 6% 30%}
 .card p{font-size:1.05em}
-.end{display:flex;flex-direction:column;justify-content:flex-end}
+.end{align-content:end}
 .num{font-size:.9em;opacity:.8;margin-top:1.4em}"""
 
 
