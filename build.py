@@ -1146,7 +1146,7 @@ def build_stories(arts):
             print(f"WARNING: {a['slug']} has no photo in src/photos.json, so it has no Web Story")
             continue
         write(stories.story_path(a), stories.build_story(a, site=SITE, name=NAME, owner=OWNER, topic_name=TOPICS[a["topic"]][0],
-                                                         fig_sizes=FIG_SIZES, ga_id=GA_ID_GA4))
+                                                         fig_sizes=FIG_SIZES, logo_svg=LOGO, ga_id=GA_ID_GA4))
         done.append(a)
     if not done:
         return []
