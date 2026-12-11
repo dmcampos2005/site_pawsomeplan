@@ -14,7 +14,7 @@ Fontes de volume (buscas/mês nos EUA): UB = Ubersuggest (volume·SD), coletado 
 | 9 | Treino de comportamento: quando treinar sozinho e quando buscar ajuda | dog behavior training | – | 3.600 | – | – | aggression | publicado 2026-12-08 (dog-behavior-training) |
 | 10 | Comportamento canino: o que cada sinal significa | dog behavior | – | 4.400 | – | – | aggression | publicado 2026-12-09 (dog-behavior) |
 | 31 | Como treinar o cão com ansiedade de separação (pilar; cobre também 'treatment for'/'how to help') | how to train a dog with separation anxiety | train dog separation anxiety 27.100·18; treatment for dog separation anxiety 14.800·12; how to help with dog separation anxiety 5.400·30 | – | – | – | anxiety | publicado 2026-12-10 (dog-separation-anxiety-training) |
-| 32 | Ansiedade de separação na caixa de transporte | dog separation anxiety in crate | dog separation anxiety crate 4.400·23; dog separation anxiety in crate 2.400·18 | – | – | – | anxiety | pendente |
+| 32 | Ansiedade de separação na caixa de transporte | dog separation anxiety in crate | dog separation anxiety crate 4.400·23; dog separation anxiety in crate 2.400·18 | – | – | – | anxiety | publicado 2026-12-11 (dog-separation-anxiety-crate) |
 | 25 | Filhote chorando na caixa à noite | puppy crying in crate at night | 1.600·15; how to stop… 210·27; what to do when… 140·22; …after potty 40·15 | 1.600 | – | – | crate | pendente |
 | 20 | Como fazer o cão parar de pular nas pessoas | how to stop dog jumping on people | 2.400·26 | 2.900 | – | – | training | pendente |
 | 21 | Treino de chamada (vir quando chamado) | dog recall training | 2.900·26 | 2.900 | – | – | training | pendente |

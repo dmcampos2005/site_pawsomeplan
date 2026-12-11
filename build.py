@@ -683,7 +683,29 @@ def fig_alone_ladder():
     return svg_wrap(w, h, "Staircase of practice absences from 1 to 2 seconds up to 90 minutes and a first four-hour test", "".join(g))
 
 
+def fig_crate_check():
+    w, h = 820, 430
+    cols = [("Settles", "#cfe3d8", ["Lies down within minutes", "Works on a food toy", "Naps or rests"], "Crate can stay in the plan"),
+            ("Fusses after settling", "#eef4b9", ["Quiet at first", "Barks or whines later", "Wants out to pee"], "Check boredom, hunger, potty"),
+            ("Panics", "#f2d4c3", ["Heavy panting, drooling", "Bites or claws the door", "Nonstop howling, won't eat"], "Stop crating: gated room or pen")]
+    g = ['<text x="60" y="34" class="h">Film your dog in the crate: what are you seeing?</text>',
+         '<text x="60" y="55" class="q">Record the first 30 to 40 minutes alone. Based on ASPCA, AKC and AAHA guidance.</text>']
+    bw, gap, y = 226, 20, 80
+    for i, (name, col, items, act) in enumerate(cols):
+        x = 60 + i * (bw + gap)
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="230" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="{x+bw/2}" y="{y+34}" text-anchor="middle" style="font-weight:700;font-size:18px">{esc(name)}</text>')
+        for j, it in enumerate(items):
+            g.append(f'<text x="{x+bw/2}" y="{y+82+j*30}" text-anchor="middle" style="font-size:14px">{esc(it)}</text>')
+        fill = "#8a3b12" if i == 2 else "#1e2a33"
+        g.append(f'<rect x="{x}" y="{y+250}" width="{bw}" height="44" rx="10" fill="{fill}"/>')
+        g.append(f'<text x="{x+bw/2}" y="{y+278}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:13.5px">{esc(act)}</text>')
+    g.append('<text x="60" y="414" class="q" style="fill:#8a3b12">Crying that starts within minutes of going in points to stress, not boredom (AKC).</text>')
+    return svg_wrap(w, h, "Three columns: dog settles, dog fusses after settling, dog panics in the crate, with what to do for each", "".join(g))
+
+
 FIGURES = {
+    "crate-check": fig_crate_check,
     "alone-time-ladder": fig_alone_ladder,
     "body-signals": fig_body_signals,
     "who-to-call": fig_who_to_call,
