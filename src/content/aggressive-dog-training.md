@@ -6,7 +6,7 @@ cover_icon: ladder
 topic: aggression
 order: 1
 published: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 problem: My dog growls, snaps or has bitten
 card: Safety first, then find the trigger and change how your dog feels about it.
 short: Start with a vet check, because pain is a common hidden cause. Then manage the situations that trigger the aggression so it stops being rehearsed, learn your dog's early warning signs, and use slow, reward-based desensitization with a qualified professional. Never punish growling: it removes the warning, not the fear.
@@ -31,7 +31,15 @@ Veterinary behaviorists at [VCA Hospitals](https://vcahospitals.com/lancaster/kn
 - **Pain-related aggression:** a dog that snaps when touched in one spot may be hurting.
 - **Frustration or redirected aggression:** the dog is held back on leash or behind a gate and turns on whatever is closest.
 
-Breed does not explain aggression on its own. Genetics, early socialization, past experiences and health all play a part.
+Breed does not explain aggression on its own. Genetics, early socialization, past experiences and health all play a part. We look at the studies in [most aggressive dog breeds: what the research shows](/guides/most-aggressive-dog-breeds/).
+
+| Type | What it often looks like | First thing to do |
+|---|---|---|
+| Fear or defensive | Growling or snapping when cornered, handled or approached | Give space and find the distance where your dog stays calm |
+| Resource guarding | Stiffening or growling over food, toys, beds or a person | Feed in a separate room and pick up guarded items |
+| Territorial | Barking and lunging at the fence, window or door | Block views and keep the dog away from the door |
+| Pain-related | Snapping when touched in one spot, or a sudden change | Book a vet visit before any training |
+| Frustration or redirected | Turning on whatever is closest when held back | Avoid the setups: quieter walks, gates between dogs |
 
 ## Step 1: rule out pain
 

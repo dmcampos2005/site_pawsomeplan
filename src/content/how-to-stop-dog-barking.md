@@ -5,7 +5,7 @@ description: Dog training for barking that works: the six reasons dogs bark, how
 topic: barking
 order: 3
 published: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-11
 problem: My dog barks at everything
 card: Figure out which kind of barking it is, then teach a better way to get the same result.
 short: Barking always has a reason: alerting, fear, boredom, frustration, excitement or asking for attention. Keep a short barking diary to find the pattern, remove what the barking earns (attention, a view of the street), meet your dog's exercise and enrichment needs, and reward a quiet alternative such as going to a mat. Avoid shock and spray collars.
@@ -38,7 +38,7 @@ Most dogs have one or two main types of barking. Once you know yours, the fix ge
 | Excitement or play | High-pitched barking before walks or during play | Calm routines, pause the fun until your dog is quiet |
 | Frustration | Barks when held back by a leash, gate or fence | Teach patience in small steps; manage the barrier |
 
-Barking when left alone, especially with pacing, drooling or destruction, can be a sign of separation-related distress. That needs its own plan, and your vet is a good first call.
+Barking when left alone, especially with pacing, drooling or destruction, can be a sign of separation-related distress. That needs its own plan, and your vet is a good first call. Our guide on [how to train a dog with separation anxiety](/guides/dog-separation-anxiety-training/) walks through it.
 
 ## Step 3: stop rewarding the bark
 

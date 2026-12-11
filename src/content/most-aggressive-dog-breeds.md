@@ -6,7 +6,7 @@ cover_icon: chart
 topic: aggression
 order: 8
 published: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-11
 problem: I want to know if my dog's breed makes it aggressive
 card: Some breeds score higher in surveys, but breed explains little about any single dog.
 short: In the best-known owner survey, Dachshunds, Chihuahuas and Jack Russell Terriers showed the most aggression toward people, while retrievers and greyhounds showed the least. But dogs vary a lot within every breed, and large genetic studies find breed explains only about 9% of behavior. Socialization, pain, supervision and training matter far more.
@@ -15,19 +15,21 @@ related: aggressive-dog-training, reactive-dog-training, how-to-stop-puppy-bitin
 
 If you searched for a list of the most aggressive dog breeds, you probably expected big guard dogs at the top. The research says something different. In the largest owner survey on the topic, the breeds with the most aggression toward people were small ones: Dachshunds, Chihuahuas and Jack Russell Terriers.
 
-The bigger finding, though, is that breed tells you surprisingly little about the dog in front of you. This guide walks through what the studies found, why lists of "dangerous breeds" mislead, and what you can do whatever breed you live with.
+## Most aggressive dog breeds: the quick list
 
-## Which dog breeds are most aggressive, according to research?
-
-The study most often cited is [Duffy, Hsu and Serpell (2008)](https://www.csus.edu/indiv/m/merlinos/pdf/2008breeddifferences.pdf), published in *Applied Animal Behaviour Science*. The team used the C-BARQ, a standardized owner questionnaire, on two groups: about 1,500 dogs from breed clubs and about 3,800 dogs of 33 breeds from an online survey.
-
-Here is what stood out:
+These are the breeds that stood out in the best-known study, an owner survey by Duffy, Hsu and Serpell (2008):
 
 | Finding in Duffy, Hsu and Serpell (2008) | Breeds |
 |---|---|
 | Highest share of serious aggression toward strangers and owners | Dachshund, Chihuahua, Jack Russell Terrier |
 | More than 20% showed serious aggression toward unfamiliar dogs | Akita, Jack Russell Terrier, Pit Bull Terrier |
 | Lowest aggression toward both people and dogs | Golden Retriever, Labrador Retriever, Bernese Mountain Dog, Brittany Spaniel, Greyhound, Whippet |
+
+The bigger finding, though, is that breed tells you surprisingly little about the dog in front of you. This guide walks through what the studies found, why lists of "dangerous breeds" mislead, and what you can do whatever breed you live with.
+
+## How the breed study was done
+
+The study most often cited is [Duffy, Hsu and Serpell (2008)](https://www.csus.edu/indiv/m/merlinos/pdf/2008breeddifferences.pdf), published in *Applied Animal Behaviour Science*. The team used the C-BARQ, a standardized owner questionnaire, on two groups: about 1,500 dogs from breed clubs and about 3,800 dogs of 33 breeds from an online survey.
 
 Chihuahuas and Dachshunds were above average toward both people and other dogs, so the small breeds at the top of the list were not just snappy with strangers.
 

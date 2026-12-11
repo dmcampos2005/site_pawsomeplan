@@ -5,7 +5,7 @@ description: Why puppies bite hands, feet and clothes, what to do in the moment,
 topic: puppy
 order: 4
 published: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 problem: My puppy bites my hands and feet
 card: Puppy biting is play. Stop the game, redirect to a toy, and protect naps.
 short: Play biting is normal puppy behavior, not aggression. The moment teeth touch skin, stop the game and go still, then redirect to a toy and praise. Prevent the "wild" moments with enough sleep, chew toys and short play sessions. Most puppies mouth much less by eight to ten months old if biting never earns attention.
@@ -39,6 +39,15 @@ This short video from Pam's Dog Academy shows how to redirect mouthing with toys
 
 {{video:kk7Truce2OM|Prevent Puppy mouthing biting and licking}}
 
+## Normal play biting or something to watch?
+
+| Usually normal play | Worth asking a professional about |
+|---|---|
+| Loose, wiggly body and play bows | Stiff body or freezing before the bite |
+| Worse when overtired or overexcited, often in the evening | Growling while guarding food or toys |
+| Stops when play stops and a toy is offered | Biting when handled, or when you approach |
+| Fades as the puppy grows, by around eight to ten months | Getting harder or more frequent with age |
+
 ## A daily routine that prevents most biting
 
 - **Sleep:** young puppies need a lot of it. Plan naps in a crate or pen after play and walks.
@@ -65,7 +74,7 @@ Most puppies mouth much less by around eight to ten months, as long as biting ha
 
 ### Is my puppy aggressive if it bites a lot?
 
-Usually not. Play biting comes with a loose, wiggly body and play bows. A puppy that freezes, stares, growls and bites when you approach its food or a toy is showing something different, and it is worth getting professional advice early.
+Usually not. Play biting comes with a loose, wiggly body and play bows. A puppy that freezes, stares, growls and bites when you approach its food or a toy is showing something different, and it is worth getting professional advice early. Our [dog body language guide](/guides/dog-behavior/) shows the signals to watch.
 
 ### How do I stop my puppy from biting my feet when I walk?
 

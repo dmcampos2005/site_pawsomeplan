@@ -6,7 +6,7 @@ cover_icon: clipboard
 topic: aggression
 order: 9
 published: 2026-12-08
-updated: 2026-12-10
+updated: 2026-12-11
 problem: I don't know if I can fix my dog's behavior myself
 card: Sort the problem first: manners you can train, fear and aggression need a pro.
 short: Everyday manners like pulling, jumping, mouthing and basic house training are usually fine to work on yourself with rewards and consistency. Aggression, bites, separation anxiety, phobias, compulsive behavior or any sudden change need a vet check and a qualified behavior professional. Dog training is unregulated, so check credentials and methods before you hire anyone.
@@ -44,7 +44,7 @@ The ASPCA lists resource guarding, handling issues, separation anxiety and aggre
 
 - Growling, snapping or biting, or any bite that broke skin. Start with our [aggressive dog training guide](/guides/aggressive-dog-training/) for safety steps while you wait for an appointment.
 - Lunging and barking at dogs or people on walks that gets worse over time. The [reactive dog guide](/guides/reactive-dog-training/) explains the distance-based approach a pro will likely use.
-- Panic when left alone: howling, drooling, destroying doors or windows, or accidents only when you are gone.
+- Panic when left alone: howling, drooling, destroying doors or windows, or accidents only when you are gone. Our [separation anxiety training guide](/guides/dog-separation-anxiety-training/) shows what you can start at home while you wait for help.
 - Strong fears or phobias, such as thunderstorms, fireworks or strangers.
 - Repetitive behaviors like tail chasing, flank sucking or licking until the skin is raw.
 - Any behavior that changed suddenly, especially in an older dog.

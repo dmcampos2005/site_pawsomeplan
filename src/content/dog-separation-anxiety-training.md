@@ -7,7 +7,7 @@ cover_icon: anxiety
 topic: anxiety
 order: 31
 published: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 problem: My dog panics every time I leave the house
 card: Start with absences so short your dog never panics, then build time slowly.
 short: You train a dog with separation anxiety by practicing absences so short that your dog stays calm, then lengthening them in small steps while making your departure cues boring. During training, avoid leaving your dog alone longer than it can handle. Never punish, and see your vet, because many dogs improve faster with anti-anxiety medication.
@@ -56,7 +56,7 @@ This is the core of the work. Professionals call it desensitization and counterc
 
 Start at an inside door, like the bathroom. Step through it and close it for one or two seconds, then come back calmly. The BC SPCA's version builds up in 5 to 15 second steps until you can be behind a closed door for about 10 minutes. Wait a few minutes between repetitions so your dog is fully relaxed before you go again.
 
-Watch for stress signals: panting, yawning, drooling, trembling, pacing or wide pupils. The ASPCA's rule is simple: if you see them, back up and shorten the absence.
+Watch for stress signals: panting, yawning, drooling, trembling, pacing or wide pupils. Our [dog body language guide](/guides/dog-behavior/) shows what they look like. The ASPCA's rule is simple: if you see them, back up and shorten the absence.
 
 Trainer Emily Larlham (Kikopup) shows how to build calm, duration and distance with rewards before adding real alone time:
 
@@ -69,6 +69,15 @@ Repeat the process at the exit door. Step out for a few seconds and come back. S
 ### Week 4 and beyond: the 40-minute mark
 
 According to the ASPCA, most anxious reactions happen within the first 40 minutes. Once your dog handles 40 minutes calmly, you can add time in 5-minute steps, then 15-minute steps. A dog that copes with 90 minutes alone can usually handle four to eight hours; the ASPCA suggests testing four hours first.
+
+### The plan at a glance
+
+| Stage | Where you practice | Absences to build up to | Move on when |
+|---|---|---|---|
+| Week 1 | An inside door, such as the bathroom | 1 to 2 seconds, growing in small steps to about 10 minutes | Your dog stays relaxed behind the closed door |
+| Weeks 2 to 3 | The front door | A few seconds, then 30 seconds, 1 minute and several minutes | No panting, pacing or whining on camera |
+| Week 4 and beyond | Leaving the house | Up to 40 minutes, then 5-minute steps, then 15-minute steps | Your dog copes calmly with 90 minutes |
+| First long test | Leaving for real | Four hours, as the ASPCA suggests | Your dog was calm at every earlier step |
 
 How fast you get there depends on practice. The ASPCA says progress can come within a few weeks if you run several sessions a day on weekends and two a day on workdays. Many dogs take longer. On bad days, go back a step.
 

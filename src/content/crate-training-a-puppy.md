@@ -5,7 +5,7 @@ description: How long crate training a puppy takes, how to pick the right crate 
 topic: crate
 order: 7
 published: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 problem: My puppy cries in the crate
 card: Make the crate a place your puppy chooses: small steps, good things inside, never punishment.
 short: Pick a crate your dog can stand up, turn around and lie down in, put it where the family spends time, and introduce it with treats and meals so your puppy goes in by choice. Close the door for seconds, then minutes, while you stay nearby. Never use it as punishment, and keep crate time short: puppies under four months can't hold their urine for long.
@@ -69,7 +69,7 @@ For adult dogs, the Edmonton Humane Society suggests that a dog ideally isn't cr
 - Leaving collars with tags on inside the crate, where they can catch.
 - Crating a dog for most of the day.
 - Moving too fast after a good first day.
-- Forcing a panicking dog into the crate. If your dog drools, pants hard, or tries to escape, stop and talk to your vet or a behavior professional: that may be separation distress, not a crate problem.
+- Forcing a panicking dog into the crate. If your dog drools, pants hard, or tries to escape, stop and talk to your vet or a behavior professional: that may be separation distress, not a crate problem. Our [separation anxiety training plan](/guides/dog-separation-anxiety-training/) explains the signs and the step-by-step fix.
 
 ## Frequently asked questions
 

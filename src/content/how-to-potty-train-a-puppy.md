@@ -5,7 +5,7 @@ description: How to potty train (house train) a puppy or dog: how often to go ou
 topic: potty
 order: 6
 published: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-11
 problem: My puppy keeps peeing in the house
 card: Take your puppy out before it needs to go, reward outside, and supervise inside.
 short: Take your puppy out on a schedule (after waking, eating, playing and napping, and at least every few hours), go to the same spot, and reward the moment they finish. Supervise or confine your puppy indoors so accidents can't happen unseen, clean accidents with an enzyme cleaner, and never punish. A rough guide is that puppies can hold it for their age in months plus one hour.
@@ -21,6 +21,14 @@ Potty training, house training and toilet training all mean the same thing, and 
 The [American Kennel Club](https://www.akc.org/expert-advice/training/potty-training-puppy-tips/) uses a simple rule of thumb: a puppy can hold its bladder for about its age in months plus one, in hours. [PetMD](https://petmd.com/dog/training/evr_dg_how-to-potty-train-your-dog) adds that this is only an estimate: playing, eating, drinking and training can all make a puppy need to go sooner.
 
 {{figure:bladder-hours|Bar chart showing a 2-month-old puppy can wait about 3 hours, rising to about 7 hours at 6 months|Treat these as upper limits while your puppy is awake, not targets.}}
+
+| Puppy's age | About how long it can hold it (age in months + 1) |
+|---|---|
+| 2 months | Up to about 3 hours |
+| 3 months | Up to about 4 hours |
+| 4 months | Up to about 5 hours |
+| 5 months | Up to about 6 hours |
+| 6 months | Up to about 7 hours |
 
 Small breeds have smaller bladders and often need more frequent breaks.
 

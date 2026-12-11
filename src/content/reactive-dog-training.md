@@ -5,7 +5,7 @@ description: What a reactive dog is, why distance matters more than commands, an
 topic: aggression
 order: 2
 published: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 problem: My dog lunges and barks at other dogs on walks
 card: Find the distance where your dog can still think, and train there.
 short: A reactive dog overreacts to everyday things like other dogs, people or bikes, usually out of fear or frustration. Train at a distance where your dog notices the trigger but can still eat and listen, pair the trigger with treats, avoid stacking stressful events, and only move closer as your dog relaxes.
@@ -33,6 +33,13 @@ Distance, duration and intensity all change how your dog copes. [Battersea](http
 The [American Kennel Club](https://www.akc.org/expert-advice/training/how-to-avoid-trigger-stacking-in-dogs/) explains **trigger stacking**: several stressful events close together, such as a loud truck, then a jogger, then a barking dog, can push your dog over threshold and cause a big reaction to something small. If your dog had a hard morning, keep the afternoon walk short and quiet.
 
 ## A four-week starter plan
+
+| Week | Goal | What you do |
+|---|---|---|
+| 1 | Stop the bad rehearsals | Quiet routes, harness, trigger diary, practice the U-turn at home |
+| 2 | Change how the trigger feels | At a safe distance: dog looks at trigger, you mark and treat |
+| 3 | Give your dog a job | Ask for a hand target, sit or walk away once your dog checks in |
+| 4 | Close the gap slowly | Move closer only while your dog stays loose and keeps eating |
 
 ### Week 1: management and a trigger diary
 
@@ -83,7 +90,7 @@ Many reactive dogs become much calmer and can walk past triggers at reasonable d
 
 ### Is reactivity the same as aggression?
 
-No. Reactivity is an overreaction to a normal situation, often driven by fear or frustration. It can escalate into aggression, which is why early training matters.
+No. Reactivity is an overreaction to a normal situation, often driven by fear or frustration. It can escalate into aggression, which is why early training matters. Breed plays a smaller part than most people think, as the research in our [most aggressive dog breeds guide](/guides/most-aggressive-dog-breeds/) shows.
 
 ### Should I take my reactive dog to the dog park?
 

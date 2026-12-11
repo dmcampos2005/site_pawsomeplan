@@ -6,7 +6,7 @@ cover_icon: face
 topic: aggression
 order: 10
 published: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 problem: I can't tell what my dog is trying to tell me
 card: Read ears, eyes, mouth, tail and body together, and treat stress signals as a request for space.
 short: Dogs talk mostly with their bodies. A loose, wiggly dog with soft eyes is relaxed, while a lowered body, tucked tail, lip licking, yawning or whale eye usually means stress. A stiff, still body with a hard stare is a warning. No single signal tells the whole story, so read the whole dog and the situation.
@@ -19,7 +19,7 @@ Your dog is talking to you all day. Most of it happens without a sound: a slight
 
 Every major source on canine body language says the same thing. The American Kennel Club puts it bluntly: ["No dog body language signal tells the whole story."](https://www.akc.org/expert-advice/training/how-to-read-dog-body-language/) A wagging tail on a dog with a stiff body, raised hackles and hard eyes means something very different from the same wag on a dog wiggling from nose to tail.
 
-Context matters too. Panting after a run is normal; panting in a cool room while someone reaches for the nail clippers is not. Breed changes the baseline. The [ASPCA](https://www.aspcapro.org/resource/canine-body-language-tips) notes that Chow Chows and Shih Tzus carry their tails curled up, while sighthounds carry theirs low and slightly tucked, so learn what "neutral" looks like for your own dog first.
+Context matters too. Panting after a run is normal; panting in a cool room while someone reaches for the nail clippers is not. Breed changes the baseline. The [ASPCA](https://www.aspcapro.org/resource/canine-body-language-tips) notes that Chow Chows and Shih Tzus carry their tails curled up, while sighthounds carry theirs low and slightly tucked, so learn what "neutral" looks like for your own dog first. Breed shapes body language more than it shapes aggression: see [most aggressive dog breeds: what the research shows](/guides/most-aggressive-dog-breeds/).
 
 {{figure:body-signals|Grid showing typical dog body language for ears, eyes, mouth, tail and body when a dog is relaxed, alert, stressed or giving a warning|A quick reference for the four states you'll see most. Based on ASPCA, AKC and PetMD guidance.}}
 
