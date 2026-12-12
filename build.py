@@ -150,7 +150,8 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
     canonical = page_url(path)
     nav_items = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if path.startswith(href) else ""}>{label}</a></li>' for href, label in NAV)
-    schemas = "".join(jsonld(s) for s in (schema or []))
+    meta_img = photo_metadata(body)
+    schemas = "".join(jsonld(s) for s in (schema or []) + ([meta_img] if meta_img else []))
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
     year = BUILD_DATE[:4]
     return f"""<!doctype html>
@@ -341,7 +342,7 @@ def render_shortcodes(text):
         vid_id, title = [p.strip() for p in m.group(1).split("|")]
         return (f'<div class="video" data-yt="{esc(vid_id)}" data-title="{esc(title)}">'
                 f'<button type="button" aria-label="Play video: {esc(title)}">'
-                f'<img src="https://i.ytimg.com/vi/{esc(vid_id)}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">'
+                f'<img src="https://i.ytimg.com/vi/{esc(vid_id)}/hqdefault.jpg" alt="Video thumbnail: {esc(title)}" width="480" height="360" loading="lazy">'
                 f'<span class="play">Play video</span></button></div>'
                 f'<p class="note">Video from a third-party channel on YouTube. It loads from youtube-nocookie.com only after you press play.</p>')
 
@@ -1109,10 +1110,33 @@ def image_obj(a, url, w, h):
     o = {"@type": "ImageObject", "url": url, "width": w, "height": h}
     p = a.get("photo")
     if p:
+        o["contentUrl"] = url  # Google image metadata: contentUrl is required and names the image it applies to
+    if p:
         page, user = photos.credit(p)
         o.update({"creditText": f"{p['author']} / Unsplash", "creator": {"@type": "Person", "name": p["author"], "url": user},
                   "license": photos.LICENSE, "acquireLicensePage": page, "copyrightNotice": p["author"]})
     return o
+
+
+PHOTO_BY_PREFIX = {}  # "/assets/img/photos/<slug>-<hash>" -> article with a real photo
+
+
+def photo_metadata(body):
+    """Google image metadata (credit, license) for every real photo shown in the page body:
+    the guide's top photo and the thumbnails in the lists. Google matches it by contentUrl,
+    so it must be the exact src of the <img>, and it has to be on every page that shows it."""
+    objs = []
+    for src in dict.fromkeys(re.findall(r'<img [^>]*src="(/assets/img/photos/[^"]+?)-(?:1200|640)\.webp"', body)):
+        a = PHOTO_BY_PREFIX.get(src)
+        if not a:
+            continue
+        for m in re.findall(r'<img [^>]*src="(' + re.escape(src) + r'-(?:1200|640)\.webp)"', body):
+            w = 1200 if m.endswith("-1200.webp") else 640
+            o = image_obj(a, SITE + m, w, w * 9 // 16)
+            o["name"] = a["photo"]["alt"]
+            if o not in objs:
+                objs.append(o)
+    return {"@context": "https://schema.org", "@graph": objs} if objs else None
 
 
 def build_feed(arts):
@@ -1209,6 +1233,7 @@ def main():
         if a["slug"] in PHOTOS:  # a real photo replaces the drawn cover on the site (the drawing stays for social posts)
             a["photo"] = PHOTOS[a["slug"]]
             a["cover"] = photos.ensure_portrait(a["slug"], a["photo"], SRC / "static")  # also the Web Story crops
+            PHOTO_BY_PREFIX[a["cover"]] = a
     shutil.copytree(SRC / "static", OUT, dirs_exist_ok=True)
     build_figures()
     for a in arts:
