@@ -308,8 +308,10 @@ def article_videos(body):
         if not v:
             print(f"warning: video {vid} has no entry in src/videos.json; the guide is built without VideoObject")
             continue
-        if not all(v.get(k) for k in ("title", "channel", "uploaded", "description")) or not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$", v["uploaded"]):
-            raise SystemExit(f"src/videos.json: {vid} is incomplete or the date has no time zone")
+        if not all(v.get(k) for k in ("title", "channel", "channel_url", "uploaded", "description")) or not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$", v["uploaded"]):
+            raise SystemExit(f"src/videos.json: {vid} is incomplete (needs title, channel, channel_url, uploaded, description) or the date has no time zone")
+        if not re.match(r"https://www\.youtube\.com/(@[\w.-]+|channel/[\w-]+)$", v["channel_url"]):
+            raise SystemExit(f"src/videos.json: {vid} channel_url must be the YouTube channel URL (author_url from oEmbed)")
         out.append((vid, v))
     return out
 
@@ -319,7 +321,7 @@ def video_object(vid, v, page, n):
          "description": v["description"], "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
          "uploadDate": v["uploaded"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}",
          "contentUrl": f"https://www.youtube.com/watch?v={vid}", "inLanguage": "en",
-         "author": {"@type": "Organization", "name": v["channel"]}}
+         "author": {"@type": "Organization", "name": v["channel"], "url": v["channel_url"]}}
     if v.get("seconds"):
         o["duration"] = iso_duration(v["seconds"])
     return o
