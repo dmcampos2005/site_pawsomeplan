@@ -1,14 +1,14 @@
 ---
 title: How to potty train a puppy (or an older dog): a schedule that works
-seo_title: How to Potty Train a Puppy or Dog: Schedule | PawsomePlan
-description: How to potty train (house train) a puppy or dog: how often to go out, a sample daily schedule, accidents, nights and when to call your vet.
+seo_title: Puppy Potty Training Schedule by Age | PawsomePlan
+description: A puppy potty training schedule by age: how often to go out, a sample day, accidents, nights, older dogs and when to call your vet.
 topic: potty
 order: 6
 published: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-12
 problem: My puppy keeps peeing in the house
 card: Take your puppy out before it needs to go, reward outside, and supervise inside.
-short: Take your puppy out on a schedule (after waking, eating, playing and napping, and at least every few hours), go to the same spot, and reward the moment they finish. Supervise or confine your puppy indoors so accidents can't happen unseen, clean accidents with an enzyme cleaner, and never punish. A rough guide is that puppies can hold it for their age in months plus one hour.
+short: A puppy potty training schedule is simple: take your puppy out after waking, eating, playing and napping, and at least every few hours, go to the same spot, and reward the moment they finish. Supervise or confine your puppy indoors so accidents can't happen unseen, clean accidents with an enzyme cleaner, and never punish. A rough guide is that puppies can hold it for their age in months plus one hour.
 related: how-long-to-potty-train-a-puppy, crate-training-a-puppy, how-to-stop-puppy-biting
 ---
 
@@ -16,7 +16,7 @@ Potty training is mostly about timing. Puppies do not know that the rug is diffe
 
 Potty training, house training and toilet training all mean the same thing, and the steps below work whether you are asking "how do I potty train my puppy?" or "how do you potty train a dog that's already grown?" The only real difference with an adult dog is timing, which we cover [further down](#potty-training-an-adult-dog).
 
-## How long can a puppy hold it?
+## Puppy potty training schedule by age: how long can a puppy hold it?
 
 The [American Kennel Club](https://www.akc.org/expert-advice/training/potty-training-puppy-tips/) uses a simple rule of thumb: a puppy can hold its bladder for about its age in months plus one, in hours. [PetMD](https://petmd.com/dog/training/evr_dg_how-to-potty-train-your-dog) adds that this is only an estimate: playing, eating, drinking and training can all make a puppy need to go sooner.
 
@@ -40,7 +40,7 @@ Small breeds have smaller bladders and often need more frequent breaks.
 4. **Supervise or confine.** Indoors, your puppy is either within sight, in a pen with a pee pad area, or resting in a crate.
 5. **Clean well and stay calm.** Use an enzyme cleaner so the smell doesn't invite a repeat. Never rub a puppy's nose in it or scold.
 
-## A sample day for a 3-month-old puppy
+## Puppy potty training schedule: a sample day for a 3-month-old
 
 {{figure:potty-day|Timeline of a day with potty breaks after waking, meals, play, naps, before bed and one night break|Adjust times to your household. What matters is the pattern: wake, eat, play, nap, each followed by a trip outside.}}
 

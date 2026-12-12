@@ -16,19 +16,19 @@ Fontes de volume (buscas/mês nos EUA): UB = Ubersuggest (volume·SD), coletado 
 | 31 | Como treinar o cão com ansiedade de separação (pilar; cobre também 'treatment for'/'how to help') | how to train a dog with separation anxiety | train dog separation anxiety 27.100·18; treatment for dog separation anxiety 14.800·12; how to help with dog separation anxiety 5.400·30 | – | – | – | anxiety | publicado 2026-12-10 (dog-separation-anxiety-training) |
 | 32 | Ansiedade de separação na caixa de transporte | dog separation anxiety in crate | dog separation anxiety crate 4.400·23; dog separation anxiety in crate 2.400·18 | – | – | – | anxiety | publicado 2026-12-11 (dog-separation-anxiety-crate) |
 | 25 | Filhote chorando na caixa à noite | puppy crying in crate at night | 1.600·15; how to stop… 210·27; what to do when… 140·22; …after potty 40·15 | 1.600 | – | – | crate | pendente |
-| 20 | Como fazer o cão parar de pular nas pessoas | how to stop dog jumping on people | 2.400·26 | 2.900 | – | – | training | pendente |
-| 21 | Treino de chamada (vir quando chamado) | dog recall training | 2.900·26 | 2.900 | – | – | training | pendente |
-| 26 | Cão puxando a guia: como corrigir | how to stop dog pulling on leash | 1.600·40; …when walking 210·34 | 1.600 | – | – | training | pendente |
+| 20 | Como fazer o cão parar de pular nas pessoas | how do i stop my dog jumping on people | 480·21 (antes: how to stop dog jumping on people 2.400·26) | 2.900 | – | – | training | pendente |
+| 21 | Treino de chamada (vir quando chamado) | teach dog to come when called | 390·19 (antes: dog recall training 2.900·26) | 2.900 | – | – | training | pendente |
+| 26 | Cão puxando a guia: como corrigir | loose leash walking dog training | 110·14; how to train / how to teach loose leash walking 90·19 (antes: how to stop dog pulling on leash 1.600·40) | 1.600 | – | – | training | pendente |
 | 13 | Ansiedade de separação: sinais e plano de treino | dog separation anxiety | – | 60.500 | 9.900 | 74 | anxiety | substituído pelos itens 31 e 32 (cauda longa); não escrever |
 | 14 | Ansiedade em cães: causas e o que fazer | dog anxiety | – | 18.100 | – | – | anxiety | substituído pelos itens 31 e 32 (cauda longa); não escrever |
 | 11 | Dicas de caixa de transporte que funcionam | tips on crate training | – | – | 3.600 | 18 | crate | pendente (falta escolher a cauda longa) |
-| 12 | Por que o cão late: tipos de latido | dog barking | – | 60.500 | 33.100 | 38 | barking | pendente (falta escolher a cauda longa) |
+| 12 | Por que o cão late: tipos de latido | dog barking | – | 60.500 | 33.100 | 38 | barking | removido 12/12: a cauda longa (excessive dog barking training) é a mesma intenção do guia how-to-stop-dog-barking, que ganhou a seção |
 | 15 | Guia completo de treino do filhote | puppy training | – | 33.100 | 18.100 | 79 | puppy | pendente (falta escolher a cauda longa) |
 | 16 | Treino de obediência em casa | dog obedience training | – | 22.200 | – | – | training | pendente (falta escolher a cauda longa) |
-| 17 | Por que o cão destrói coisas e como evitar | dog chewing | – | 22.200 | – | – | training | pendente (falta escolher a cauda longa) |
+| 17 | Por que o cão destrói coisas e como evitar | how to stop dog chewing everything | 1.000·13 (antes: dog chewing 22.200·37) | 22.200 | – | – | training | pendente |
 | 18 | Socialização do filhote semana a semana | puppy socialization | – | 3.600 | – | – | puppy | pendente (falta escolher a cauda longa) |
 | 19 | Truques fáceis para ensinar ao cão | dog tricks | – | 3.600 | – | – | training | pendente (falta escolher a cauda longa) |
-| 22 | Como ensinar o filhote a andar na guia | leash training a puppy | – | 2.900 | – | – | puppy | pendente (falta escolher a cauda longa) |
+| 22 | Como ensinar o filhote a andar na guia | when to start leash training a puppy | 260·23 (antes: leash training a puppy 2.900·31) | 2.900 | – | – | puppy | pendente |
 | 23 | Jogos mentais para cães | brain games for dogs | – | 1.900 | – | – | training | pendente (falta escolher a cauda longa) |
 | 24 | Rotina do filhote: horários de um dia típico | puppy schedule | – | 1.600 | – | – | puppy | pendente (falta escolher a cauda longa) |
 | 27 | Dispositivos antilatido: o que funciona e o que evitar | dog barking deterrent | – | 2.400 | – | – | barking | pendente (falta escolher a cauda longa) |

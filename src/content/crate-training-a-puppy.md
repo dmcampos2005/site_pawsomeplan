@@ -5,7 +5,7 @@ description: How long crate training a puppy takes, how to pick the right crate 
 topic: crate
 order: 7
 published: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-12
 problem: My puppy cries in the crate
 card: Make the crate a place your puppy chooses: small steps, good things inside, never punishment.
 short: Pick a crate your dog can stand up, turn around and lie down in, put it where the family spends time, and introduce it with treats and meals so your puppy goes in by choice. Close the door for seconds, then minutes, while you stay nearby. Never use it as punishment, and keep crate time short: puppies under four months can't hold their urine for long.
@@ -62,6 +62,23 @@ Michigan Humane notes that [puppies under four months of age cannot physically h
 | 6 months | About 6 hours, with plenty of exercise before and after |
 
 For adult dogs, the Edmonton Humane Society suggests that a dog ideally isn't crated for more than four hours at a time, except overnight.
+
+## A sample crate training schedule for a puppy
+
+A crate training schedule follows the same rhythm as potty training: your puppy goes out right after waking, after meals and after play, and the crate is for naps and nights in between. A day for a 3-month-old might look like this:
+
+| When | What happens |
+| --- | --- |
+| Wake up | Straight outside to the potty spot, then breakfast |
+| After breakfast | Potty break, then play and a short training game |
+| Nap time | Into the crate with a chew; door closed, you nearby |
+| After the nap | Outside right away, then play |
+| Afternoon | Repeat: potty, play, nap in the crate, potty |
+| Evening | Dinner, potty break, calm time out of the crate |
+| Bedtime | Last potty break, then the crate by your bed |
+| Night | One quick, quiet potty trip if your puppy wakes and cries |
+
+Keep every daytime crate stretch within the limits in the table above, and add time slowly. The [potty training guide](/guides/how-to-potty-train-a-puppy/) has the full puppy potty training schedule by age.
 
 ## Crate training mistakes to avoid
 

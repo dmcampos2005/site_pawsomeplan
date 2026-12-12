@@ -5,7 +5,7 @@ description: Dog training for barking that works: the six reasons dogs bark, how
 topic: barking
 order: 3
 published: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-12
 problem: My dog barks at everything
 card: Figure out which kind of barking it is, then teach a better way to get the same result.
 short: Barking always has a reason: alerting, fear, boredom, frustration, excitement or asking for attention. Keep a short barking diary to find the pattern, remove what the barking earns (attention, a view of the street), meet your dog's exercise and enrichment needs, and reward a quiet alternative such as going to a mat. Avoid shock and spray collars.
@@ -67,6 +67,16 @@ Trainer Emily Larlham (Kikopup) shows the "come to me" approach for dogs that ba
 A tired, mentally busy dog barks less. Add a sniff-heavy walk, a food puzzle at breakfast, a chew in the afternoon and two short training sessions a day. These are often more effective than any gadget.
 
 {{affiliate:quiz}}
+
+## Excessive dog barking training: a three-week plan
+
+When the barking goes on for minutes at a time, or happens many times a day, put the steps above together in order instead of trying them one at a time. [Cornell's Riney Canine Health Center](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/excessive-barking) puts the cause first: listen to the tone of the bark, note when and where it happens, and only then pick the fix.
+
+- **Week 1: find the reason and cut the triggers.** Keep the barking diary, match it to a type in the table, and block what you can: window film, white noise or music for outside sounds, the couch moved away from the window.
+- **Week 2: stop paying for barking and start paying for quiet.** Ignore demand barks, reward the first seconds of silence, and add the exercise, chews and puzzle feeders that match the type of barking.
+- **Week 3: teach the replacement.** Practice "go to your mat" or a "come here" for a treat when the trigger appears, starting with easy, quiet moments and building up. Cornell also suggests teaching "speak" and "quiet" on cue for dogs that bark at everything.
+
+Expect some days to be worse than others, especially when you first stop rewarding barking. If the barking is linked to fear or aggression, or doesn't ease after a few weeks of consistent work, that's the point to bring in a professional.
 
 ## Do bark collars work?
 
