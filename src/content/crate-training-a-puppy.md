@@ -5,7 +5,7 @@ description: How long crate training a puppy takes, how to pick the right crate 
 topic: crate
 order: 7
 published: 2026-12-06
-updated: 2026-12-12
+updated: 2026-12-14
 problem: My puppy cries in the crate
 card: Make the crate a place your puppy chooses: small steps, good things inside, never punishment.
 short: Pick a crate your dog can stand up, turn around and lie down in, put it where the family spends time, and introduce it with treats and meals so your puppy goes in by choice. Close the door for seconds, then minutes, while you stay nearby. Never use it as punishment, and keep crate time short: puppies under four months can't hold their urine for long.
@@ -48,7 +48,7 @@ Being comfortable with the door closed while you are home comes first. Staying c
 
 ## Crying at night
 
-A little crying in the first nights is normal; your puppy has just left their litter. Keep the crate by your bed and dangle your fingers by the door if needed. If your puppy wakes and cries after a few hours, assume it's a potty need: take them out calmly, then straight back to bed. More tips are in our [potty training guide](/guides/how-to-potty-train-a-puppy/).
+A little crying in the first nights is normal, and keeping the crate by your bed helps. If your puppy wakes and cries after a few hours, it most likely needs a quiet potty trip. Our guide to a [puppy crying in the crate at night](/guides/puppy-crying-in-crate-at-night/) explains how to tell loneliness from a full bladder and what to do at 2 a.m.
 
 ## How long can a puppy stay in a crate?
 

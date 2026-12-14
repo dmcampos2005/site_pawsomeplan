@@ -713,7 +713,28 @@ def fig_crate_check():
     return svg_wrap(w, h, "Three columns: dog settles, dog fusses after settling, dog panics in the crate, with what to do for each", "".join(g))
 
 
+def fig_night_cry_check():
+    w, h = 820, 450
+    g = ['<text x="60" y="34" class="h">Your puppy is crying in the crate at night. Now what?</text>',
+         '<text x="60" y="55" class="q">Timing is the best clue. Based on PetMD (Dr. Wailani Sung, DACVB) and Humane World for Animals.</text>',
+         '<rect x="260" y="78" width="300" height="56" rx="12" fill="#1e2a33"/>',
+         '<text x="410" y="103" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">When was the last potty trip?</text>',
+         '<text x="410" y="123" text-anchor="middle" style="fill:#fff;font-size:13px">Limit: about age in months + 1 hours</text>',
+         '<path d="M330 134 L200 172 M490 134 L620 172" stroke="#1e2a33" stroke-width="2"/>']
+    cols = [(60, "#eef4b9", "Just went to bed or just went out", ["Wait about 2 minutes", "Reassure with your voice", "Repeat 2 or 3 times", "Getting worse? Go comfort"]),
+            (430, "#cfe3d8", "Asleep for a few hours", ["Assume a potty need", "Leash, low lights, no play", "Wait at the potty spot", "Praise, straight back to bed"])]
+    for x, col, head, items in cols:
+        g.append(f'<rect x="{x}" y="176" width="330" height="200" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="{x+165}" y="208" text-anchor="middle" style="font-weight:700;font-size:16px">{esc(head)}</text>')
+        for j, it in enumerate(items):
+            g.append(f'<text x="{x+165}" y="{248+j*32}" text-anchor="middle" style="font-size:14.5px">{esc(it)}</text>')
+    g.append('<rect x="60" y="392" width="700" height="40" rx="10" fill="#f2d4c3"/>')
+    g.append('<text x="410" y="417" text-anchor="middle" style="font-size:14px;fill:#8a3b12;font-weight:700">Never punish crying, and don\'t leave a young puppy to cry for hours.</text>')
+    return svg_wrap(w, h, "Decision chart for a puppy crying in the crate at night, by time since the last potty trip", "".join(g))
+
+
 FIGURES = {
+    "night-cry-check": fig_night_cry_check,
     "crate-check": fig_crate_check,
     "alone-time-ladder": fig_alone_ladder,
     "body-signals": fig_body_signals,
