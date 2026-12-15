@@ -6,7 +6,7 @@ cover_icon: ladder
 topic: aggression
 order: 1
 published: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-15
 problem: My dog growls, snaps or has bitten
 card: Safety first, then find the trigger and change how your dog feels about it.
 short: Start with a vet check, because pain is a common hidden cause. Then manage the situations that trigger the aggression so it stops being rehearsed, learn your dog's early warning signs, and use slow, reward-based desensitization with a qualified professional. Never punish growling: it removes the warning, not the fear.
@@ -103,7 +103,7 @@ Call a professional right away if your dog has bitten and broken skin, targets c
 
 ## Frequently asked questions
 
-### Can an aggressive dog be trained?
+### Can aggressive dogs be trained?
 
 Many can improve a lot, especially when the cause is fear, pain or guarding. The goal is safety and a calmer dog. A professional can tell you what is realistic for your situation.
 

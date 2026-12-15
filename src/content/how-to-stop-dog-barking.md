@@ -5,7 +5,7 @@ description: Dog training for barking that works: the six reasons dogs bark, how
 topic: barking
 order: 3
 published: 2026-12-06
-updated: 2026-12-12
+updated: 2026-12-15
 problem: My dog barks at everything
 card: Figure out which kind of barking it is, then teach a better way to get the same result.
 short: Barking always has a reason: alerting, fear, boredom, frustration, excitement or asking for attention. Keep a short barking diary to find the pattern, remove what the barking earns (attention, a view of the street), meet your dog's exercise and enrichment needs, and reward a quiet alternative such as going to a mat. Avoid shock and spray collars.
@@ -68,7 +68,7 @@ A tired, mentally busy dog barks less. Add a sniff-heavy walk, a food puzzle at 
 
 {{affiliate:quiz}}
 
-## Excessive dog barking training: a three-week plan
+## Excessive barking dog training: a three-week plan
 
 When the barking goes on for minutes at a time, or happens many times a day, put the steps above together in order instead of trying them one at a time. [Cornell's Riney Canine Health Center](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/excessive-barking) puts the cause first: listen to the tone of the bark, note when and where it happens, and only then pick the fix.
 
