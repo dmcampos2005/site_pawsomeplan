@@ -74,7 +74,7 @@ TOPICS = {
     "puppy": ("Puppy training", "Biting, manners and the first months with a new puppy."),
     "potty": ("Potty training", "Schedules, accidents and realistic timelines for house training."),
     "crate": ("Crate training", "How to make the crate a place your dog chooses to rest."),
-    "anxiety": ("Anxiety and fear", "Separation anxiety, fear and stress: what the signs mean and how to help your dog feel safe."),
+    "anxiety": ("Anxiety and fear", "Separation anxiety, fear and stress in dogs: how to read the signs, what helps at home, and when to call your vet or a behaviorist."),
     "training": ("Obedience and manners", "Recall, leash walking, tricks and everyday manners, taught with rewards."),
 }
 
