@@ -733,7 +733,33 @@ def fig_night_cry_check():
     return svg_wrap(w, h, "Decision chart for a puppy crying in the crate at night, by time since the last potty trip", "".join(g))
 
 
+def fig_rescue_weeks():
+    w, h = 820, 360
+    stages = [("Day 1", "Arrive when you can be home a few days", "#cfe3d8"),
+              ("Week 1", "Vet check; potty trips about every 2 hours", "#cfe3d8"),
+              ("Weeks 1–2", "Mix in the new food gradually", "#eef4b9"),
+              ("Weeks 1–6", "Build one steady daily routine", "#eef4b9"),
+              ("First 30 days", "Most \"nuisance\" returns happen here: go slow", "#f2d4c3"),
+              ("Months", "Fearful dogs may need weeks or months", "#f2d4c3")]
+    g = ['<text x="60" y="34" class="h">A rescue dog\'s first weeks at home</text>',
+         '<text x="60" y="55" class="q">Based on Humane World for Animals, Ontario SPCA, AKC and PetMD guidance.</text>',
+         '<path d="M60 120 L760 120" stroke="#1e2a33" stroke-width="3"/><path d="M748 112 L760 120 L748 128" fill="none" stroke="#1e2a33" stroke-width="3"/>']
+    bw = 112
+    for i, (when, what, col) in enumerate(stages):
+        x = 60 + i * (bw + 5)
+        cx = x + bw / 2
+        g.append(f'<circle cx="{cx}" cy="120" r="9" fill="#8a3b12"/>')
+        g.append(f'<text x="{cx}" y="98" text-anchor="middle" style="font-weight:700;font-size:14px">{esc(when)}</text>')
+        g.append(f'<rect x="{x}" y="150" width="{bw}" height="130" rx="10" fill="{col}"/>')
+        for j, wd in enumerate(_wrap(what, 13)):
+            g.append(f'<text x="{cx}" y="{185+j*20}" text-anchor="middle" style="font-size:13.5px">{esc(wd)}</text>')
+    g.append('<text x="60" y="312" class="q">Assume your dog is not house-trained, keep the world small and reward what you like.</text>')
+    g.append('<text x="60" y="338" class="q" style="fill:#8a3b12">66% of "nuisance" returns happen in the first 30 days (Human Animal Support Services).</text>')
+    return svg_wrap(w, h, "Timeline of a rescue dog's first weeks: day 1, week 1 vet check, food switch over 1 to 2 weeks, routine over 6 weeks, first 30 days and the months after", "".join(g))
+
+
 FIGURES = {
+    "rescue-weeks": fig_rescue_weeks,
     "night-cry-check": fig_night_cry_check,
     "crate-check": fig_crate_check,
     "alone-time-ladder": fig_alone_ladder,
