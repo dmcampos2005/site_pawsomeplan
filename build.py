@@ -49,10 +49,11 @@ def _v(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 GA_HEAD = f'\n<script src="/assets/ga.js?v={_v(GA_JS)}" defer></script>' if GA_ID else ""
 # Ezoic (JavaScript "standalone" integration, docs.ezoic.com/docs/ezoicads/integration/).
-# AdSense account was closed (12/2026); Ezoic is the only ad network. The privacy (CMP)
+# AdSense account was closed (12/2026). Ezoic is switched off (12/2026: Douglas chose Adsterra);
+# Ezoic requires that no other ad code is on the site, so only one of EZOIC/ADSTERRA may be True. The privacy (CMP)
 # scripts must load first, then sa.min.js. Placeholders are empty divs (no styling,
 # per Ezoic) and one ezstandalone.showAds(...) call per page lists every id on it.
-EZOIC = True
+EZOIC = False
 EZOIC_HEAD = (
     '<script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>\n'
     '<script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>\n'
@@ -60,8 +61,25 @@ EZOIC_HEAD = (
     '<script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>\n'
     '<script src="https://ezoicanalytics.com/analytics.js"></script>\n'
 ) if EZOIC else ""
+# Adsterra (publisher site id 6289891, banners only: no popunder/social bar).
+# Slots: 101 top and 103 end = Banner 300x250 (unit 32928038), 102 middle = Native Banner
+# (unit 32928037, its container id may appear only once per page).
+ADSTERRA = True
+ADSTERRA_BANNER_KEY = "73ce82ff62fb5afa2df5070e5e7527bb"
+ADSTERRA_NATIVE_KEY = "48034f1d98c1352aefbfc501286b145e"
+ADSTERRA_HOST = "https://bauval.org"
+def _adsterra_slot(n):
+    if n == 102:
+        inner = (f'<script async data-cfasync="false" src="{ADSTERRA_HOST}/21/{ADSTERRA_NATIVE_KEY}"></script>'
+                 f'<div id="container-{ADSTERRA_NATIVE_KEY}"></div>')
+        return f'<div class="ad-slot ad-native" aria-label="Advertisement">{inner}</div>'
+    inner = ("<script>atOptions={'key':'" + ADSTERRA_BANNER_KEY + "','format':'iframe','height':250,'width':300,'params':{}};</script>"
+             f'<script data-cfasync="false" src="{ADSTERRA_HOST}/22/{ADSTERRA_BANNER_KEY}"></script>')
+    return f'<div class="ad-slot ad-300" aria-label="Advertisement">{inner}</div>'
 def ez_slot(n):
-    return f'<div id="ezoic-pub-ad-placeholder-{n}"></div>' if EZOIC else ""
+    if EZOIC:
+        return f'<div id="ezoic-pub-ad-placeholder-{n}"></div>'
+    return _adsterra_slot(n) if ADSTERRA else ""
 def ez_show(ids):
     if not (EZOIC and ids):
         return ""
@@ -873,7 +891,7 @@ def article_page(a, all_arts):
                       if a["published"] != a["updated"] else "")
     # mid-article ad: before the <h2> closest to the middle of the text (never the first one)
     h2s = [m.start() for m in re.finditer(r"<h2[ >]", body_html)]
-    mid_ok = EZOIC and len(h2s) >= 3
+    mid_ok = (EZOIC or ADSTERRA) and len(h2s) >= 3
     if mid_ok:
         cut = min(h2s[1:], key=lambda i: abs(i - len(body_html) / 2))
         body_with_mid_slot = body_html[:cut] + ez_slot(102) + "\n" + body_html[cut:]
