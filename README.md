@@ -29,6 +29,6 @@ Build command: none needed (the built `public/` folder is committed). Deploy com
 1. Create `src/content/my-guide.md` copying the front matter of an existing guide.
 2. Run `python3 build.py`, check the page, commit `src/` and `public/`.
 
-## Before turning on AdSense
+## Ads (Ezoic)
 
-Add `public/ads.txt` with the line Google gives you, and add the AdSense domains to the Content-Security-Policy in `src/static/_headers`.
+AdSense is no longer used. Ads come from Ezoic's JavaScript integration: header scripts (`EZOIC_HEAD` in `build.py`), placeholders 101 (under the article header), 102 (mid-article) and 103 (end of article), and `/ads.txt` redirected to Ezoic's ads.txt manager in `src/static/_redirects`. The CSP in `src/static/_headers` is open to `https:` because ad partners load scripts, frames and images from many domains. Set `EZOIC = False` to remove every ad tag.

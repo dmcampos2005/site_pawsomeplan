@@ -52,5 +52,6 @@ related: (2–3 slugs de guias já existentes, separados por vírgula)
 ## Não fazer
 
 - Não altere `stories.py` nem a regra `/stories/*` do `_headers` (CSP do AMP) sem pedido do Douglas.
+- Anúncios: só Ezoic (AdSense foi cancelado em 12/2026). Não adicione outro código de anúncio nem outro banner de consentimento (a Ezoic exige exclusividade). Scripts em `EZOIC_HEAD` no build.py, placeholders 101/102/103 nos guias, `/ads.txt` redireciona para o adstxtmanager em `src/static/_redirects` (não recrie um ads.txt estático).
 - Não altere `build.py` (exceto para adicionar a figura SVG do artigo, item 8) nem `covers.py`, o CSS, os cabeçalhos de segurança, as páginas institucionais nem artigos já publicados, a não ser que o Douglas peça.
 - Não publique dois artigos sobre a mesma intenção de busca de um guia existente; se o item da fila canibalizar um guia, escreva o ângulo diferente que está no tema (pt) e linke o guia existente.

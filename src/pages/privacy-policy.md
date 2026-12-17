@@ -22,8 +22,12 @@ Third parties may set cookies in these cases:
 
 - **Analytics:** we use Google Analytics to count visits and see which pages are useful. Google Analytics sets cookies and collects data such as pages viewed, approximate location, device and browser. We don't send Google your name or email. You can block it with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout). See [how Google uses data from partner sites](https://policies.google.com/technologies/partner-sites).
 - **Embedded videos:** our videos use YouTube's privacy-enhanced mode and only load after you press play. Once you do, YouTube may set cookies under [Google's privacy policy](https://policies.google.com/privacy).
-- **Advertising:** if we show ads from Google AdSense, Google and its partners may use cookies to show ads based on your visits to this and other websites. You can opt out of personalized advertising at [Google Ads Settings](https://adssettings.google.com/) or [aboutads.info](https://www.aboutads.info/). Learn more about [how Google uses data from partner sites](https://policies.google.com/technologies/partner-sites).
+- **Advertising:** we show ads through Ezoic, which works with Google and other advertising partners. Ezoic and its partners may use cookies and similar technologies to show ads, measure them and, where you allow it, personalize them based on your visits to this and other websites. Visitors from regions that require consent see a consent banner and can change their choice at any time. You can also opt out of personalized advertising at [Google Ads Settings](https://adssettings.google.com/) or [aboutads.info](https://www.aboutads.info/). The details of Ezoic's partners and the data they use are listed below.
 - **Affiliate links:** if you click a link to a ClickBank product, ClickBank and the seller may set cookies to record the referral. Their own privacy policies apply.
+
+## Advertising partners (Ezoic)
+
+<span id="ezoic-privacy-policy-embed"></span>
 
 ## How we use information
 

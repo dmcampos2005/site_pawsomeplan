@@ -48,6 +48,25 @@ GA_JS = (
 def _v(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 GA_HEAD = f'\n<script src="/assets/ga.js?v={_v(GA_JS)}" defer></script>' if GA_ID else ""
+# Ezoic (JavaScript "standalone" integration, docs.ezoic.com/docs/ezoicads/integration/).
+# AdSense account was closed (12/2026); Ezoic is the only ad network. The privacy (CMP)
+# scripts must load first, then sa.min.js. Placeholders are empty divs (no styling,
+# per Ezoic) and one ezstandalone.showAds(...) call per page lists every id on it.
+EZOIC = True
+EZOIC_HEAD = (
+    '<script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>\n'
+    '<script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>\n'
+    '<script async src="https://www.ezojs.com/ezoic/sa.min.js"></script>\n'
+    '<script>window.ezstandalone=window.ezstandalone||{};ezstandalone.cmd=ezstandalone.cmd||[];</script>\n'
+    '<script src="https://ezoicanalytics.com/analytics.js"></script>\n'
+) if EZOIC else ""
+def ez_slot(n):
+    return f'<div id="ezoic-pub-ad-placeholder-{n}"></div>' if EZOIC else ""
+def ez_show(ids):
+    if not (EZOIC and ids):
+        return ""
+    return ("<script>ezstandalone.cmd.push(function(){ezstandalone.showAds("
+            + ",".join(str(i) for i in ids) + ");});</script>")
 SITE_JS_V = _v((Path(__file__).resolve().parent / "src" / "static" / "assets" / "site.js").read_text(encoding="utf-8"))
 # Inline the stylesheet: it is small (~15 KB, ~4 KB compressed) and was the main
 # render-blocking request on every page.
@@ -159,7 +178,7 @@ def layout(*, path, title, description, body, schema=None, og_type="website", no
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+{EZOIC_HEAD}<title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">
 {robots}
@@ -852,6 +871,14 @@ def article_page(a, all_arts):
                   if a.get("photo") else "")
     published_html = (f'<span>Published <time datetime="{a["published"]}">{human_date(a["published"])}</time></span>'
                       if a["published"] != a["updated"] else "")
+    # mid-article ad: before the <h2> closest to the middle of the text (never the first one)
+    h2s = [m.start() for m in re.finditer(r"<h2[ >]", body_html)]
+    mid_ok = EZOIC and len(h2s) >= 3
+    if mid_ok:
+        cut = min(h2s[1:], key=lambda i: abs(i - len(body_html) / 2))
+        body_with_mid_slot = body_html[:cut] + ez_slot(102) + "\n" + body_html[cut:]
+    else:
+        body_with_mid_slot = body_html
     body = f"""{crumbs_html(items)}
 <article>
   <header class="article-head wrap">
@@ -860,15 +887,17 @@ def article_page(a, all_arts):
     {cover_html}
     <div class="meta"><span>By <a href="/about/" rel="author">{esc(OWNER)}</a></span>{published_html}<span>Updated <time datetime="{a["updated"]}">{human_date(a["updated"])}</time></span><span>{minutes} min read</span><span>{sources_count} sources cited</span><span><a href="/editorial-policy/">How we research</a></span></div>
   </header>
+  <div class="wrap">{ez_slot(101)}</div>
   <div class="wrap article-grid">
     <div class="prose">
       <div class="short-answer"><h2>Short answer</h2><p>{short}</p>{story_link}</div>
-      {body_html}
+      {body_with_mid_slot}
+      {ez_slot(103)}
       <section class="related" aria-label="Related guides"><h2 style="margin-top:0">Keep reading</h2><ul>{rel_html}</ul></section>
     </div>
     <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ol>{toc_html}</ol></nav></aside>
   </div>
-</article>"""
+</article>{ez_show([101, 102, 103] if mid_ok else [101, 103])}"""
     return layout(path=a["path"], title=a["seo_title"], description=a["description"], body=body, schema=schemas, og_type="article",
                   extra_head=preload, og_image=(a["cover"] + "-16x9.jpg", 675, a["photo"]["alt"] if a.get("photo") else covers.share_alt(a)))
 
