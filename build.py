@@ -795,7 +795,35 @@ def fig_rescue_weeks():
     return svg_wrap(w, h, "Timeline of a rescue dog's first weeks: day 1, week 1 vet check, food switch over 1 to 2 weeks, routine over 6 weeks, first 30 days and the months after", "".join(g))
 
 
+def fig_muzzle_steps():
+    w, h = 820, 400
+    steps = [("1", "Sniff the muzzle, get a treat", "#cfe3d8"),
+             ("2", "Nose in to eat a treat inside", "#cfe3d8"),
+             ("3", "Nose stays in longer for a lickable treat", "#eef4b9"),
+             ("4", "Clip the strap, treat, unclip", "#eef4b9"),
+             ("5", "Wear it a little longer, add easy cues", "#f2d4c3"),
+             ("6", "Practice in new places before you need it", "#f2d4c3")]
+    g = ['<text x="60" y="34" class="h">Basket muzzle training, one small step at a time</text>',
+         '<text x="60" y="55" class="q">Based on Cornell Riney Canine Health Center, BC SPCA, AKC and VCA guidance.</text>']
+    bw, gap, base = 112, 5, 300
+    for i, (n, what, col) in enumerate(steps):
+        x = 60 + i * (bw + gap)
+        bh = 90 + i * 22
+        y = base - bh
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="10" fill="{col}"/>')
+        g.append(f'<circle cx="{x+bw/2}" cy="{y}" r="15" fill="#8a3b12"/>')
+        g.append(f'<text x="{x+bw/2}" y="{y+5}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:15px">{n}</text>')
+        for j, wd in enumerate(_wrap(what, 13)):
+            g.append(f'<text x="{x+bw/2}" y="{y+40+j*19}" text-anchor="middle" style="font-size:13.5px">{esc(wd)}</text>')
+    g.append(f'<path d="M60 {base} L760 {base}" stroke="#1e2a33" stroke-width="3"/>')
+    g.append('<text x="60" y="330" class="q">Sessions of 1 to 2 minutes (Cornell) or about three minutes (BC SPCA).</text>')
+    g.append('<text x="60" y="354" class="q">Move to the next step only when your dog looks happy at the current one.</text>')
+    g.append('<text x="60" y="380" class="q" style="fill:#8a3b12">Choose a basket muzzle: your dog can still pant and drink in it.</text>')
+    return svg_wrap(w, h, "Six steps of basket muzzle training, from sniffing the muzzle for a treat to wearing it in new places", "".join(g))
+
+
 FIGURES = {
+    "muzzle-steps": fig_muzzle_steps,
     "rescue-weeks": fig_rescue_weeks,
     "night-cry-check": fig_night_cry_check,
     "crate-check": fig_crate_check,
