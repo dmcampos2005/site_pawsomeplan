@@ -6,6 +6,10 @@ description: How to reach PawsomePlan with questions about a guide, corrections 
 
 The best way to reach us is by email: [{{EMAIL}}](mailto:{{EMAIL}}). We read every message and usually reply within a few business days. PawsomePlan is a small independent site, so there is no phone line or live chat.
 
+## Follow us
+
+We share new guides and quick training tips on [Instagram](https://www.instagram.com/pawsomeplan/), [Facebook](https://www.facebook.com/profile.php?id=61597070471121) and [Pinterest](https://www.pinterest.com/pawsomeplan/). For questions about a guide, email is still the fastest way to reach us.
+
 ## What we can help with
 
 - **Corrections:** if you think something in a guide is wrong or out of date, tell us which page and why. Links to sources help.
