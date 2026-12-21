@@ -32,8 +32,8 @@ Remote help from a professional looks more promising. A [2008 study from Tufts](
 | --- | --- | --- |
 | Free videos | $0 | Basic manners |
 | Paid videos | $20 a month or $200 once | A clear lesson order |
-| Feedback class | $130 to $260 | Getting unstuck on a skill |
-| Live video | $29.99 for 20 minutes | One question about your dog |
+| Feedback class | $130 to $260 | Getting unstuck |
+| Live video | $29.99 for 20 minutes | A quick question |
 
 The prices come from Dunbar Academy, Fenzi Dog Sports Academy and the AKC, described below. They're examples, not averages, and they can change. In Canada, check the currency at checkout.
 
