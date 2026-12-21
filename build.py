@@ -830,7 +830,29 @@ def fig_muzzle_steps():
     return svg_wrap(w, h, "Six steps of basket muzzle training, from sniffing the muzzle for a treat to wearing it in new places", "".join(g))
 
 
+def fig_course_completion():
+    w, h = 820, 320
+    rows = [("Free online course", 0, 32, "#f2d4c3"),
+            ("Free in-person course", 29, 51, "#eef4b9"),
+            ("Paid in-person classes", 44, 58, "#cfe3d8")]
+    g = ['<text x="60" y="34" class="h">Who finished the dog training course?</text>',
+         '<text x="60" y="55" class="q">Share of starters who completed it, in a small Dogs Trust pilot (Harris et al., Animals, 2019).</text>']
+    x0, full = 250, 420
+    for i, (name, done, start, col) in enumerate(rows):
+        y = 85 + i * 62
+        bw = full * done / start
+        g.append(f'<text x="60" y="{y+27}" style="font-weight:700;font-size:15px">{esc(name)}</text>')
+        g.append(f'<rect x="{x0}" y="{y}" width="{full}" height="42" rx="8" fill="#ffffff" stroke="#1e2a33" stroke-width="1"/>')
+        if done:
+            g.append(f'<rect x="{x0}" y="{y}" width="{bw:.0f}" height="42" rx="8" fill="{col}" stroke="#1e2a33" stroke-width="1"/>')
+        g.append(f'<text x="{x0+full+14}" y="{y+19}" style="font-weight:700;font-size:16px;fill:#8a3b12">{round(100*done/start)}%</text>')
+        g.append(f'<text x="{x0+full+14}" y="{y+37}" class="q">{done} of {start}</text>')
+    g.append('<text x="60" y="292" class="q">The groups differed in size and format, so treat this as a hint, not proof.</text>')
+    return svg_wrap(w, h, "Bar chart of dog course completion: free online 0 of 32, free in-person 29 of 51, paid in-person 44 of 58", "".join(g))
+
+
 FIGURES = {
+    "course-completion": fig_course_completion,
     "muzzle-steps": fig_muzzle_steps,
     "rescue-weeks": fig_rescue_weeks,
     "night-cry-check": fig_night_cry_check,
