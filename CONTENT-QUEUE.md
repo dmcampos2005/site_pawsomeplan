@@ -20,7 +20,7 @@ Colunas: SR US / SR CA = Semrush, volume/mês · KD, banco US / Canadá, medido 
 | 29 | Como treinar um cão resgatado (adotado de abrigo): as primeiras semanas | how to train a rescue dog | 2.900 · 9 (training a rescue dog 1.000 · 12; how to crate train a rescue dog 140 · 7; how to house train a rescue dog 140 · 17) | rescue dog training 50 · s/KD | rescue dog training 1.300·22 | training | publicado 2026-12-16 (how-to-train-a-rescue-dog) |
 | 33 | Como treinar um cão agressivo em casa (o que dá para fazer sozinho com segurança) | how to train an aggressive dog at home | 140 · 15 | 20 · s/KD | – | aggression | publicado 2026-12-18 (train-aggressive-dog-at-home) |
 | 34 | Cursos de adestramento online: como escolher | dog training courses online | 260 · 23 (dog training courses online free 110 · 18) | online dog training 110 · 52 | online dog training 1.600·61 | training | publicado 2026-12-21 (dog-training-courses-online) |
-| 35 | Treino para cão com agressividade por medo | fear aggressive dog training | 140 · 21 | 20 · s/KD | – | aggression | pendente |
+| 35 | Treino para cão com agressividade por medo | fear aggressive dog training | 140 · 21 | 20 · s/KD | – | aggression | publicado 2026-12-23 (fear-aggressive-dog-training) |
 | 28 | Quando trocar a ração de filhote pela de adulto | when to switch puppy to adult food | 880 · 25 | 110 · 22 | 1.300·25 | puppy | pendente |
 | 20 | Como fazer o cão parar de pular nas pessoas | how do i stop my dog jumping on people | 320 · 23 | 20 · s/KD | 480·21 | training | pendente |
 | 22 | Como ensinar o filhote a andar na guia | when to start leash training a puppy | 210 · 23 | 20 · s/KD | 260·23 | puppy | pendente |

@@ -851,7 +851,36 @@ def fig_course_completion():
     return svg_wrap(w, h, "Bar chart of dog course completion: free online 0 of 32, free in-person 29 of 51, paid in-person 44 of 58", "".join(g))
 
 
+def fig_fear_session():
+    w, h = 820, 430
+    steps = [("1", "Find the calm distance", "Your dog notices the trigger but still eats"),
+             ("2", "Trigger appears", "For example, a stranger about 20 ft (6 m) away"),
+             ("3", "Treats start", "Steak, chicken or cheese, one after another"),
+             ("4", "Trigger leaves", "Treats stop. End while your dog is relaxed")]
+    g = ['<text x="60" y="34" class="h">One round of fear training</text>',
+         '<text x="60" y="55" class="q">Desensitization and counterconditioning. Based on Purdue Canine Welfare Science, VCA and BC SPCA guidance.</text>']
+    bw, gap, y = 160, 20, 85
+    for i, (n, t, d) in enumerate(steps):
+        x = 60 + i * (bw + gap)
+        col = ["#cfe3d8", "#eef4b9", "#eef4b9", "#cfe3d8"][i]
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="190" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<circle cx="{x+bw/2}" cy="{y+34}" r="18" fill="#1e2a33"/><text x="{x+bw/2}" y="{y+40}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">{n}</text>')
+        for j, wd in enumerate(_wrap(t, 15)):
+            g.append(f'<text x="{x+bw/2}" y="{y+82+j*19}" text-anchor="middle" style="font-weight:700;font-size:15px">{esc(wd)}</text>')
+        for j, wd in enumerate(_wrap(d, 19)):
+            g.append(f'<text x="{x+bw/2}" y="{y+128+j*17}" text-anchor="middle" style="font-size:13px">{esc(wd)}</text>')
+        if i < len(steps) - 1:
+            ax = x + bw
+            g.append(f'<path d="M{ax+6} {y+95} L{ax+14} {y+95} M{ax+10} {y+89} L{ax+15} {y+95} L{ax+10} {y+101}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+    g.append('<rect x="60" y="300" width="700" height="78" rx="12" fill="#f2d4c3"/>')
+    g.append('<text x="410" y="328" text-anchor="middle" style="font-weight:700;font-size:15px;fill:#8a3b12">Too close? Your dog looks fearful, barks or won\'t take the treat.</text>')
+    g.append('<text x="410" y="356" text-anchor="middle" style="font-size:14px">Back up to the last easy distance and try again next session.</text>')
+    g.append('<text x="60" y="408" class="q">Move closer only after several relaxed sessions. Never force your dog toward what it fears.</text>')
+    return svg_wrap(w, h, "Four-step fear training round: find the calm distance, trigger appears, treats start, trigger leaves, with signs the trigger is too close", "".join(g))
+
+
 FIGURES = {
+    "fear-session": fig_fear_session,
     "course-completion": fig_course_completion,
     "muzzle-steps": fig_muzzle_steps,
     "rescue-weeks": fig_rescue_weeks,
