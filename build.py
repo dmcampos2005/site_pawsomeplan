@@ -879,7 +879,36 @@ def fig_fear_session():
     return svg_wrap(w, h, "Four-step fear training round: find the calm distance, trigger appears, treats start, trigger leaves, with signs the trigger is too close", "".join(g))
 
 
+def fig_adult_food_age():
+    w, h = 820, 400
+    rows = [("Small", "under 25 lb (11 kg)", 8, 12, "#cfe3d8"),
+            ("Medium", "25–50 lb (11–23 kg)", 12, 14, "#eef4b9"),
+            ("Large", "over 50 lb (23 kg)", 12, 18, "#f2d4c3"),
+            ("Giant", "Great Dane, Mastiff", 18, 24, "#f2d4c3")]
+    x0, x1 = 250, 770
+    X = lambda m: x0 + (x1 - x0) * m / 24
+    g = ['<text x="60" y="34" class="h">When puppies usually switch to adult food</text>',
+         '<text x="60" y="55" class="q">Typical window by expected adult size. Based on VCA, PetMD and AKC guidance.</text>']
+    for m in range(0, 25, 6):
+        g.append(f'<line x1="{X(m):.1f}" x2="{X(m):.1f}" y1="80" y2="320" stroke="#e3e9e5"/>'
+                 f'<text x="{X(m):.1f}" y="342" text-anchor="middle" class="q">{m} mo</text>')
+    for i, (name, wt, a, b, col) in enumerate(rows):
+        y = 92 + i * 58
+        g.append(f'<text x="60" y="{y+18}" style="font-weight:700;font-size:16px">{esc(name)}</text>')
+        g.append(f'<text x="60" y="{y+37}" class="q">{esc(wt)}</text>')
+        g.append(f'<rect x="{X(0):.1f}" y="{y+4}" width="{X(a)-X(0):.1f}" height="34" rx="6" fill="#f4f6f5"/>')
+        g.append(f'<rect x="{X(a):.1f}" y="{y+4}" width="{X(b)-X(a):.1f}" height="34" rx="6" fill="{col}" stroke="#1e2a33" stroke-width="1.5"/>')
+        if X(b) - X(a) < 90:
+            g.append(f'<text x="{X(b)+8:.1f}" y="{y+26}" style="font-weight:700;font-size:14px;fill:#8a3b12">{a}–{b} mo</text>')
+        else:
+            g.append(f'<text x="{(X(a)+X(b))/2:.1f}" y="{y+26}" text-anchor="middle" style="font-weight:700;font-size:14px;fill:#8a3b12">{a}–{b} mo</text>')
+    g.append(f'<text x="{X(1):.1f}" y="{92+20}" class="q">Puppy food</text>')
+    g.append('<text x="60" y="378" class="q">Rule of thumb: switch at about 80% of expected adult size, and ask your vet about your own puppy.</text>')
+    return svg_wrap(w, h, "Bar chart of the usual age to switch to adult food: small dogs 8 to 12 months, medium 12 to 14, large 12 to 18, giant 18 to 24 months", "".join(g))
+
+
 FIGURES = {
+    "adult-food-age": fig_adult_food_age,
     "fear-session": fig_fear_session,
     "course-completion": fig_course_completion,
     "muzzle-steps": fig_muzzle_steps,

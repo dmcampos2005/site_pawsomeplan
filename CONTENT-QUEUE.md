@@ -21,9 +21,9 @@ Colunas: SR US / SR CA = Semrush, volume/mês · KD, banco US / Canadá, medido 
 | 33 | Como treinar um cão agressivo em casa (o que dá para fazer sozinho com segurança) | how to train an aggressive dog at home | 140 · 15 | 20 · s/KD | – | aggression | publicado 2026-12-18 (train-aggressive-dog-at-home) |
 | 34 | Cursos de adestramento online: como escolher | dog training courses online | 260 · 23 (dog training courses online free 110 · 18) | online dog training 110 · 52 | online dog training 1.600·61 | training | publicado 2026-12-21 (dog-training-courses-online) |
 | 35 | Treino para cão com agressividade por medo | fear aggressive dog training | 140 · 21 | 20 · s/KD | – | aggression | publicado 2026-12-23 (fear-aggressive-dog-training) |
-| 28 | Quando trocar a ração de filhote pela de adulto | when to switch puppy to adult food | 880 · 25 | 110 · 22 | 1.300·25 | puppy | pendente |
+| 28 | Quando trocar a ração de filhote pela de adulto | when to switch puppy to adult food | 880 · 25 | 110 · 22 | 1.300·25 | puppy | publicado 2026-12-25 (when-to-switch-puppy-to-adult-food) |
 | 20 | Como fazer o cão parar de pular nas pessoas | how do i stop my dog jumping on people | 320 · 23 | 20 · s/KD | 480·21 | training | pendente |
-| 22 | Como ensinar o filhote a andar na guia | when to start leash training a puppy | 210 · 23 | 20 · s/KD | 260·23 | puppy | pendente |
+| 22 | Como ensinar o filhote a andar na guia | when to start leash training a puppy | 210 · 23 | 20 · s/KD | 260·23 | puppy | publicado 2026-12-25 (when-to-switch-puppy-to-adult-food) |
 | 36 | Modificação de comportamento: o que é e como funciona | dog behavior modification training | 90 · 11 (behavior modification for dogs 50 · 8) | 10 · s/KD | – | aggression | pendente (não canibalizar dog-behavior-training: focar no método) |
 | 37 | Review do Brain Training for Dogs | brain training for dogs review | 50 · 19 (variações com 20/mês, sem KD: does brain training for dogs work, is brain training for dogs legit, brain training for dogs review reddit, brain training for dogs coupon) | 20 · s/KD | – | training | parado (Douglas, 15/12): só com acesso real ao curso |
 | 21 | Treino de chamada (vir quando chamado) | teach dog to come when called | 170 · 28 | 20 · s/KD | 390·19 | training | parado: KD > 25 |
