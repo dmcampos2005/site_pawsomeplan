@@ -907,7 +907,31 @@ def fig_adult_food_age():
     return svg_wrap(w, h, "Bar chart of the usual age to switch to adult food: small dogs 8 to 12 months, medium 12 to 14, large 12 to 18, giant 18 to 24 months", "".join(g))
 
 
+def fig_jump_greeting():
+    w, h = 820, 360
+    g = ['<text x="60" y="34" class="h">What your dog learns at every greeting</text>',
+         '<text x="60" y="55" class="q">Jumping is kept alive by attention. Move all of the attention to four paws on the floor.</text>']
+    g.append('<rect x="40" y="140" width="180" height="90" rx="12" fill="#eef4b9" stroke="#1e2a33" stroke-width="2"/>')
+    g.append('<text x="130" y="180" text-anchor="middle" style="font-weight:700;font-size:15px">Someone walks in</text>')
+    g.append('<text x="130" y="202" text-anchor="middle" style="font-size:14px">Your dog is excited</text>')
+    rows = [(80, "#f2d4c3", "Dog jumps up", "No look, no touch, no words", "Turn away or step out", "Jumping earns nothing"),
+            (220, "#cfe3d8", "Four paws on the floor", "Calm praise, petting, a treat", "Delivered low, at nose level", "Standing or sitting pays")]
+    for y, col, a, b, c, d in rows:
+        g.append(f'<path d="M222 185 C 260 185, 260 {y+45}, 296 {y+45}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<path d="M290 {y+39} L296 {y+45} L290 {y+51}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<rect x="300" y="{y}" width="220" height="90" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="410" y="{y+40}" text-anchor="middle" style="font-weight:700;font-size:15px">{esc(a)}</text>')
+        g.append(f'<text x="410" y="{y+62}" text-anchor="middle" style="font-size:14px">{esc(b)}</text>')
+        g.append(f'<path d="M522 {y+45} L566 {y+45}" stroke="#1e2a33" stroke-width="2"/><path d="M560 {y+39} L566 {y+45} L560 {y+51}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<rect x="570" y="{y}" width="210" height="90" rx="12" fill="#ffffff" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="675" y="{y+40}" text-anchor="middle" style="font-weight:700;font-size:15px;fill:{"#8a3b12" if y == 80 else "#2e6b4e"}">{esc(d)}</text>')
+        g.append(f'<text x="675" y="{y+62}" text-anchor="middle" style="font-size:14px">{esc(c)}</text>')
+    g.append('<text x="60" y="345" class="q">Based on AKC, Humane World for Animals, Ontario SPCA and Toronto Humane Society advice.</text>')
+    return svg_wrap(w, h, "Two paths at a greeting: when the dog jumps it gets no attention; when all four paws stay on the floor it gets calm praise and a treat", "".join(g))
+
+
 FIGURES = {
+    "jump-greeting": fig_jump_greeting,
     "adult-food-age": fig_adult_food_age,
     "fear-session": fig_fear_session,
     "course-completion": fig_course_completion,
