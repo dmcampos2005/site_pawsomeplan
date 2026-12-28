@@ -45,18 +45,17 @@ This short video from Kikopup, a trainer who uses only positive reinforcement, s
 
 {{video:wghJ7xFotqY|Polite Greetings - STOP Jumping}}
 
-## Manage greetings while your dog is learning
+## Manage greetings while you train
 
 Every time your dog jumps and a guest laughs and pets them, the old habit gets a boost. Management stops those slips while training catches up.
 
 | Situation | What to do |
 |---|---|
-| Guests arriving | Leash or gate your dog, and let them greet once they are calm |
-| You coming home | Stay quiet for the first minute, reward four paws down |
-| Walks | Stop walking, ask for a sit, reward while it lasts |
-| Kids visiting | Dog behind a gate or in a crate with a chew |
+| Guests arriving | Leash or gate until calm |
+| You come home | Stay quiet, reward paws down |
+| Walks | Stop, ask for a sit, reward |
 
-[PetMD](https://www.petmd.com/dog/behavior/how-to-stop-your-dog-from-jumping) suggests keeping your dog on a leash for the first 15 minutes after a new guest arrives. A standard 6-foot (1.8 m) leash lets you step on it or hold it short so a jump simply doesn't land. Tell your guests the rule before you open the door: no petting until all four paws are down.
+[PetMD](https://www.petmd.com/dog/behavior/how-to-stop-your-dog-from-jumping) suggests keeping your dog on a leash for the first 15 minutes after a new guest arrives. A standard 6-foot (1.8 m) leash lets you step on it or hold it short so a jump simply doesn't land. Tell your guests the rule before you open the door: no petting until all four paws are down. When kids visit, a baby gate or a crate with a chew keeps everyone upright.
 
 If your dog also jumps on walks, you're not alone. The [ASPCA](https://www.aspca.org/pet-care/general-pet-care/jumping-walks) says jumping at handlers on walks is common in adolescent dogs and recommends stopping, asking for a sit and giving a treat every few seconds while your dog stays sitting.
 
