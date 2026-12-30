@@ -24,15 +24,14 @@ A puppy who meets the leash at 8 weeks learns about it while they're small, easy
 
 There's also the socialization window. The [AVSAB position statement](https://caninewelfare.centers.purdue.edu/resource/avsab-puppy-socialization-position-statement), summarized by Purdue's Canine Welfare Science center, calls the first three months of life the primary and most important time for socialization, and says puppies should get that socialization before they're fully vaccinated. A leash and harness are what make safe outings possible during those weeks, so getting your puppy comfortable with them early pays twice.
 
-## When to start leash training a puppy, step by step
+## Puppy leash training by age
 
 | Age | What to work on |
 |---|---|
 | About 8 weeks | Harness and leash on indoors |
 | 8 to 12 weeks | Short games in the house and yard |
 | After first vaccines | Puppy class, if your vet agrees |
-| Vet's go-ahead | Short walks on quiet streets |
-| Next months | Loose-leash walking in busier places |
+| Vet's go-ahead | Short walks, then busier places |
 
 The ages are a guide, not a deadline. If your puppy came home at 12 weeks or you adopted a 5-month-old, start at the first row and move as fast as your puppy is comfortable.
 
