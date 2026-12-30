@@ -930,7 +930,34 @@ def fig_jump_greeting():
     return svg_wrap(w, h, "Two paths at a greeting: when the dog jumps it gets no attention; when all four paws stay on the floor it gets calm praise and a treat", "".join(g))
 
 
+def fig_leash_timeline():
+    w, h = 820, 400
+    steps = [("About 8 weeks", "Harness and leash", "on, indoors", "#cfe3d8"),
+             ("8 to 12 weeks", "5-minute games in", "the house and yard", "#cfe3d8"),
+             ("First vaccines", "Puppy class, if", "your vet agrees", "#eef4b9"),
+             ("Vet's go-ahead", "Short walks on", "quiet streets", "#eef4b9"),
+             ("Next months", "Loose-leash walks", "in busier places", "#f2d4c3")]
+    g = ['<text x="40" y="34" class="h">When to start leash training a puppy</text>',
+         '<text x="40" y="55" class="q">Practice starts at home long before the first real walk.</text>']
+    x0, step = 40, 152
+    g.append(f'<line x1="{x0+66}" x2="{x0+66+step*4}" y1="130" y2="130" stroke="#1e2a33" stroke-width="3"/>')
+    for i, (age, a, b, col) in enumerate(steps):
+        x = x0 + i * step
+        cx = x + 66
+        g.append(f'<circle cx="{cx}" cy="130" r="14" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="{cx}" y="135" text-anchor="middle" style="font-weight:700;font-size:13px">{i+1}</text>')
+        g.append(f'<text x="{cx}" y="100" text-anchor="middle" style="font-weight:700;font-size:14px;fill:#8a3b12">{esc(age)}</text>')
+        g.append(f'<rect x="{x}" y="165" width="134" height="110" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<text x="{cx}" y="212" text-anchor="middle" style="font-size:13px">{esc(a)}</text>')
+        g.append(f'<text x="{cx}" y="232" text-anchor="middle" style="font-size:13px">{esc(b)}</text>')
+    g.append('<rect x="40" y="300" width="740" height="44" rx="10" fill="#ffffff" stroke="#1e2a33" stroke-width="1.5"/>')
+    g.append('<text x="410" y="327" text-anchor="middle" style="font-size:14px">Keep sessions to about 5 minutes and no more than 15 minutes a day of training.</text>')
+    g.append('<text x="40" y="380" class="q">Based on AKC, PetMD, AVSAB (via AVMA and Purdue) and VCA guidance. Ask your vet before walks in public places.</text>')
+    return svg_wrap(w, h, "Timeline of puppy leash training: harness and leash indoors at about 8 weeks, short games from 8 to 12 weeks, puppy class after the first vaccines, short walks once the vet agrees, then loose-leash walking over the next months", "".join(g))
+
+
 FIGURES = {
+    "leash-timeline": fig_leash_timeline,
     "jump-greeting": fig_jump_greeting,
     "adult-food-age": fig_adult_food_age,
     "fear-session": fig_fear_session,
