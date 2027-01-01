@@ -1,0 +1,31 @@
+{
+ "slug": "dog-behavior-modification",
+ "title": "Dog behavior modification training: what it is and how it works",
+ "frames": [
+  "01-cover.jpg",
+  "02-short.jpg",
+  "03-remember-1.jpg",
+  "04-table.jpg",
+  "05-faq-1.jpg",
+  "06-faq-2.jpg",
+  "07-faq-3.jpg",
+  "08-read.jpg"
+ ],
+ "web_story": "https://pawsomeplan.com/stories/dog-behavior-modification/",
+ "link_instagram": "https://pawsomeplan.com/guides/dog-behavior-modification/?utm_source=instagram&utm_medium=social&utm_campaign=story_launch&utm_content=dog-behavior-modification-story",
+ "link_facebook": "https://pawsomeplan.com/guides/dog-behavior-modification/?utm_source=facebook&utm_medium=social&utm_campaign=story_launch&utm_content=dog-behavior-modification-story",
+ "instagram_create_story": {
+  "video_url": "https://raw.githubusercontent.com/dmcampos2005/site_pawsomeplan/social-assets/social/stories/dog-behavior-modification/dog-behavior-modification-story.mp4"
+ },
+ "facebook_create_video_story": {
+  "video_url": "https://raw.githubusercontent.com/dmcampos2005/site_pawsomeplan/social-assets/social/stories/dog-behavior-modification/dog-behavior-modification-story.mp4"
+ },
+ "pinterest_create_pin": {
+  "board_id": "276338195825258991",
+  "image_url": "https://raw.githubusercontent.com/dmcampos2005/site_pawsomeplan/social-assets/social/stories/pins/dog-behavior-modification-story-pin.jpg",
+  "title": "Dog behavior modification training: what it is and how it works",
+  "description": "What dog behavior modification training is, the core techniques vets use, how a treatment plan works step by step, and how long it takes.",
+  "alt_text": "A merle puppy with blue eyes taking a treat from a person's hand. Pin with the title: Dog behavior modification training",
+  "link": "https://pawsomeplan.com/guides/dog-behavior-modification/?utm_source=pinterest&utm_medium=social&utm_campaign=story_pins&utm_content=dog-behavior-modification-storypin"
+ }
+}
