@@ -956,7 +956,39 @@ def fig_leash_timeline():
     return svg_wrap(w, h, "Timeline of puppy leash training: harness and leash indoors at about 8 weeks, short games from 8 to 12 weeks, puppy class after the first vaccines, short walks once the vet agrees, then loose-leash walking over the next months", "".join(g))
 
 
+def fig_behavior_mod_plan():
+    w, h = 820, 440
+    steps = [("1", "Vet exam", "Rule out pain or illness first"),
+             ("2", "Safety and management", "Avoid triggers while you train"),
+             ("3", "Short sessions", "5 minutes or less, below the stress threshold"),
+             ("4", "Medication if needed", "Only with behavior work, prescribed by a vet"),
+             ("5", "Reassess", "Adjust the plan to your dog's response")]
+    g = ['<text x="50" y="34" class="h">The five parts of a behavior modification plan</text>',
+         '<text x="50" y="55" class="q">Based on Penn Vet, AAHA behavior management guidelines and the MSD Veterinary Manual.</text>']
+    bw, gap, y = 132, 14, 85
+    for i, (n, t, d) in enumerate(steps):
+        x = 50 + i * (bw + gap)
+        col = ["#cfe3d8", "#eef4b9", "#eef4b9", "#f2d4c3", "#cfe3d8"][i]
+        g.append(f'<rect x="{x}" y="{y}" width="{bw}" height="200" rx="12" fill="{col}" stroke="#1e2a33" stroke-width="2"/>')
+        g.append(f'<circle cx="{x+bw/2}" cy="{y+34}" r="18" fill="#1e2a33"/><text x="{x+bw/2}" y="{y+40}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">{n}</text>')
+        for j, wd in enumerate(_wrap(t, 13)):
+            g.append(f'<text x="{x+bw/2}" y="{y+82+j*19}" text-anchor="middle" style="font-weight:700;font-size:15px">{esc(wd)}</text>')
+        for j, wd in enumerate(_wrap(d, 16)):
+            g.append(f'<text x="{x+bw/2}" y="{y+130+j*17}" text-anchor="middle" style="font-size:13px">{esc(wd)}</text>')
+        if i < len(steps) - 1:
+            ax = x + bw
+            g.append(f'<path d="M{ax+2} {y+100} L{ax+12} {y+100} M{ax+7} {y+94} L{ax+12} {y+100} L{ax+7} {y+106}" fill="none" stroke="#1e2a33" stroke-width="2"/>')
+    x3 = 50 + 2 * (bw + gap) + bw / 2
+    x5 = 50 + 4 * (bw + gap) + bw / 2
+    g.append(f'<path d="M{x5} {y+204} L{x5} {y+236} L{x3} {y+236} L{x3} {y+210}" fill="none" stroke="#8a3b12" stroke-width="2.5"/>')
+    g.append(f'<path d="M{x3-7} {y+218} L{x3} {y+206} L{x3+7} {y+218}" fill="none" stroke="#8a3b12" stroke-width="2.5"/>')
+    g.append(f'<text x="{(x3+x5)/2}" y="{y+258}" text-anchor="middle" style="font-size:13px;fill:#8a3b12;font-weight:700">Repeat for weeks to months, one small step at a time</text>')
+    g.append('<text x="50" y="418" class="q">Move closer to a trigger only after several relaxed sessions. If your dog stiffens or won\'t eat, go back a step.</text>')
+    return svg_wrap(w, h, "Five-part behavior modification plan: vet exam, safety and management, short sessions, medication if needed, reassess, looping back to sessions", "".join(g))
+
+
 FIGURES = {
+    "behavior-mod-plan": fig_behavior_mod_plan,
     "leash-timeline": fig_leash_timeline,
     "jump-greeting": fig_jump_greeting,
     "adult-food-age": fig_adult_food_age,
